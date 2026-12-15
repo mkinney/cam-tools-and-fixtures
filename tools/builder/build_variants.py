@@ -31,6 +31,10 @@ def engagement(t, mat):
     small = 0.5 if d < 3.0 else 1.0
     if kind == "drill":
         return {"peck": round((0.5 if mat == "stainless" else 1.0) * d * small, 3)}
+    if kind in ("tap", "reamer"):
+        # A tap feeds rpm x pitch and a reamer is a finishing cut: no
+        # slot, side or adaptive engagement is stated for either.
+        return {}
     if kind in ("taper", "form_mill", "keyseat", "dovetail"):
         # A chamfer cone, a corner-rounding form, a Woodruff disc and a
         # dovetail cut on their flank or rim: no stated slot/side/adaptive
@@ -52,6 +56,11 @@ def main():
             for e in lib["tools"]:
                 t = dict(e["definition"])
                 rpm, feed, fz = speeds(t["diameter"], t.get("flutes"), t.get("tool_material"), t["kind"], word)
+                if t["kind"] == "tap":
+                    # the tap rule of common.tool: rpm <= 500, feed = rpm x pitch
+                    rpm = min(rpm, 500)
+                    feed = round(rpm * t["pitch"], 2)
+                    fz = ""
                 t.update(material_group=word, rpm=rpm, feed=feed)
                 tools.append({"name": f'{e["name"]} - {LABEL[slug]}', "definition": t})
                 eng = engagement(t, slug)
@@ -90,6 +99,12 @@ def write_md(rows, keys):
          "- **Ball/bull noses:** rpm and feed at the nominal diameter (no effective-diameter rpm boost);",
          "  engagement factors applied at the nominal diameter.",
          "- **Chamfer mills (taper):** one pass along the chamfer; no slot/side/adaptive engagement given.",
+         "  Countersinks and center drills (written as chamfer cones) follow the same rule.",
+         "- **Taps:** rpm capped at 500 and feed = rpm x pitch in every material (the rule `common.tool`",
+         "  has always used for taps); the material table is not consulted for the feed.",
+         "- **Reamers:** not tabulated by cutting.rs; they use the low-end HSS row like drills (feed per",
+         "  rev = ONE flute's fz, whatever the flute count), a deliberately light placeholder. Reaming",
+         "  speed is normally well below drilling speed: reduce rpm for the hole you are reaming.",
          "- **Corner-rounding form mills, Woodruff (keyseat) and dovetail cutters:** rpm and feed at the",
          "  head's widest diameter; no slot/side/adaptive engagement given. Flute counts are not published,",
          "  so z = 1 in the feed. Accusize's own pages state Woodruff cutting parameters (a vendor chart, not",
