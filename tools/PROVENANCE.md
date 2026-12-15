@@ -7,10 +7,17 @@ robots.txt, ran at ≤ 1 request/s, and used the User-Agent
 dimensions and part numbers; no marketing text is copied. Lengths are in mm
 (inch × 25.4 exactly).
 
-All 47 library files were import-checked through CamCraft's own MCP
+All 47 original library files were import-checked through CamCraft's own MCP
 `import_tool_library`. `camcraft-cli` was built from upstream main `4c3f7565` in a
 private worktree with a private `CARGO_TARGET_DIR`; the worktree has since been
 removed. **Import refusals:** None: every file and every tool imported cleanly.
+
+Added 2026-12-15: the 6 Accusize files (`accusize-inch*.camtools`, 22 tools each) were
+import-checked the same way, through the `import_tool_library` MCP tool into a scratch
+(empty, unsaved) document: all 6 imported, 22 tools each, 0 refusals. That check was made
+through the CamCraft MCP server of the owner's machine; its build was not identified. The
+earlier 47 files were not re-checked. The table below is the original 47; the Accusize rows
+follow it.
 
 | File | Imported | Tools in document | Refused tools |
 |---|---|---|---|
@@ -62,18 +69,30 @@ removed. **Import refusals:** None: every file and every tool imported cleanly.
 | `tormach-tts.camtools` | yes | 107 | 0 |
 | `tormach.camtools` | yes | 107 | 0 |
 
+Accusize (added 2026-12-15):
+
+| File | Imported | Tools in document | Refused tools |
+|---|---|---|---|
+| `accusize-inch-acetal.camtools` | yes | 22 | 0 |
+| `accusize-inch-aluminum.camtools` | yes | 22 | 0 |
+| `accusize-inch-brass.camtools` | yes | 22 | 0 |
+| `accusize-inch-mild-steel.camtools` | yes | 22 | 0 |
+| `accusize-inch-stainless.camtools` | yes | 22 | 0 |
+| `accusize-inch.camtools` | yes | 22 | 0 |
+
 ## Files
 
 | File | What |
 |---|---|
 | `lakeshore-carbide.camtools` | Lake Shore Carbide, base (aluminium-row feeds) |
 | `almar-inch.camtools` | Almar Tools inch line, base |
+| `accusize-inch.camtools` | Accusize: corner rounding (1011-0008), Woodruff (3800-1101) and 45° dovetail (4400-6245) sets, 22 tools, base |
 | `almar-metric.camtools` | **not written**: Almar publishes no metric product pages (see Almar) |
 | `tormach.camtools` | Tormach mill cutting tools, base |
 | `tormach-bt30.camtools`, `tormach-tts.camtools` | the same Tormach tools with a BT30 or TTS holder envelope |
 | `tormach-lathe.camtools` | Tormach lathe tools (holder + insert pairs) |
 | `drills-inch*.camtools`, `drills-metric*.camtools` | vendor-neutral jobber drills; HSS and carbide variants, and both together |
-| `<base>-{aluminum,mild-steel,stainless,brass,acetal}.camtools` | per-material variants of every mill/drill base file (`lakeshore-carbide`, `almar-inch`, `tormach`, `drills-{inch,metric}-{hss,carbide}`) |
+| `<base>-{aluminum,mild-steel,stainless,brass,acetal}.camtools` | per-material variants of every mill/drill base file (`lakeshore-carbide`, `almar-inch`, `accusize-inch`, `tormach`, `drills-{inch,metric}-{hss,carbide}`) |
 | `FEEDS-AND-SPEEDS.md` / `.csv` | rpm, feed (mm/min and in/min), fz and conservative engagement per tool × material, plus the turning section |
 | `src/` | scrapers, mappers, builders, README (how to re-run) |
 | `cache/` | the fetched HTML and the crawl JSON |
@@ -160,6 +179,51 @@ removed. **Import refusals:** None: every file and every tool imported cleanly.
 | flat tip (0.06" tip dia.); CamCraft's chamfer mill is a cone from a sharp tip | 4 | [40026](https://www.almartool.com/product/40026/), [40027](https://www.almartool.com/product/40027/), [40022](https://www.almartool.com/product/40022/), [40025](https://www.almartool.com/product/40025/) |
 | lollipop (270 deg spherical) cutter: no CamCraft kind (a ball nose has no undercut neck) | 3 | [AM-2923](https://www.almartool.com/product/am-2923/), [AM-3631](https://www.almartool.com/product/am-3631/), [AM-2922](https://www.almartool.com/product/am-2922/) |
 | page lists model 'Ball Nosed' but Radius 'SQ.' (contradictory) | 1 | [AM-3239-REV-2](https://www.almartool.com/product/am-3239-rev-2/) |
+
+## Accusize (`accusize-inch.camtools`)
+
+Only the owner's three sets, not the whole Accusize catalogue. Pages: the public
+`sitemap.xml` (product sub-sitemaps) lists all three product URLs; the 45° dovetail set
+4400-6245 is the default variant of the page whose URL names 4400-6206 (the 60° set). Three
+HTML pages fetched, robots.txt obeyed (it allows product pages), ≤ 1 request/s. No JSON,
+cart or price endpoint was read, and the Woodruff page's own cutting-parameter table was
+not used (feeds and speeds are CamCraft's table, as for every library).
+
+**Tools written: 22** (8 form_mill, 10 keyseat, 4 dovetail).
+
+- **1011-0008, 8 corner rounding end mills -> `form_mill`, preset "roundover"** (radius,
+  shank and OAL from the page). The page's table has a 9th row, 1011-0334 (3/16 R, 3/4 shank),
+  that is not in the set's "Set includes" line; it is not written.
+- **3800-1101, 10 Woodruff cutters -> `keyseat`** (head diameter and tooth width from the page,
+  1/2 in shank). Accusize gives no per-cutter part number: names carry the set number and
+  the Woodruff #. The page's "Set includes" list and its cutting-parameter table agree on the
+  ten diameter x width sizes but disagree on five of the # numbers (the list has #605, #406,
+  #606, #806, #608 where the table has #406, #606, #806, #608, #808); the table's numbers are
+  the ones written, as they follow the standard numbering. The set's widths are 1/16 to 1/4 in.
+- **4400-6245, 4 dovetail cutters -> `dovetail`**, flank angle 45°, size = head diameter,
+  cutter width = head height, shank and OAL as published. No per-cutter part number.
+
+**Assumed (the page does not publish it).** Each is listed per tool in the notes of
+`reports/accusize.json`. Flute counts are unset on all 22 (not published).
+
+- Corner rounding: no cutting diameter and no length of cut. Diameter is assumed = the shank
+  diameter, raised to 2R + 1/8 in where the shank cannot hold the radius (R 1/4, 5/16, 3/8);
+  length of cut = R (the arc only).
+- Woodruff: no OAL and no neck. OAL assumed 2-1/8 in (what Accusize publishes for its similar
+  3/8 in shank dovetail cutters). CamCraft's keyseat needs a neck narrower than the head, so
+  for the 3/8 and 1/2 in heads (#403, #204, #404) the neck is assumed head diameter - 1/16 in;
+  the larger heads use the published 1/2 in shank.
+
+**Published value NOT used: the dovetail neck.** CamCraft refuses a dovetail whose neck
+(`shank_d`) is wider than the top of its flank. All four Accusize shanks (3/8, 3/8, 3/8, 5/8 in)
+are wider than the flank top (1/8, 3/16, 1/4, 1/2 in at 45°), so the written neck is the flank
+top width, not the shank. The model therefore understates the real shank: do not trust a
+collision or gouge check against the shank of these four tools. A human should decide whether
+to keep them; it is a gap in how CamCraft models a dovetail whose shank is larger than the
+top of its head (to file).
+
+Woodruff speeds: Accusize's own page lists lower cutting speeds for steel than the CamCraft
+table's steel rows used here; check before cutting steel.
 
 ## Tormach mill tools (`tormach.camtools`)
 

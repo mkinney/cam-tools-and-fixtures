@@ -136,6 +136,17 @@ def sane(t):
         ok = ok and t["tip_angle"] > 0
     if k == "tap":
         ok = ok and t["pitch"] > 0
+    if k in ("keyseat", "dovetail"):
+        # undercut.rs refusal: a neck under the head and a neck length over 0.
+        ok = ok and 0 < t["shank_d"] < d and t["shank_len"] > 0
+    if k == "dovetail":
+        a = t["tip_angle"]
+        top = d / 2 - t["flute_len"] / math.tan(math.radians(a)) if 0 < a < 90 else -1
+        ok = ok and 0 < a < 90 and top > 0 and top >= t["shank_d"] / 2 - 1e-9
+    if k == "form_mill":
+        # form_mill.rs refusal: a form outline, whose extent is the diameter and flute length.
+        f = t.get("form")
+        ok = ok and bool(f) and f["preset"]["pilot_radius"] > 0 and f["preset"]["radius"] > 0
     return ok
 
 

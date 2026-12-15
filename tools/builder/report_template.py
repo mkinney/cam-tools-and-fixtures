@@ -89,6 +89,17 @@ removed. **Import refusals:** {{REFUSED}}
 
 {{ALMAR_UNMAPPED}}
 
+## Accusize (`accusize-inch.camtools`)
+
+- Three set pages (1011-0008, 3800-1101, 4400-6245), confirmed in the public sitemap.
+  Fetch stats: `{{ACCUSIZE_FETCH}}`.
+- **Tools written: {{ACCUSIZE_WRITTEN}}** ({{ACCUSIZE_KINDS}}). Dimensions not on the pages are
+  **assumed** by the rules in `map_accusize.py`; each is listed in the notes of
+  `reports/accusize.json`. The dovetail neck is limited to CamCraft's law (see PROVENANCE).
+- **Unmapped: {{ACCUSIZE_NUNMAPPED}}**
+
+{{ACCUSIZE_UNMAPPED}}
+
 ## Tormach mill tools (`tormach.camtools`)
 
 - Pages: Tormach's category pages list only kits and featured items, so SKUs were

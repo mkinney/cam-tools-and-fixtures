@@ -20,6 +20,7 @@ Run every script with `python3 -I` (isolated mode), from `src/`.
 ```
 python3 -I crawl_lsc.py        # Lake Shore Carbide: category -> product pages (slow site; ~1 h)
 python3 -I crawl_almar.py      # Almar: product-sitemap.xml -> product pages
+python3 -I crawl_accusize.py   # Accusize: the three set pages (1011-0008, 3800-1101, 4400-6245)
 # Tormach: the category pages list only kits, so SKUs come from the public sitemap,
 # pre-filtered by URL slug into cache/tormach-candidates.txt:
 python3 -I fetch.py https://tormach.com/sitemaps/us_sitemap.xml   # then the grep below
@@ -45,10 +46,11 @@ not fetch again. To refresh, delete the cache files.
 python3 -I map_tormach_lathe.py  # tormach-lathe.camtools (run before map_tormach: it claims the lathe pages)
 python3 -I map_tormach.py        # tormach.camtools
 python3 -I map_almar.py          # almar-inch.camtools
+python3 -I map_accusize.py       # accusize-inch.camtools (assumed values in reports/accusize.json)
 python3 -I map_lsc.py            # lakeshore-carbide.camtools
 python3 -I build_drills.py       # drills-{inch,metric}{,-hss,-carbide}.camtools
 python3 -I build_holders.py      # tormach-bt30.camtools, tormach-tts.camtools
-python3 -I build_variants.py lakeshore-carbide almar-inch tormach \
+python3 -I build_variants.py lakeshore-carbide almar-inch accusize-inch tormach \
     drills-inch-hss drills-inch-carbide drills-metric-hss drills-metric-carbide
                                  # per-material variants + FEEDS-AND-SPEEDS.{md,csv}
 ```

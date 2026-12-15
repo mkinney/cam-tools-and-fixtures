@@ -16,6 +16,10 @@ window midpoint. No vendor feeds/speeds chart was used.
 - **Ball/bull noses:** rpm and feed at the nominal diameter (no effective-diameter rpm boost);
   engagement factors applied at the nominal diameter.
 - **Chamfer mills (taper):** one pass along the chamfer; no slot/side/adaptive engagement given.
+- **Corner-rounding form mills, Woodruff (keyseat) and dovetail cutters:** rpm and feed at the
+  head's widest diameter; no slot/side/adaptive engagement given. Flute counts are not published,
+  so z = 1 in the feed. Accusize's own pages state Woodruff cutting parameters (a vendor chart, not
+  used here); they are lower than the steel rows below, so check them before cutting steel.
 
 ## Material table used (CamCraft cutting.rs, low end taken)
 
@@ -10129,3 +10133,138 @@ Starting points to adjust by ear and chip, not limits.
 | 12mm jobber drill 135° carbide LOC 101 OAL 151 | 5305 | 318.3 | 12.53 | 0.06 |  |  |  |  |  | 12.0 |
 | 12.5mm jobber drill 135° carbide LOC 101 OAL 151 | 5092 | 427.7 | 16.84 | 0.084 |  |  |  |  |  | 12.5 |
 | 13mm jobber drill 135° carbide LOC 101 OAL 151 | 4897 | 411.3 | 16.19 | 0.084 |  |  |  |  |  | 13.0 |
+
+### accusize-inch - aluminum
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  |  |
+| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 65.5 | 2.58 | 0.072 |  |  |  |  |  |  |
+
+### accusize-inch - mild steel
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  |  |
+| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 182 | 9.8 | 0.39 | 0.054 |  |  |  |  |  |  |
+
+### accusize-inch - stainless
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  |  |
+| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 91 | 3.2 | 0.13 | 0.036 |  |  |  |  |  |  |
+
+### accusize-inch - brass
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  |  |
+| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 546 | 39.3 | 1.55 | 0.072 |  |  |  |  |  |  |
+
+### accusize-inch - acetal (Delrin/POM)
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  |  |
+| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 81.9 | 3.22 | 0.09 |  |  |  |  |  |  |

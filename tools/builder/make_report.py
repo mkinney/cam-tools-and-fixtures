@@ -66,7 +66,9 @@ def main():
     lt = json.load(open(os.path.join(ROOT, "lakeshore-carbide.camtools")))["tools"]
     s = s.replace("{{FLUTELESS}}", str(sum(1 for x in lt if "flutes" not in x["definition"])))
     s = s.replace("{{SPOTCHECK}}", spot)
-    for tag, rep in (("LSC", lsc), ("ALMAR", alm), ("TOR", tor), ("LATHE", lat)):
+    acc = R("accusize.json")
+    s = s.replace("{{ACCUSIZE_FETCH}}", json.dumps(acc["fetch_stats"]))
+    for tag, rep in (("LSC", lsc), ("ALMAR", alm), ("TOR", tor), ("LATHE", lat), ("ACCUSIZE", acc)):
         s = s.replace(f"{{{{{tag}_UNMAPPED}}}}", unmapped_table(rep["unmapped"]))
         s = s.replace(f"{{{{{tag}_KINDS}}}}", kinds(rep["kinds"]))
         s = s.replace(f"{{{{{tag}_WRITTEN}}}}", str(rep["written"]))
