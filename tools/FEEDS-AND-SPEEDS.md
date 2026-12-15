@@ -16,6 +16,12 @@ window midpoint. No vendor feeds/speeds chart was used.
 - **Ball/bull noses:** rpm and feed at the nominal diameter (no effective-diameter rpm boost);
   engagement factors applied at the nominal diameter.
 - **Chamfer mills (taper):** one pass along the chamfer; no slot/side/adaptive engagement given.
+  Countersinks and center drills (written as chamfer cones) follow the same rule.
+- **Taps:** rpm capped at 500 and feed = rpm x pitch in every material (the rule `common.tool`
+  has always used for taps); the material table is not consulted for the feed.
+- **Reamers:** not tabulated by cutting.rs; they use the low-end HSS row like drills (feed per
+  rev = ONE flute's fz, whatever the flute count), a deliberately light placeholder. Reaming
+  speed is normally well below drilling speed: reduce rpm for the hole you are reaming.
 - **Corner-rounding form mills, Woodruff (keyseat) and dovetail cutters:** rpm and feed at the
   head's widest diameter; no slot/side/adaptive engagement given. Flute counts are not published,
   so z = 1 in the feed. Accusize's own pages state Woodruff cutting parameters (a vendor chart, not
@@ -7634,6 +7640,3536 @@ Starting points to adjust by ear and chip, not limits.
 | Almar 50001 (3AX01250250A000) 1/8" 3FL flat LOC 1/4 OAL 1-1/2 | 10000 | 900.0 | 35.43 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
 | Almar 50003 (3AX01250500A000) 1/8" 3FL flat LOC 1/2 OAL 1-1/2 | 10000 | 900.0 | 35.43 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
 
+### accusize-inch - aluminum
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 0021-0808 1/2" 2FL end mill router bit carbide LOC 1-1/2" OAL 3.2008" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 38.1 |  |
+| Accusize 0021-0818 1/2" 2FL end mill router bit carbide LOC 2" OAL 3.7126" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0021-0828 1/2" 2FL end mill router bit carbide LOC 3" OAL 4.6063" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 76.2 |  |
+| Accusize 0193-6327 1/2" 2FL bull nose R1/64" carbide LOC 1" OAL 3" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 0193-6400 5/8" 2FL bull nose R1/64" carbide LOC 1-1/4" OAL 3-5/8" | 5012 | 701.6 | 27.62 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0193-6483 3/4" 2FL bull nose R1/64" carbide LOC 1-1/2" OAL 4-1/8" | 4177 | 584.7 | 23.02 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0193-6640 1" 2FL bull nose R1/64" carbide LOC 1-3/4" OAL 4-3/4" | 3132 | 563.7 | 22.19 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 44.45 |  |
+| Accusize 1008-0014 1/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 10000 | 1000.0 | 39.37 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1008-0516 5/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 10000 | 1000.0 | 39.37 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1008-0038 3/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 8354 | 835.4 | 32.89 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1008-0012 1/2" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1008-0916 9/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 5569 | 779.6 | 30.69 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1008-0058 5/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 5012 | 701.6 | 27.62 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1008-0034 3/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 4177 | 584.7 | 23.02 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1008-0078 7/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 3580 | 644.4 | 25.37 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1008-0001 1" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 3132 | 563.7 | 22.19 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 1007-0018 1/8" 4FL end mill carbide LOC 1/4" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 1007-0014 1/4" 4FL end mill carbide LOC 1/2" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 1006-0116 1/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1006-0014 1/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1006-0516 5/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1006-0038 3/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 8354 | 1670.8 | 65.78 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1006-0012 1/2" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 6265 | 1754.2 | 69.06 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1006-0916 9/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 5569 | 1559.3 | 61.39 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1006-0058 5/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 5012 | 1403.3 | 55.25 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1006-0034 3/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 4177 | 1169.5 | 46.04 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1006-0078 7/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 3580 | 1288.8 | 50.74 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1006-0001 1" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 3132 | 1127.5 | 44.39 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0412-0916 9/16" drill 135deg HSS LOC 3" OAL 6" | 2227 | 124.7 | 4.91 | 0.056 |  |  |  |  |  | 14.287 |
+| Accusize 0412-0058 5/8" drill 135deg HSS LOC 3" OAL 6" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  | 15.875 |
+| Accusize 0412-1116 11/16" drill 135deg HSS LOC 3" OAL 6" | 1822 | 102.0 | 4.02 | 0.056 |  |  |  |  |  | 17.462 |
+| Accusize 0412-0034 3/4" drill 135deg HSS LOC 3" OAL 6" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  | 19.05 |
+| Accusize 0412-1316 13/16" drill 135deg HSS LOC 3" OAL 6" | 1542 | 111.0 | 4.37 | 0.072 |  |  |  |  |  | 20.637 |
+| Accusize 0412-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  | 22.225 |
+| Accusize 0434-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  | 22.225 |
+| Accusize 0412-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  | 23.812 |
+| Accusize 0434-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  | 23.812 |
+| Accusize 0412-0001 1" drill 135deg HSS LOC 3" OAL 6" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0001 1" drill 135deg HSS LOC 3" OAL 6" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0118 1-1/8" drill 135deg HSS LOC 3" OAL 6" | 1113 | 80.1 | 3.15 | 0.072 |  |  |  |  |  | 28.575 |
+| Accusize 0412-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 1002 | 72.1 | 2.84 | 0.072 |  |  |  |  |  | 31.75 |
+| Accusize 0434-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 1002 | 72.1 | 2.84 | 0.072 |  |  |  |  |  | 31.75 |
+| Accusize 0412-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 911 | 65.5 | 2.58 | 0.072 |  |  |  |  |  | 34.925 |
+| Accusize 0434-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 911 | 65.5 | 2.58 | 0.072 |  |  |  |  |  | 34.925 |
+| Accusize 0412-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 835 | 60.1 | 2.37 | 0.072 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 835 | 60.1 | 2.37 | 0.072 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0158 1-5/8" drill 135deg HSS LOC 3" OAL 6" | 771 | 55.5 | 2.19 | 0.072 |  |  |  |  |  | 41.275 |
+| Accusize 0012-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.4803" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0012-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 4177 | 584.7 | 23.02 | 0.07 | 9.525 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0012-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 3580 | 644.4 | 25.37 | 0.09 | 11.113 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0012-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 3132 | 563.7 | 22.19 | 0.09 | 12.7 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0012-0114 1-1/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2506 | 451.0 | 17.76 | 0.09 | 15.875 | 3.175 | 20.0 | 2.54 | 20.0 |  |
+| Accusize 0012-0112 1-1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2088 | 375.8 | 14.8 | 0.09 | 19.05 | 3.81 | 20.0 | 3.048 | 20.0 |  |
+| Accusize 0012-0002 2" 2FL end mill bottom-cleaning router bit carbide LOC .5906" OAL 2.0866" | 1566 | 281.8 | 11.09 | 0.09 | 15.0 | 5.08 | 15.0 | 4.064 | 15.0 |  |
+| Accusize 0014-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 6265 | 877.1 | 34.53 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0014-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 4177 | 584.7 | 23.02 | 0.07 | 9.525 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0014-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 3580 | 644.4 | 25.37 | 0.09 | 11.113 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0014-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 3132 | 563.7 | 22.19 | 0.09 | 12.7 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0523-6025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1822 | 102.0 | 4.02 | 0.056 |  |  |  |  |  |  |
+| Accusize 0523-6035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1542 | 111.0 | 4.37 | 0.072 |  |  |  |  |  |  |
+| Accusize 0523-6045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  |  |
+| Accusize 0523-6055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1179 | 84.8 | 3.34 | 0.072 |  |  |  |  |  |  |
+| Accusize 1523-8025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1822 | 102.0 | 4.02 | 0.056 |  |  |  |  |  |  |
+| Accusize 1523-8035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1542 | 111.0 | 4.37 | 0.072 |  |  |  |  |  |  |
+| Accusize 1523-8045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  |  |
+| Accusize 1523-8055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1179 | 84.8 | 3.34 | 0.072 |  |  |  |  |  |  |
+| Accusize 1104-0014 1/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 5012 | 200.4 | 7.89 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1104-0516 5/16" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 4010 | 160.4 | 6.31 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1104-0038 3/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3341 | 133.6 | 5.26 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1104-0012 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 2506 | 140.3 | 5.52 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1104-0120 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4" | 2506 | 140.3 | 5.52 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1104-0058 5/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 2005 | 112.2 | 4.42 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1104-0034 3/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1670 | 93.5 | 3.68 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1104-0001 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 1253 | 90.2 | 3.55 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1104-0031 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 1253 | 90.2 | 3.55 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 0002-1014 1/8" 3FL end mill carbide ZrN LOC 1/4" OAL 1-1/2" | 10000 | 750.0 | 29.53 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 0002-1016 1/8" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 750.0 | 29.53 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 0002-0425 1/8" 3FL end mill carbide ZrN LOC 1/2" OAL 1-1/2" | 10000 | 750.0 | 29.53 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0002-1018 3/16" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 750.0 | 29.53 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 9.525 |  |
+| Accusize 0002-0435 3/16" 3FL end mill carbide ZrN LOC 5/8" OAL 2" | 10000 | 750.0 | 29.53 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0002-1020 1/4" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 1500.0 | 59.06 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 9.525 |  |
+| Accusize 0002-1022 1/4" 3FL end mill carbide ZrN LOC 1/2" OAL 2" | 10000 | 1500.0 | 59.06 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0002-0409 1/4" 3FL end mill carbide ZrN LOC 3/4" OAL 2-1/2" | 10000 | 1500.0 | 59.06 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0002-0410 1/4" 3FL end mill carbide ZrN LOC 1-1/2" OAL 4" | 10000 | 1500.0 | 59.06 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 38.1 |  |
+| Accusize 0002-1024 5/16" 3FL end mill carbide ZrN LOC 7/16" OAL 2" | 10000 | 1500.0 | 59.06 | 0.05 | 3.969 | 0.794 | 11.113 | 0.635 | 11.113 |  |
+| Accusize 0002-0475 5/16" 3FL end mill carbide ZrN LOC 7/8" OAL 2-1/2" | 10000 | 1500.0 | 59.06 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0007-0334 1/16" 4FL bull nose R.01" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0337 1/16" 4FL bull nose R.015" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0979 3/32" 4FL bull nose R.01" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0982 3/32" 4FL bull nose R.015" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0985 3/32" 4FL bull nose R.02" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0742 1/8" 4FL bull nose R.01" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0007-0745 1/8" 4FL bull nose R.015" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0174 1/8" 4FL end mill carbide GMS² LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0598 1/8" 4FL end mill carbide WTF LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0196 3/16" 4FL end mill carbide GMS² LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0620 3/16" 4FL end mill carbide WTF LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0144 1/4" 4FL end mill carbide GMS² LOC 3/4" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0000-0568 1/4" 4FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0305 1/8" 4FL end mill carbide GMX-35 LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0001-0535 5/32" 4FL end mill carbide GMX-35 LOC 1/2" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.984 | 0.397 | 5.953 | 0.318 | 12.7 |  |
+| Accusize 0001-0344 3/16" 4FL end mill carbide GMX-35 LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0001-0248 1/4" 4FL end mill carbide GMX-35 LOC 3/4" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0502 5/16" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 10000 | 2000.0 | 78.74 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0001-0456 3/8" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 8354 | 1670.8 | 65.78 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0007-0676 1/64" 4FL end mill carbide TiALN LOC 1/32" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.099 | 0.02 | 0.298 | 0.016 | 0.397 |  |
+| Accusize 0007-0514 1/32" 4FL end mill carbide TiALN LOC 5/64" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.198 | 0.04 | 0.595 | 0.032 | 0.992 |  |
+| Accusize 0007-1108 3/64" 4FL end mill carbide TiALN LOC 7/64" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.298 | 0.06 | 0.893 | 0.048 | 1.389 |  |
+| Accusize 0007-0325 1/16" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-1297 5/64" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.496 | 0.099 | 1.488 | 0.079 | 2.381 |  |
+| Accusize 0003-2380 1/4" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 10000 | 3000.0 | 118.11 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2381 1/4" 6FL ball nose carbide WTF LOC 1/2" OAL 2" | 10000 | 3000.0 | 118.11 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2376 1/4" 6FL ball nose carbide GMS2 LOC 3/4" OAL 2-1/2" | 10000 | 3000.0 | 118.11 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2377 1/4" 6FL ball nose carbide WTF LOC 3/4" OAL 2-1/2" | 10000 | 3000.0 | 118.11 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2378 1/4" 6FL ball nose carbide GMS2 LOC 1-1/4" OAL 3" | 10000 | 3000.0 | 118.11 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2379 1/4" 6FL ball nose carbide WTF LOC 1-1/4" OAL 3" | 10000 | 3000.0 | 118.11 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2404 5/16" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 10000 | 3000.0 | 118.11 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2405 5/16" 6FL ball nose carbide LOC 1/2" OAL 2" | 10000 | 3000.0 | 118.11 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2030 1/4" 7FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 10000 | 3500.0 | 137.8 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2105 5/16" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 10000 | 3500.0 | 137.8 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0003-2085 3/8" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 8354 | 2923.9 | 115.11 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0003-2137 7/16" 7FL end mill carbide WTF LOC 1" OAL 2-1/2" | 7161 | 2506.3 | 98.67 | 0.05 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize 0003-2000 1/2" 7FL end mill carbide WTF LOC 1-1/4" OAL 3" | 6265 | 3069.8 | 120.86 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 0003-2117 5/8" 7FL end mill carbide WTF LOC 1-1/4" OAL 3-1/2" | 5012 | 2455.8 | 96.69 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0003-2057 3/4" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 4177 | 2046.7 | 80.58 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0003-1932 1" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 3132 | 1973.1 | 77.68 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0003-1976 1-1/4" 7FL end mill carbide WTF LOC 2" OAL 4-1/2" | 2506 | 1578.7 | 62.15 | 0.09 | 15.875 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize 0003-0254 1/2" 7FL bull nose R.09" carbide GMS² LOC 2" OAL 4" | 6265 | 3069.8 | 120.86 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2028 1/2" 7FL bull nose R.09" carbide WTF LOC 2" OAL 4" | 6265 | 3069.8 | 120.86 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2448 1/2" 7FL bull nose R.06" carbide GMS² LOC 2-1/2" OAL 5" | 6265 | 3069.8 | 120.86 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0003-2449 1/2" 7FL bull nose R.06" carbide WTF LOC 2-1/2" OAL 5" | 6265 | 3069.8 | 120.86 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0522-0038 3/8" bridge (aligning) reamer HSS flute 2-3/4" OAL 4-5/8" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize 0522-0012 1/2" bridge (aligning) reamer HSS flute 4" OAL 5-7/8" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-0058 5/8" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 1822 | 102.0 | 4.02 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-1316 13/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1542 | 111.0 | 4.37 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-0078 7/8" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-0001 1" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1179 | 84.8 | 3.34 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-0916 9/16" bridge (aligning) reamer HSS flute 4" OAL 5-1/2" | 2227 | 124.7 | 4.91 | 0.056 |  |  |  |  |  |  |
+| Accusize 0521-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1822 | 102.0 | 4.02 | 0.056 |  |  |  |  |  |  |
+| Accusize 0521-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 0521-0316 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1542 | 111.0 | 4.37 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-0001 1" bridge (aligning) reamer HSS flute 5" OAL 7" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1179 | 84.8 | 3.34 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-1316 1-3/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1055 | 75.9 | 2.99 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-0114 1-1/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 1002 | 72.1 | 2.84 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0332 R3/32" concave radius cutter HSS 3/4" width 3/8" shank 1/2" OAL 3" | 1670 | 561.1 | 22.09 | 0.056 |  |  |  |  |  |  |
+| Accusize 2810-0018 R1/8" concave radius cutter HSS 1" width 7/16" shank 3/4" OAL 3-1/2" | 1253 | 541.2 | 21.31 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0532 R5/32" concave radius cutter HSS 1" width 9/16" shank 3/4" OAL 3-1/2" | 1253 | 541.2 | 21.31 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0316 R3/16" concave radius cutter HSS 1" width 5/8" shank 3/4" OAL 3-1/2" | 1253 | 541.2 | 21.31 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0014 R1/4" concave radius cutter HSS 1-1/4" width 13/16" shank 3/4" OAL 4" | 1002 | 288.5 | 11.36 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0332 R3/32" convex radius cutter HSS 7/8" width 3/16" shank 1/2" OAL 3" | 1432 | 618.6 | 24.35 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0018 R1/8" convex radius cutter HSS 1-1/4" width 1/4" shank 3/4" OAL 3-1/2" | 1002 | 432.8 | 17.04 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0532 R5/32" convex radius cutter HSS 1-5/16" width 5/16" shank 3/4" OAL 3-1/2" | 954 | 412.1 | 16.22 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0316 R3/16" convex radius cutter HSS 1-3/8" width 3/8" shank 3/4" OAL 3-1/2" | 911 | 393.5 | 15.49 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0014 R1/4" convex radius cutter HSS 1-1/2" width 1/2" shank 3/4" OAL 4" | 835 | 240.4 | 9.46 | 0.072 |  |  |  |  |  |  |
+| Accusize 1400-3201 1/8" 4FL end mill HSS TiN LOC 3/8" OAL 2-5/16" | 10000 | 800.0 | 31.5 | 0.02 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 1400-3203 3/16" 4FL end mill HSS TiN LOC 1/2" OAL 2-3/8" | 6683 | 534.6 | 21.05 | 0.02 | 2.381 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize 1400-3205 1/4" 4FL end mill HSS TiN LOC 5/8" OAL 2-7/16" | 5012 | 801.9 | 31.57 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 1400-3207 5/16" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 4010 | 641.6 | 25.26 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1400-3209 3/8" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 3341 | 534.5 | 21.04 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1400-3211 1/2" 4FL end mill HSS TiN LOC 1-1/4" OAL 3-1/4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1400-3213 5/8" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 2005 | 449.1 | 17.68 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1400-3214 9/16" 4FL end mill HSS TiN LOC 1-3/8" OAL 3-3/8" | 2227 | 498.8 | 19.64 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1400-3215 11/16" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 1822 | 408.1 | 16.07 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1400-3217 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-7/8" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1400-3218 7/8" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 1432 | 412.4 | 16.24 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 1400-3220 1" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 1253 | 360.8 | 14.2 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize 1400-3221 1" 4FL end mill HSS TiN LOC 2" OAL 4-1/2" | 1253 | 360.8 | 14.2 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 0530-0000 center drill No.0 1/8" x 1/32" 60deg HSS OAL 1-1/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0100 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0200 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0300 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  |  |
+| Accusize 0530-0400 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  |  |
+| Accusize 0530-0500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  |  |
+| Accusize 0530-0600 center drill No.6 1/2" x 7/32" 60deg HSS OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0116 R1/16" corner rounding HSS cutter 7/16" shank 3/8" OAL 2-1/2" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS cutter 5/8" shank 1/2" OAL 3" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS cutter 3/4" shank 1/2" OAL 3" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS cutter 7/8" shank 1/2" OAL 3" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-0334 R3/16" corner rounding HSS cutter 7/8" shank 3/4" OAL 3-1/8" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS cutter 1" shank 1/2" OAL 3-1/8" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS cutter 1-1/8" shank 1/2" OAL 3-1/4" | 1113 | 80.1 | 3.15 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-3812 R5/16" corner rounding HSS cutter 1-1/8" shank 7/8" OAL 3-1/2" | 1113 | 80.1 | 3.15 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS cutter 1-1/4" shank 1/2" OAL 3-1/2" | 1002 | 72.1 | 2.84 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-0578 R3/8" corner rounding HSS cutter 1-1/4" shank 7/8" OAL 3-3/4" | 1002 | 72.1 | 2.84 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-1201 R1/2" corner rounding HSS cutter 1-1/2" shank 1" OAL 4-1/8" | 835 | 60.1 | 2.37 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-1234 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 835 | 60.1 | 2.37 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-5834 R5/8" corner rounding HSS cutter 1-3/4" shank 3/4" OAL 4" | 716 | 51.5 | 2.03 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-3434 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 556 | 40.0 | 1.57 | 0.072 |  |  |  |  |  |  |
+| Accusize 2022-0013 1/4"-20NC spiral flute tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize 2022-0015 5/16"-18NC spiral flute tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize 2022-0017 3/8"-16NC spiral flute tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize 2022-0021 1/2"-13NC spiral flute tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-2-56 #2-56NC spiral point tap HSS thread 7/16" OAL 1-3/4" | 500 | 226.79 | 8.93 |  |  |  |  |  |  |  |
+| Accusize SPT-3-48 #3-48NC spiral point tap HSS thread 1/2" OAL 1-13/16" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-4-40 #4-40NC spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-4-48 #4-48NF spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-5-40 #5-40NC spiral point tap HSS thread 5/8" OAL 1-15/16" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-6-32 #6-32NC spiral point tap HSS thread 11/16" OAL 2" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-32 #8-32NC spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-36 #8-36NF spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 352.78 | 13.89 |  |  |  |  |  |  |  |
+| Accusize SPT-10-24 #10-24NC spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-10-32 #10-32NF spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-12-24 #12-24NC spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-12-28 #12-28NF spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-20 1/4"-20NC spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-28 1/4"-28NF spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-18 5/16"-18NC spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-24 5/16"-24NF spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-16 3/8"-16NC spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-24 3/8"-24NF spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-14 7/16"-14NC spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 907.14 | 35.71 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-20 7/16"-20NF spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-13 1/2"-13NC spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-20 1/2"-20NF spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-11 5/8"-11NC spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 500 | 1154.55 | 45.45 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-18 5/8"-18NF spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-3/4-10 3/4"-10NC spiral point tap HSS thread 2" OAL 4-1/4" | 500 | 1270.0 | 50.0 |  |  |  |  |  |  |  |
+| Accusize SPT-7/8-9 7/8"-9NC spiral point tap HSS thread 2-7/32" OAL 4-11/16" | 500 | 1411.11 | 55.56 |  |  |  |  |  |  |  |
+| Accusize SPT-1-8 1"-8NC spiral point tap HSS thread 2-1/2" OAL 5-1/8" | 500 | 1587.5 | 62.5 |  |  |  |  |  |  |  |
+| Accusize ZD62-001Cx5 center drill #1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-002Cx5 center drill #2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-003Cx5 center drill #3 1/4" x 7/64" 60deg HSS OAL 2" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  |  |
+| Accusize ZD62-004Cx5 center drill #4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  |  |
+| Accusize ZD62-005Cx5 center drill #5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  |  |
+| Accusize ZD62-006Cx5 center drill #6 1/2" x 7/32" 60deg HSS OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 1002-0014 1/4" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 5012 | 801.9 | 31.57 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1002-0516 5/16" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 4010 | 641.6 | 25.26 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1002-0038 3/8" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 3341 | 534.5 | 21.04 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1002-0012 1/2" 4FL end mill roughing M42 cobalt LOC 1-1/4" OAL 3-1/4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1002-0120 1/2" 4FL end mill roughing M42 cobalt LOC 2" OAL 4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1002-0916 9/16" 4FL end mill roughing M42 cobalt LOC 1-3/8" OAL 3-3/8" | 2227 | 498.8 | 19.64 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1002-0058 5/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 2005 | 449.1 | 17.68 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1002-0580 5/8" 4FL end mill roughing M42 cobalt LOC 2-1/2" OAL 4-5/8" | 2005 | 449.1 | 17.68 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 63.5 |  |
+| Accusize 1002-1116 11/16" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1822 | 408.1 | 16.07 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1002-0034 3/4" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1002-0340 3/4" 4FL end mill roughing M42 cobalt LOC 3" OAL 5-1/4" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 76.2 |  |
+| Accusize 1002-0078 7/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 4-1/8" | 1432 | 412.4 | 16.24 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 41.275 |  |
+| Accusize 1002-1516 15/16" 4FL end mill roughing M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1336 | 384.7 | 15.15 | 0.072 | 11.906 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize 1002-0001 1" 5FL end mill roughing M42 cobalt LOC 2" OAL 4-1/2" | 1253 | 451.0 | 17.76 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1002-0113 1" 5FL end mill roughing M42 cobalt LOC 3" OAL 5-1/2" | 1253 | 451.0 | 17.76 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1002-0114 1" 5FL end mill roughing M42 cobalt LOC 4" OAL 6-1/2" | 1253 | 451.0 | 17.76 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize CO-18 1/8" 4FL end mill M42 cobalt LOC 3/8" OAL 2-5/16" | 10000 | 800.0 | 31.5 | 0.02 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize CO-316 3/16" 4FL end mill M42 cobalt LOC 1/2" OAL 2-3/8" | 6683 | 534.6 | 21.05 | 0.02 | 2.381 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize CO-14 1/4" 4FL end mill M42 cobalt LOC 5/8" OAL 2-7/16" | 5012 | 801.9 | 31.57 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize CO-516 5/16" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 4010 | 641.6 | 25.26 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize CO-38 3/8" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 3341 | 534.5 | 21.04 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize CO-716 7/16" 4FL end mill M42 cobalt LOC 1" OAL 2-3/4" | 2864 | 458.2 | 18.04 | 0.04 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize CO-12 1/2" 4FL end mill M42 cobalt LOC 1-1/4" OAL 3-1/4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize CO-916 9/16" 4FL end mill M42 cobalt LOC 1-3/8" OAL 3-3/8" | 2227 | 498.8 | 19.64 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize CO-58 5/8" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 2005 | 449.1 | 17.68 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize CO-1116 11/16" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1822 | 408.1 | 16.07 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize CO-34 3/4" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-7/8" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize CO-1316 13/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1542 | 444.0 | 17.48 | 0.072 | 10.319 | 2.064 | 30.956 | 1.651 | 47.625 |  |
+| Accusize CO-78 7/8" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1432 | 412.4 | 16.24 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize CO-1516 15/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1336 | 384.7 | 15.15 | 0.072 | 11.906 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize CO-134 1" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1253 | 360.8 | 14.2 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize CO-1 1" 4FL end mill M42 cobalt LOC 2" OAL 4-1/2" | 1253 | 360.8 | 14.2 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 6800-4001 1/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/8" OAL 2-5/16" | 10000 | 800.0 | 31.5 | 0.02 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 6800-4021 1/4" 4FL end mill finishing M42 cobalt TiAlN LOC 5/8" OAL 2-7/16" | 5012 | 801.9 | 31.57 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 6800-4041 3/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3341 | 534.5 | 21.04 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 6800-4051 1/2" 4FL end mill finishing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 6800-4061 5/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 2005 | 449.1 | 17.68 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 6800-4081 3/4" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-7/8" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 6800-4101 7/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-7/8" OAL 4-1/8" | 1432 | 412.4 | 16.24 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 6800-4121 1" 4FL end mill finishing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 1253 | 360.8 | 14.2 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 585-0460 center drill No.1 1/8" x 3/64" 60deg carbide OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize 585-0782 center drill No.2 3/16" x 5/64" 60deg carbide OAL 1-7/8" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize 585-1092 center drill No.3 1/4" x 7/64" 60deg carbide OAL 2" | 10000 | 500.0 | 19.69 | 0.05 |  |  |  |  |  |  |
+| Accusize 585-1250 center drill No.4 5/16" x 1/8" 60deg carbide OAL 2-1/8" | 10000 | 500.0 | 19.69 | 0.05 |  |  |  |  |  |  |
+| Accusize 1102-0014 1/4" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 5012 | 801.9 | 31.57 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1102-0516 5/16" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 4010 | 641.6 | 25.26 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1102-0038 3/8" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3341 | 534.5 | 21.04 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1102-0012 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1102-0120 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4" | 2506 | 561.3 | 22.1 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1102-0058 5/8" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 2005 | 449.1 | 17.68 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1102-0034 3/4" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1102-0001 1" 5FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 1253 | 451.0 | 17.76 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1102-0031 1" 5FL end mill roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 1253 | 451.0 | 17.76 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1102-0114 1" 5FL end mill roughing M42 cobalt TiAlN LOC 4" OAL 6-1/2" | 1253 | 451.0 | 17.76 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize 1006-0018 1/8" 4FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1006-0316 3/16" 4FL end mill carbide TiAlN LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 1008-0116 1/16" 2FL end mill carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 250.0 | 9.84 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1008-0018 1/8" 2FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1008-0316 3/16" 2FL end mill carbide TiAlN LOC 5/8" OAL 2" | 10000 | 500.0 | 19.69 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize set 0029-0200 1/16" drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.794 |
+| Accusize set 0029-0200 5/64" drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.992 |
+| Accusize set 0029-0200 3/32" drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.191 |
+| Accusize set 0029-0200 7/64" drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.389 |
+| Accusize set 0029-0200 1/8" drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  | 3.175 |
+| Accusize set 0029-0200 9/64" drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8911 | 178.2 | 7.02 | 0.02 |  |  |  |  |  | 3.572 |
+| Accusize set 0029-0200 5/32" drill 135deg HSS LOC 2" OAL 3-1/8" | 8020 | 160.4 | 6.31 | 0.02 |  |  |  |  |  | 3.969 |
+| Accusize set 0029-0200 11/64" drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 7291 | 145.8 | 5.74 | 0.02 |  |  |  |  |  | 4.366 |
+| Accusize set 0029-0200 3/16" drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  | 4.763 |
+| Accusize set 0029-0200 13/64" drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 6169 | 123.3 | 4.85 | 0.02 |  |  |  |  |  | 5.159 |
+| Accusize set 0029-0200 7/32" drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5728 | 114.5 | 4.51 | 0.02 |  |  |  |  |  | 5.556 |
+| Accusize set 0029-0200 15/64" drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5346 | 106.9 | 4.21 | 0.02 |  |  |  |  |  | 5.953 |
+| Accusize set 0029-0200 1/4" drill 135deg HSS LOC 2-3/4" OAL 4" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  | 6.35 |
+| Accusize set 0029-0200 17/64" drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4717 | 188.6 | 7.43 | 0.04 |  |  |  |  |  | 6.747 |
+| Accusize set 0029-0200 9/32" drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 4455 | 178.2 | 7.02 | 0.04 |  |  |  |  |  | 7.144 |
+| Accusize set 0029-0200 19/64" drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 4221 | 168.8 | 6.65 | 0.04 |  |  |  |  |  | 7.541 |
+| Accusize set 0029-0200 5/16" drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  | 7.938 |
+| Accusize set 0029-0200 21/64" drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 3819 | 152.7 | 6.01 | 0.04 |  |  |  |  |  | 8.334 |
+| Accusize set 0029-0200 11/32" drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 3645 | 145.8 | 5.74 | 0.04 |  |  |  |  |  | 8.731 |
+| Accusize set 0029-0200 23/64" drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 3487 | 139.4 | 5.49 | 0.04 |  |  |  |  |  | 9.128 |
+| Accusize set 0029-0200 3/8" drill 135deg HSS LOC 3-5/8" OAL 5" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  | 9.525 |
+| Accusize set 0029-0200 25/64" drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 3208 | 128.3 | 5.05 | 0.04 |  |  |  |  |  | 9.922 |
+| Accusize set 0029-0200 13/32" drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 3084 | 123.3 | 4.85 | 0.04 |  |  |  |  |  | 10.319 |
+| Accusize set 0029-0200 27/64" drill 135deg HSS LOC 3-15/16" OAL 5-3/8" | 2970 | 118.8 | 4.68 | 0.04 |  |  |  |  |  | 10.716 |
+| Accusize set 0029-0200 7/16" drill 135deg HSS LOC 4-1/16" OAL 5-1/2" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  | 11.113 |
+| Accusize set 0029-0200 29/64" drill 135deg HSS LOC 4-3/16" OAL 5-5/8" | 2765 | 110.6 | 4.35 | 0.04 |  |  |  |  |  | 11.509 |
+| Accusize set 0029-0200 15/32" drill 135deg HSS LOC 4-5/16" OAL 5-3/4" | 2673 | 106.9 | 4.21 | 0.04 |  |  |  |  |  | 11.906 |
+| Accusize set 0029-0200 31/64" drill 135deg HSS LOC 4-3/8" OAL 5-7/8" | 2587 | 144.8 | 5.7 | 0.056 |  |  |  |  |  | 12.303 |
+| Accusize set 0029-0200 1/2" drill 135deg HSS LOC 4-1/2" OAL 6" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 1/16" drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.794 |
+| Accusize set 0422-0003 5/64" drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.992 |
+| Accusize set 0422-0003 3/32" drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.191 |
+| Accusize set 0422-0003 7/64" drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.389 |
+| Accusize set 0422-0003 1/8" drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  | 3.175 |
+| Accusize set 0422-0003 9/64" drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8911 | 178.2 | 7.02 | 0.02 |  |  |  |  |  | 3.572 |
+| Accusize set 0422-0003 5/32" drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 8020 | 160.4 | 6.31 | 0.02 |  |  |  |  |  | 3.969 |
+| Accusize set 0422-0003 11/64" drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 7291 | 145.8 | 5.74 | 0.02 |  |  |  |  |  | 4.366 |
+| Accusize set 0422-0003 3/16" drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  | 4.763 |
+| Accusize set 0422-0003 13/64" drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 6169 | 123.3 | 4.85 | 0.02 |  |  |  |  |  | 5.159 |
+| Accusize set 0422-0003 7/32" drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5728 | 114.5 | 4.51 | 0.02 |  |  |  |  |  | 5.556 |
+| Accusize set 0422-0003 15/64" drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5346 | 106.9 | 4.21 | 0.02 |  |  |  |  |  | 5.953 |
+| Accusize set 0422-0003 1/4" drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  | 6.35 |
+| Accusize set 0422-0003 17/64" drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4717 | 188.6 | 7.43 | 0.04 |  |  |  |  |  | 6.747 |
+| Accusize set 0422-0003 9/32" drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 4455 | 178.2 | 7.02 | 0.04 |  |  |  |  |  | 7.144 |
+| Accusize set 0422-0003 19/64" drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 4221 | 168.8 | 6.65 | 0.04 |  |  |  |  |  | 7.541 |
+| Accusize set 0422-0003 5/16" drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  | 7.938 |
+| Accusize set 0422-0003 21/64" drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 3819 | 152.7 | 6.01 | 0.04 |  |  |  |  |  | 8.334 |
+| Accusize set 0422-0003 11/32" drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 3645 | 145.8 | 5.74 | 0.04 |  |  |  |  |  | 8.731 |
+| Accusize set 0422-0003 23/64" drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 3487 | 139.4 | 5.49 | 0.04 |  |  |  |  |  | 9.128 |
+| Accusize set 0422-0003 3/8" drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  | 9.525 |
+| Accusize set 0422-0003 25/64" drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 3208 | 128.3 | 5.05 | 0.04 |  |  |  |  |  | 9.922 |
+| Accusize set 0422-0003 13/32" drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 3084 | 123.3 | 4.85 | 0.04 |  |  |  |  |  | 10.319 |
+| Accusize set 0422-0003 27/64" drill 118deg HSS TiN LOC 3-15/16" OAL 5-3/8" | 2970 | 118.8 | 4.68 | 0.04 |  |  |  |  |  | 10.716 |
+| Accusize set 0422-0003 7/16" drill 118deg HSS TiN LOC 4-1/16" OAL 5-1/2" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  | 11.113 |
+| Accusize set 0422-0003 29/64" drill 118deg HSS TiN LOC 4-3/16" OAL 5-5/8" | 2765 | 110.6 | 4.35 | 0.04 |  |  |  |  |  | 11.509 |
+| Accusize set 0422-0003 15/32" drill 118deg HSS TiN LOC 4-5/16" OAL 5-3/4" | 2673 | 106.9 | 4.21 | 0.04 |  |  |  |  |  | 11.906 |
+| Accusize set 0422-0003 31/64" drill 118deg HSS TiN LOC 4-3/8" OAL 5-7/8" | 2587 | 144.8 | 5.7 | 0.056 |  |  |  |  |  | 12.303 |
+| Accusize set 0422-0003 1/2" drill 118deg HSS TiN LOC 4-1/2" OAL 6" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 #1 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5496 | 109.9 | 4.33 | 0.02 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-0003 #2 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5670 | 113.4 | 4.46 | 0.02 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-0003 #3 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 5883 | 117.6 | 4.63 | 0.02 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-0003 #4 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 5996 | 119.9 | 4.72 | 0.02 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-0003 #5 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 6098 | 121.9 | 4.8 | 0.02 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-0003 #6 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 6143 | 122.8 | 4.83 | 0.02 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-0003 #7 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6234 | 124.6 | 4.91 | 0.02 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-0003 #8 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6297 | 125.9 | 4.96 | 0.02 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-0003 #9 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6393 | 127.8 | 5.03 | 0.02 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-0003 #10 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6476 | 129.5 | 5.1 | 0.02 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-0003 #11 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6561 | 131.2 | 5.17 | 0.02 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-0003 #12 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6630 | 132.6 | 5.22 | 0.02 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-0003 #13 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 6773 | 135.4 | 5.33 | 0.02 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-0003 #14 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 6885 | 137.7 | 5.42 | 0.02 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-0003 #15 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 6962 | 139.2 | 5.48 | 0.02 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-0003 #16 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 7080 | 141.6 | 5.57 | 0.02 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-0003 #17 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 7243 | 144.8 | 5.7 | 0.02 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-0003 #18 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7393 | 147.8 | 5.82 | 0.02 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-0003 #19 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7549 | 150.9 | 5.94 | 0.02 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-0003 #20 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7783 | 155.6 | 6.13 | 0.02 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-0003 #21 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7881 | 157.6 | 6.2 | 0.02 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-0003 #22 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7982 | 159.6 | 6.28 | 0.02 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-0003 #23 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8137 | 162.7 | 6.41 | 0.02 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-0003 #24 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8244 | 164.8 | 6.49 | 0.02 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-0003 #25 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8382 | 167.6 | 6.6 | 0.02 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-0003 #26 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8525 | 170.5 | 6.71 | 0.02 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-0003 #27 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8702 | 174.0 | 6.85 | 0.02 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-0003 #28 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 8919 | 178.3 | 7.02 | 0.02 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-0003 #29 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 9214 | 184.2 | 7.25 | 0.02 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-0003 #30 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 9752 | 195.0 | 7.68 | 0.02 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-0003 #31 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-0003 #32 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-0003 #33 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-0003 #34 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-0003 #35 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-0003 #36 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-0003 #37 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-0003 #38 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-0003 #39 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-0003 #40 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-0003 #41 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-0003 #42 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-0003 #43 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-0003 #44 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-0003 #45 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-0003 #46 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-0003 #47 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-0003 #48 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-0003 #49 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-0003 #50 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-0003 #51 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-0003 #52 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-0003 #53 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-0003 #54 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-0003 #55 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-0003 #56 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-0003 #57 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-0003 #58 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-0003 #59 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-0003 #60 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-0003 A drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5355 | 107.1 | 4.22 | 0.02 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-0003 B drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5265 | 210.6 | 8.29 | 0.04 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-0003 C drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5178 | 207.1 | 8.15 | 0.04 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-0003 D drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5094 | 203.7 | 8.02 | 0.04 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-0003 F drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 4876 | 195.0 | 7.68 | 0.04 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-0003 G drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 4801 | 192.0 | 7.56 | 0.04 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-0003 H drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4711 | 188.4 | 7.42 | 0.04 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-0003 I drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4607 | 184.2 | 7.25 | 0.04 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-0003 J drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4524 | 180.9 | 7.12 | 0.04 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-0003 K drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4459 | 178.3 | 7.02 | 0.04 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-0003 L drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 4321 | 172.8 | 6.8 | 0.04 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-0003 M drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 4248 | 169.9 | 6.69 | 0.04 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-0003 N drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 4149 | 165.9 | 6.53 | 0.04 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-0003 O drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 3965 | 158.6 | 6.24 | 0.04 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-0003 P drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 3879 | 155.1 | 6.11 | 0.04 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-0003 Q drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 3774 | 150.9 | 5.94 | 0.04 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-0003 R drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 3696 | 147.8 | 5.82 | 0.04 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-0003 S drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 3601 | 144.0 | 5.67 | 0.04 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-0003 T drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 3500 | 140.0 | 5.51 | 0.04 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-0003 U drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 3405 | 136.2 | 5.36 | 0.04 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-0003 V drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 3324 | 132.9 | 5.23 | 0.04 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-0003 W drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 3246 | 129.8 | 5.11 | 0.04 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-0003 X drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 3156 | 126.2 | 4.97 | 0.04 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-0003 Y drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 3101 | 124.0 | 4.88 | 0.04 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-0003 Z drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 3034 | 121.3 | 4.78 | 0.04 |  |  |  |  |  | 10.49 |
+| Accusize set 1011-0004 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 835 | 60.1 | 2.37 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R9/16" corner rounding HSS cutter 1-5/16" shank 3/4" OAL 4" | 954 | 68.6 | 2.7 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R5/8" corner rounding HSS cutter 1-15/16" shank 3/4" OAL 4" | 646 | 46.5 | 1.83 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 556 | 40.0 | 1.57 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1810-0100 3/16" 2FL end mill HSS TiN LOC 7/16" OAL 2-5/16" | 6683 | 267.3 | 10.52 | 0.02 | 2.381 | 0.476 | 7.144 | 0.381 | 11.113 |  |
+| Accusize set 1810-0100 1/4" 2FL end mill HSS TiN LOC 1/2" OAL 2-5/16" | 5012 | 400.9 | 15.78 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize set 1810-0100 5/16" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 4010 | 320.8 | 12.63 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 14.287 |  |
+| Accusize set 1810-0100 3/8" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 3341 | 267.2 | 10.52 | 0.04 | 4.763 | 0.953 | 14.287 | 0.762 | 14.287 |  |
+| Accusize set 1810-0100 7/16" 2FL end mill HSS TiN LOC 13/16" OAL 2-1/2" | 2864 | 229.1 | 9.02 | 0.04 | 5.556 | 1.111 | 16.669 | 0.889 | 20.637 |  |
+| Accusize set 1810-0100 1/2" 2FL end mill HSS TiN LOC 1" OAL 3" | 2506 | 280.6 | 11.05 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize set 1810-0100 9/16" 2FL end mill HSS TiN LOC 1-1/8" OAL 3-1/8" | 2227 | 249.4 | 9.82 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize set 1810-0100 5/8" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 2005 | 224.5 | 8.84 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 33.337 |  |
+| Accusize set 1810-0100 11/16" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 1822 | 204.0 | 8.03 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 33.337 |  |
+| Accusize set 1810-0100 3/4" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-9/16" | 1670 | 187.0 | 7.36 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 33.337 |  |
+| Accusize set 1810-0100 7/16" 4FL end mill HSS TiN LOC 1" OAL 2-11/16" | 2864 | 458.2 | 18.04 | 0.04 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize set 1810-0100 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/8" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 3/4" 4FL end mill HSS LOC 1-5/8" OAL 3-7/8" | 1670 | 374.0 | 14.72 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 7/8" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 1432 | 412.4 | 16.24 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize set 1822-0206 1" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 1253 | 360.8 | 14.2 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize set 1822-0206 1-1/8" 6FL end mill HSS LOC 2" OAL 4-1/4" | 1113 | 480.8 | 18.93 | 0.072 | 14.287 | 2.857 | 42.862 | 2.286 | 50.8 |  |
+| Accusize set 1822-0206 1-1/4" 6FL end mill HSS LOC 2" OAL 4-1/4" | 1002 | 432.8 | 17.04 | 0.072 | 15.875 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize set 1822-0206 1-1/2" 6FL end mill HSS LOC 2" OAL 4-1/4" | 835 | 360.7 | 14.2 | 0.072 | 19.05 | 3.81 | 50.8 | 3.048 | 50.8 |  |
+| Accusize set 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 65.5 | 2.58 | 0.072 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/8" x 3/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1/2" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/4" x 5/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1-3/8" x 9/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 65.5 | 2.58 | 0.072 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.1 1/8" x 3/64" 60deg HSS OAL 4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.2 3/16" x 5/64" 60deg HSS OAL 4" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.3 1/4" x 7/64" 60deg HSS OAL 4" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.4 5/16" x 1/8" 60deg HSS OAL 4" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.5 7/16" x 3/16" 60deg HSS OAL 4" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.1 1/8" x 3/64" 60deg HSS TiAlN OAL 1-1/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.2 3/16" x 5/64" 60deg HSS TiAlN OAL 1-7/8" | 6683 | 133.6 | 5.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.3 1/4" x 7/64" 60deg HSS TiAlN OAL 2" | 5012 | 200.4 | 7.89 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.4 5/16" x 1/8" 60deg HSS TiAlN OAL 2-1/8" | 4010 | 160.4 | 6.31 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.5 7/16" x 3/16" 60deg HSS TiAlN OAL 2-3/4" | 2864 | 114.5 | 4.51 | 0.04 |  |  |  |  |  |  |
+| Accusize set H516-6502 9/16" drill 118deg HSS LOC 3" OAL 6" | 2227 | 124.7 | 4.91 | 0.056 |  |  |  |  |  | 14.287 |
+| Accusize set H516-6502 5/8" drill 118deg HSS LOC 3" OAL 6" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  | 15.875 |
+| Accusize set H516-6502 11/16" drill 118deg HSS LOC 3" OAL 6" | 1822 | 102.0 | 4.02 | 0.056 |  |  |  |  |  | 17.462 |
+| Accusize set H516-6502 3/4" drill 118deg HSS LOC 3" OAL 6" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  | 19.05 |
+| Accusize set H516-6502 13/16" drill 118deg HSS LOC 3" OAL 6" | 1542 | 111.0 | 4.37 | 0.072 |  |  |  |  |  | 20.637 |
+| Accusize set H516-6502 7/8" drill 118deg HSS LOC 3" OAL 6" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  | 22.225 |
+| Accusize set H516-6502 15/16" drill 118deg HSS LOC 3" OAL 6" | 1336 | 96.1 | 3.78 | 0.072 |  |  |  |  |  | 23.812 |
+| Accusize set H516-6502 1" drill 118deg HSS LOC 3" OAL 6" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  | 25.4 |
+| Accusize set H516-6506 33/64" drill 118deg HSS LOC 3" OAL 6" | 2430 | 136.0 | 5.35 | 0.056 |  |  |  |  |  | 13.097 |
+| Accusize set H516-6506 17/32" drill 118deg HSS LOC 3" OAL 6" | 2358 | 132.0 | 5.2 | 0.056 |  |  |  |  |  | 13.494 |
+| Accusize set H516-6506 35/64" drill 118deg HSS LOC 3" OAL 6" | 2291 | 128.2 | 5.05 | 0.056 |  |  |  |  |  | 13.891 |
+| Accusize set H516-6506 37/64" drill 118deg HSS LOC 3" OAL 6" | 2167 | 121.3 | 4.78 | 0.056 |  |  |  |  |  | 14.684 |
+| Accusize set H516-6506 19/32" drill 118deg HSS LOC 3" OAL 6" | 2110 | 118.1 | 4.65 | 0.056 |  |  |  |  |  | 15.081 |
+| Accusize set H516-6506 39/64" drill 118deg HSS LOC 3" OAL 6" | 2056 | 115.1 | 4.53 | 0.056 |  |  |  |  |  | 15.478 |
+| Accusize set H516-6506 41/64" drill 118deg HSS LOC 3" OAL 6" | 1956 | 109.5 | 4.31 | 0.056 |  |  |  |  |  | 16.272 |
+| Accusize set H516-6506 21/32" drill 118deg HSS LOC 3" OAL 6" | 1909 | 106.9 | 4.21 | 0.056 |  |  |  |  |  | 16.669 |
+| Accusize set H516-6506 43/64" drill 118deg HSS LOC 3" OAL 6" | 1865 | 104.4 | 4.11 | 0.056 |  |  |  |  |  | 17.066 |
+| Accusize set H516-6506 45/64" drill 118deg HSS LOC 3" OAL 6" | 1782 | 99.7 | 3.93 | 0.056 |  |  |  |  |  | 17.859 |
+| Accusize set H516-6506 23/32" drill 118deg HSS LOC 3" OAL 6" | 1743 | 97.6 | 3.84 | 0.056 |  |  |  |  |  | 18.256 |
+| Accusize set H516-6506 47/64" drill 118deg HSS LOC 3" OAL 6" | 1706 | 95.5 | 3.76 | 0.056 |  |  |  |  |  | 18.653 |
+| Accusize set H516-6506 49/64" drill 118deg HSS LOC 3" OAL 6" | 1636 | 91.6 | 3.61 | 0.056 |  |  |  |  |  | 19.447 |
+| Accusize set H516-6506 25/32" drill 118deg HSS LOC 3" OAL 6" | 1604 | 89.8 | 3.54 | 0.056 |  |  |  |  |  | 19.844 |
+| Accusize set H516-6506 51/64" drill 118deg HSS LOC 3" OAL 6" | 1572 | 113.1 | 4.45 | 0.072 |  |  |  |  |  | 20.241 |
+| Accusize set H516-6506 53/64" drill 118deg HSS LOC 3" OAL 6" | 1513 | 108.9 | 4.29 | 0.072 |  |  |  |  |  | 21.034 |
+| Accusize set H516-6506 27/32" drill 118deg HSS LOC 3" OAL 6" | 1485 | 106.9 | 4.21 | 0.072 |  |  |  |  |  | 21.431 |
+| Accusize set H516-6506 55/64" drill 118deg HSS LOC 3" OAL 6" | 1458 | 104.9 | 4.13 | 0.072 |  |  |  |  |  | 21.828 |
+| Accusize set H516-6506 57/64" drill 118deg HSS LOC 3" OAL 6" | 1407 | 101.3 | 3.99 | 0.072 |  |  |  |  |  | 22.622 |
+| Accusize set H516-6506 29/32" drill 118deg HSS LOC 3" OAL 6" | 1382 | 99.5 | 3.92 | 0.072 |  |  |  |  |  | 23.019 |
+| Accusize set H516-6506 59/64" drill 118deg HSS LOC 3" OAL 6" | 1359 | 97.8 | 3.85 | 0.072 |  |  |  |  |  | 23.416 |
+| Accusize set H516-6506 61/64" drill 118deg HSS LOC 3" OAL 6" | 1314 | 94.6 | 3.72 | 0.072 |  |  |  |  |  | 24.209 |
+| Accusize set H516-6506 31/32" drill 118deg HSS LOC 3" OAL 6" | 1293 | 93.0 | 3.66 | 0.072 |  |  |  |  |  | 24.606 |
+| Accusize set H516-6506 63/64" drill 118deg HSS LOC 3" OAL 6" | 1273 | 91.6 | 3.61 | 0.072 |  |  |  |  |  | 25.003 |
+| Accusize set 0522-1808 3/8" car reamer HSS flute 2-3/4" OAL 4-5/8" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0522-1808 1/2" car reamer HSS flute 4" OAL 5-7/8" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0522-1808 9/16" car reamer HSS flute 4-3/8" OAL 6-1/4" | 2227 | 124.7 | 4.91 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0522-1808 5/8" car reamer HSS flute 4-1/2" OAL 6-3/8" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0522-1808 3/4" car reamer HSS flute 5" OAL 6-7/8" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0422-1003 #1 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5496 | 109.9 | 4.33 | 0.02 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-1003 #2 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5670 | 113.4 | 4.46 | 0.02 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-1003 #3 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 5883 | 117.6 | 4.63 | 0.02 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-1003 #4 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 5996 | 119.9 | 4.72 | 0.02 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-1003 #5 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 6098 | 121.9 | 4.8 | 0.02 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-1003 #6 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 6143 | 122.8 | 4.83 | 0.02 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-1003 #7 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6234 | 124.6 | 4.91 | 0.02 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-1003 #8 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6297 | 125.9 | 4.96 | 0.02 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-1003 #9 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6393 | 127.8 | 5.03 | 0.02 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-1003 #10 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6476 | 129.5 | 5.1 | 0.02 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-1003 #11 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6561 | 131.2 | 5.17 | 0.02 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-1003 #12 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6630 | 132.6 | 5.22 | 0.02 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-1003 #13 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 6773 | 135.4 | 5.33 | 0.02 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-1003 #14 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 6885 | 137.7 | 5.42 | 0.02 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-1003 #15 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 6962 | 139.2 | 5.48 | 0.02 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-1003 #16 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 7080 | 141.6 | 5.57 | 0.02 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-1003 #17 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 7243 | 144.8 | 5.7 | 0.02 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-1003 #18 drill 135deg HSS LOC 2" OAL 3-1/8" | 7393 | 147.8 | 5.82 | 0.02 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-1003 #19 drill 135deg HSS LOC 2" OAL 3-1/8" | 7549 | 150.9 | 5.94 | 0.02 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-1003 #20 drill 135deg HSS LOC 2" OAL 3-1/8" | 7783 | 155.6 | 6.13 | 0.02 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-1003 #21 drill 135deg HSS LOC 2" OAL 3-1/8" | 7881 | 157.6 | 6.2 | 0.02 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-1003 #22 drill 135deg HSS LOC 2" OAL 3-1/8" | 7982 | 159.6 | 6.28 | 0.02 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-1003 #23 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8137 | 162.7 | 6.41 | 0.02 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-1003 #24 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8244 | 164.8 | 6.49 | 0.02 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-1003 #25 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8382 | 167.6 | 6.6 | 0.02 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-1003 #26 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8525 | 170.5 | 6.71 | 0.02 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-1003 #27 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8702 | 174.0 | 6.85 | 0.02 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-1003 #28 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 8919 | 178.3 | 7.02 | 0.02 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-1003 #29 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 9214 | 184.2 | 7.25 | 0.02 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-1003 #30 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 9752 | 195.0 | 7.68 | 0.02 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-1003 #31 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-1003 #32 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-1003 #33 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-1003 #34 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-1003 #35 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-1003 #36 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-1003 #37 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-1003 #38 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-1003 #39 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-1003 #40 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-1003 #41 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-1003 #42 drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-1003 #43 drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-1003 #44 drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-1003 #45 drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-1003 #46 drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-1003 #47 drill 135deg HSS LOC 1" OAL 2" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-1003 #48 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-1003 #49 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-1003 #50 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-1003 #51 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-1003 #52 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-1003 #53 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-1003 #54 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-1003 #55 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-1003 #56 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-1003 #57 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-1003 #58 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-1003 #59 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-1003 #60 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-1003 A drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5355 | 107.1 | 4.22 | 0.02 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-1003 B drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5265 | 210.6 | 8.29 | 0.04 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-1003 C drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5178 | 207.1 | 8.15 | 0.04 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-1003 D drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5094 | 203.7 | 8.02 | 0.04 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-1003 F drill 135deg HSS LOC 2-3/4" OAL 4" | 4876 | 195.0 | 7.68 | 0.04 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-1003 G drill 135deg HSS LOC 2-3/4" OAL 4" | 4801 | 192.0 | 7.56 | 0.04 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-1003 H drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4711 | 188.4 | 7.42 | 0.04 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-1003 I drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4607 | 184.2 | 7.25 | 0.04 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-1003 J drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4524 | 180.9 | 7.12 | 0.04 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-1003 K drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4459 | 178.3 | 7.02 | 0.04 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-1003 L drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 4321 | 172.8 | 6.8 | 0.04 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-1003 M drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 4248 | 169.9 | 6.69 | 0.04 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-1003 N drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 4149 | 165.9 | 6.53 | 0.04 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-1003 O drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 3965 | 158.6 | 6.24 | 0.04 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-1003 P drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 3879 | 155.1 | 6.11 | 0.04 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-1003 Q drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 3774 | 150.9 | 5.94 | 0.04 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-1003 R drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 3696 | 147.8 | 5.82 | 0.04 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-1003 S drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 3601 | 144.0 | 5.67 | 0.04 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-1003 T drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 3500 | 140.0 | 5.51 | 0.04 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-1003 U drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 3405 | 136.2 | 5.36 | 0.04 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-1003 V drill 135deg HSS LOC 3-5/8" OAL 5" | 3324 | 132.9 | 5.23 | 0.04 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-1003 W drill 135deg HSS LOC 3-5/8" OAL 5" | 3246 | 129.8 | 5.11 | 0.04 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-1003 X drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 3156 | 126.2 | 4.97 | 0.04 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-1003 Y drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 3101 | 124.0 | 4.88 | 0.04 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-1003 Z drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 3034 | 121.3 | 4.78 | 0.04 |  |  |  |  |  | 10.49 |
+
+### accusize-inch - mild steel
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 0021-0808 1/2" 2FL end mill router bit carbide LOC 1-1/2" OAL 3.2008" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 38.1 |  |
+| Accusize 0021-0818 1/2" 2FL end mill router bit carbide LOC 2" OAL 3.7126" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0021-0828 1/2" 2FL end mill router bit carbide LOC 3" OAL 4.6063" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 76.2 |  |
+| Accusize 0193-6327 1/2" 2FL bull nose R1/64" carbide LOC 1" OAL 3" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 0193-6400 5/8" 2FL bull nose R1/64" carbide LOC 1-1/4" OAL 3-5/8" | 2406 | 269.4 | 10.61 | 0.056 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0193-6483 3/4" 2FL bull nose R1/64" carbide LOC 1-1/2" OAL 4-1/8" | 2005 | 224.5 | 8.84 | 0.056 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0193-6640 1" 2FL bull nose R1/64" carbide LOC 1-3/4" OAL 4-3/4" | 1503 | 216.4 | 8.52 | 0.072 | 6.35 | 2.54 | 38.1 | 2.032 | 44.45 |  |
+| Accusize 1008-0014 1/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 6015 | 481.2 | 18.94 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1008-0516 5/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 4812 | 384.9 | 15.15 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1008-0038 3/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 4010 | 320.8 | 12.63 | 0.04 | 2.381 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1008-0012 1/2" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1008-0916 9/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 2673 | 299.3 | 11.78 | 0.056 | 3.572 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1008-0058 5/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 2406 | 269.4 | 10.61 | 0.056 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1008-0034 3/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2005 | 224.5 | 8.84 | 0.056 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1008-0078 7/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1718 | 247.3 | 9.74 | 0.072 | 5.556 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1008-0001 1" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1503 | 216.4 | 8.52 | 0.072 | 6.35 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 1007-0018 1/8" 4FL end mill carbide LOC 1/4" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 1007-0014 1/4" 4FL end mill carbide LOC 1/2" OAL 2-1/2" | 6015 | 962.4 | 37.89 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 1006-0116 1/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/16" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1006-0014 1/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 6015 | 962.4 | 37.89 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1006-0516 5/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 4812 | 769.9 | 30.31 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1006-0038 3/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 4010 | 641.6 | 25.26 | 0.04 | 2.381 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1006-0012 1/2" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 3007 | 673.5 | 26.52 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1006-0916 9/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 2673 | 598.7 | 23.57 | 0.056 | 3.572 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1006-0058 5/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 2406 | 538.9 | 21.22 | 0.056 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1006-0034 3/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2005 | 449.1 | 17.68 | 0.056 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1006-0078 7/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1718 | 494.7 | 19.48 | 0.072 | 5.556 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1006-0001 1" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1503 | 432.8 | 17.04 | 0.072 | 6.35 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0412-0916 9/16" drill 135deg HSS LOC 3" OAL 6" | 445 | 18.6 | 0.73 | 0.042 |  |  |  |  |  | 14.287 |
+| Accusize 0412-0058 5/8" drill 135deg HSS LOC 3" OAL 6" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  | 15.875 |
+| Accusize 0412-1116 11/16" drill 135deg HSS LOC 3" OAL 6" | 364 | 15.2 | 0.6 | 0.042 |  |  |  |  |  | 17.462 |
+| Accusize 0412-0034 3/4" drill 135deg HSS LOC 3" OAL 6" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  | 19.05 |
+| Accusize 0412-1316 13/16" drill 135deg HSS LOC 3" OAL 6" | 308 | 16.6 | 0.65 | 0.054 |  |  |  |  |  | 20.637 |
+| Accusize 0412-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  | 22.225 |
+| Accusize 0434-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  | 22.225 |
+| Accusize 0412-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  | 23.812 |
+| Accusize 0434-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  | 23.812 |
+| Accusize 0412-0001 1" drill 135deg HSS LOC 3" OAL 6" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0001 1" drill 135deg HSS LOC 3" OAL 6" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0118 1-1/8" drill 135deg HSS LOC 3" OAL 6" | 222 | 11.9 | 0.47 | 0.054 |  |  |  |  |  | 28.575 |
+| Accusize 0412-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 200 | 10.8 | 0.43 | 0.054 |  |  |  |  |  | 31.75 |
+| Accusize 0434-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 200 | 10.8 | 0.43 | 0.054 |  |  |  |  |  | 31.75 |
+| Accusize 0412-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 182 | 9.8 | 0.39 | 0.054 |  |  |  |  |  | 34.925 |
+| Accusize 0434-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 182 | 9.8 | 0.39 | 0.054 |  |  |  |  |  | 34.925 |
+| Accusize 0412-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 167 | 9.0 | 0.35 | 0.054 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 167 | 9.0 | 0.35 | 0.054 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0158 1-5/8" drill 135deg HSS LOC 3" OAL 6" | 154 | 8.3 | 0.33 | 0.054 |  |  |  |  |  | 41.275 |
+| Accusize 0012-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.4803" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0012-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2005 | 224.5 | 8.84 | 0.056 | 4.763 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0012-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1718 | 247.3 | 9.74 | 0.072 | 5.556 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0012-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1503 | 216.4 | 8.52 | 0.072 | 6.35 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0012-0114 1-1/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1203 | 173.2 | 6.82 | 0.072 | 7.938 | 3.175 | 20.0 | 2.54 | 20.0 |  |
+| Accusize 0012-0112 1-1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1002 | 144.2 | 5.68 | 0.072 | 9.525 | 3.81 | 20.0 | 3.048 | 20.0 |  |
+| Accusize 0012-0002 2" 2FL end mill bottom-cleaning router bit carbide LOC .5906" OAL 2.0866" | 751 | 108.1 | 4.26 | 0.072 | 12.7 | 5.08 | 15.0 | 4.064 | 15.0 |  |
+| Accusize 0014-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 3007 | 336.7 | 13.26 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0014-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 2005 | 224.5 | 8.84 | 0.056 | 4.763 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0014-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 1718 | 247.3 | 9.74 | 0.072 | 5.556 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0014-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 1503 | 216.4 | 8.52 | 0.072 | 6.35 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0523-6025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 364 | 15.2 | 0.6 | 0.042 |  |  |  |  |  |  |
+| Accusize 0523-6035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 308 | 16.6 | 0.65 | 0.054 |  |  |  |  |  |  |
+| Accusize 0523-6045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  |  |
+| Accusize 0523-6055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 235 | 12.6 | 0.5 | 0.054 |  |  |  |  |  |  |
+| Accusize 1523-8025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 364 | 15.2 | 0.6 | 0.042 |  |  |  |  |  |  |
+| Accusize 1523-8035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 308 | 16.6 | 0.65 | 0.054 |  |  |  |  |  |  |
+| Accusize 1523-8045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  |  |
+| Accusize 1523-8055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 235 | 12.6 | 0.5 | 0.054 |  |  |  |  |  |  |
+| Accusize 1104-0014 1/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 1002 | 30.0 | 1.18 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1104-0516 5/16" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 802 | 24.0 | 0.94 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1104-0038 3/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 668 | 20.0 | 0.79 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1104-0012 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 501 | 21.0 | 0.83 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1104-0120 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4" | 501 | 21.0 | 0.83 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1104-0058 5/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 401 | 16.8 | 0.66 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1104-0034 3/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 334 | 14.0 | 0.55 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1104-0001 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 250 | 13.5 | 0.53 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1104-0031 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 250 | 13.5 | 0.53 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 0002-1014 1/8" 3FL end mill carbide ZrN LOC 1/4" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 0002-1016 1/8" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 600.0 | 23.62 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 0002-0425 1/8" 3FL end mill carbide ZrN LOC 1/2" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0002-1018 3/16" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 8020 | 481.2 | 18.94 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 9.525 |  |
+| Accusize 0002-0435 3/16" 3FL end mill carbide ZrN LOC 5/8" OAL 2" | 8020 | 481.2 | 18.94 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0002-1020 1/4" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 6015 | 721.8 | 28.42 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 9.525 |  |
+| Accusize 0002-1022 1/4" 3FL end mill carbide ZrN LOC 1/2" OAL 2" | 6015 | 721.8 | 28.42 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0002-0409 1/4" 3FL end mill carbide ZrN LOC 3/4" OAL 2-1/2" | 6015 | 721.8 | 28.42 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0002-0410 1/4" 3FL end mill carbide ZrN LOC 1-1/2" OAL 4" | 6015 | 721.8 | 28.42 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 38.1 |  |
+| Accusize 0002-1024 5/16" 3FL end mill carbide ZrN LOC 7/16" OAL 2" | 4812 | 577.4 | 22.73 | 0.04 | 1.984 | 0.794 | 11.113 | 0.635 | 11.113 |  |
+| Accusize 0002-0475 5/16" 3FL end mill carbide ZrN LOC 7/8" OAL 2-1/2" | 4812 | 577.4 | 22.73 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0007-0334 1/16" 4FL bull nose R.01" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0337 1/16" 4FL bull nose R.015" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0979 3/32" 4FL bull nose R.01" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.298 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0982 3/32" 4FL bull nose R.015" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.298 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0985 3/32" 4FL bull nose R.02" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.298 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0742 1/8" 4FL bull nose R.01" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0007-0745 1/8" 4FL bull nose R.015" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0174 1/8" 4FL end mill carbide GMS² LOC 1/2" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0598 1/8" 4FL end mill carbide WTF LOC 1/2" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0196 3/16" 4FL end mill carbide GMS² LOC 5/8" OAL 2" | 8020 | 641.6 | 25.26 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0620 3/16" 4FL end mill carbide WTF LOC 5/8" OAL 2" | 8020 | 641.6 | 25.26 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0144 1/4" 4FL end mill carbide GMS² LOC 3/4" OAL 2-1/2" | 6015 | 962.4 | 37.89 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0000-0568 1/4" 4FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 6015 | 962.4 | 37.89 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0305 1/8" 4FL end mill carbide GMX-35 LOC 1/2" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0001-0535 5/32" 4FL end mill carbide GMX-35 LOC 1/2" OAL 2" | 9624 | 769.9 | 30.31 | 0.02 | 0.992 | 0.397 | 5.953 | 0.318 | 12.7 |  |
+| Accusize 0001-0344 3/16" 4FL end mill carbide GMX-35 LOC 5/8" OAL 2" | 8020 | 641.6 | 25.26 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0001-0248 1/4" 4FL end mill carbide GMX-35 LOC 3/4" OAL 2-1/2" | 6015 | 962.4 | 37.89 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0502 5/16" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 4812 | 769.9 | 30.31 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0001-0456 3/8" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 4010 | 641.6 | 25.26 | 0.04 | 2.381 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0007-0676 1/64" 4FL end mill carbide TiALN LOC 1/32" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.05 | 0.02 | 0.298 | 0.016 | 0.397 |  |
+| Accusize 0007-0514 1/32" 4FL end mill carbide TiALN LOC 5/64" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.099 | 0.04 | 0.595 | 0.032 | 0.992 |  |
+| Accusize 0007-1108 3/64" 4FL end mill carbide TiALN LOC 7/64" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.149 | 0.06 | 0.893 | 0.048 | 1.389 |  |
+| Accusize 0007-0325 1/16" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-1297 5/64" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.01 | 0.248 | 0.099 | 1.488 | 0.079 | 2.381 |  |
+| Accusize 0003-2380 1/4" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 6015 | 1443.6 | 56.83 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2381 1/4" 6FL ball nose carbide WTF LOC 1/2" OAL 2" | 6015 | 1443.6 | 56.83 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2376 1/4" 6FL ball nose carbide GMS2 LOC 3/4" OAL 2-1/2" | 6015 | 1443.6 | 56.83 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2377 1/4" 6FL ball nose carbide WTF LOC 3/4" OAL 2-1/2" | 6015 | 1443.6 | 56.83 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2378 1/4" 6FL ball nose carbide GMS2 LOC 1-1/4" OAL 3" | 6015 | 1443.6 | 56.83 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2379 1/4" 6FL ball nose carbide WTF LOC 1-1/4" OAL 3" | 6015 | 1443.6 | 56.83 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2404 5/16" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 4812 | 1154.8 | 45.46 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2405 5/16" 6FL ball nose carbide LOC 1/2" OAL 2" | 4812 | 1154.8 | 45.46 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2030 1/4" 7FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 6015 | 1684.2 | 66.31 | 0.04 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2105 5/16" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 4812 | 1347.3 | 53.04 | 0.04 | 1.984 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0003-2085 3/8" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 4010 | 1122.8 | 44.2 | 0.04 | 2.381 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0003-2137 7/16" 7FL end mill carbide WTF LOC 1" OAL 2-1/2" | 3437 | 962.3 | 37.89 | 0.04 | 2.778 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize 0003-2000 1/2" 7FL end mill carbide WTF LOC 1-1/4" OAL 3" | 3007 | 1178.7 | 46.41 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 0003-2117 5/8" 7FL end mill carbide WTF LOC 1-1/4" OAL 3-1/2" | 2406 | 943.1 | 37.13 | 0.056 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0003-2057 3/4" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 2005 | 785.9 | 30.94 | 0.056 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0003-1932 1" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 1503 | 757.5 | 29.82 | 0.072 | 6.35 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0003-1976 1-1/4" 7FL end mill carbide WTF LOC 2" OAL 4-1/2" | 1203 | 606.3 | 23.87 | 0.072 | 7.938 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize 0003-0254 1/2" 7FL bull nose R.09" carbide GMS² LOC 2" OAL 4" | 3007 | 1178.7 | 46.41 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2028 1/2" 7FL bull nose R.09" carbide WTF LOC 2" OAL 4" | 3007 | 1178.7 | 46.41 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2448 1/2" 7FL bull nose R.06" carbide GMS² LOC 2-1/2" OAL 5" | 3007 | 1178.7 | 46.41 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0003-2449 1/2" 7FL bull nose R.06" carbide WTF LOC 2-1/2" OAL 5" | 3007 | 1178.7 | 46.41 | 0.056 | 3.175 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0522-0038 3/8" bridge (aligning) reamer HSS flute 2-3/4" OAL 4-5/8" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize 0522-0012 1/2" bridge (aligning) reamer HSS flute 4" OAL 5-7/8" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 0522-0058 5/8" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize 0522-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 364 | 15.2 | 0.6 | 0.042 |  |  |  |  |  |  |
+| Accusize 0522-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 0522-1316 13/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 308 | 16.6 | 0.65 | 0.054 |  |  |  |  |  |  |
+| Accusize 0522-0078 7/8" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  |  |
+| Accusize 0522-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  |  |
+| Accusize 0522-0001 1" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize 0522-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 235 | 12.6 | 0.5 | 0.054 |  |  |  |  |  |  |
+| Accusize 0521-0916 9/16" bridge (aligning) reamer HSS flute 4" OAL 5-1/2" | 445 | 18.6 | 0.73 | 0.042 |  |  |  |  |  |  |
+| Accusize 0521-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 364 | 15.2 | 0.6 | 0.042 |  |  |  |  |  |  |
+| Accusize 0521-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 0521-0316 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 308 | 16.6 | 0.65 | 0.054 |  |  |  |  |  |  |
+| Accusize 0521-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  |  |
+| Accusize 0521-0001 1" bridge (aligning) reamer HSS flute 5" OAL 7" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize 0521-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 235 | 12.6 | 0.5 | 0.054 |  |  |  |  |  |  |
+| Accusize 0521-1316 1-3/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 211 | 11.3 | 0.44 | 0.054 |  |  |  |  |  |  |
+| Accusize 0521-0114 1-1/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 200 | 10.8 | 0.43 | 0.054 |  |  |  |  |  |  |
+| Accusize 2810-0332 R3/32" concave radius cutter HSS 3/4" width 3/8" shank 1/2" OAL 3" | 334 | 84.1 | 3.31 | 0.042 |  |  |  |  |  |  |
+| Accusize 2810-0018 R1/8" concave radius cutter HSS 1" width 7/16" shank 3/4" OAL 3-1/2" | 250 | 81.0 | 3.19 | 0.054 |  |  |  |  |  |  |
+| Accusize 2810-0532 R5/32" concave radius cutter HSS 1" width 9/16" shank 3/4" OAL 3-1/2" | 250 | 81.0 | 3.19 | 0.054 |  |  |  |  |  |  |
+| Accusize 2810-0316 R3/16" concave radius cutter HSS 1" width 5/8" shank 3/4" OAL 3-1/2" | 250 | 81.0 | 3.19 | 0.054 |  |  |  |  |  |  |
+| Accusize 2810-0014 R1/4" concave radius cutter HSS 1-1/4" width 13/16" shank 3/4" OAL 4" | 200 | 43.2 | 1.7 | 0.054 |  |  |  |  |  |  |
+| Accusize 2805-0332 R3/32" convex radius cutter HSS 7/8" width 3/16" shank 1/2" OAL 3" | 286 | 92.6 | 3.65 | 0.054 |  |  |  |  |  |  |
+| Accusize 2805-0018 R1/8" convex radius cutter HSS 1-1/4" width 1/4" shank 3/4" OAL 3-1/2" | 200 | 64.8 | 2.55 | 0.054 |  |  |  |  |  |  |
+| Accusize 2805-0532 R5/32" convex radius cutter HSS 1-5/16" width 5/16" shank 3/4" OAL 3-1/2" | 190 | 61.5 | 2.42 | 0.054 |  |  |  |  |  |  |
+| Accusize 2805-0316 R3/16" convex radius cutter HSS 1-3/8" width 3/8" shank 3/4" OAL 3-1/2" | 182 | 58.9 | 2.32 | 0.054 |  |  |  |  |  |  |
+| Accusize 2805-0014 R1/4" convex radius cutter HSS 1-1/2" width 1/2" shank 3/4" OAL 4" | 167 | 36.0 | 1.42 | 0.054 |  |  |  |  |  |  |
+| Accusize 1400-3201 1/8" 4FL end mill HSS TiN LOC 3/8" OAL 2-5/16" | 2005 | 120.3 | 4.74 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 1400-3203 3/16" 4FL end mill HSS TiN LOC 1/2" OAL 2-3/8" | 1336 | 80.1 | 3.15 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize 1400-3205 1/4" 4FL end mill HSS TiN LOC 5/8" OAL 2-7/16" | 1002 | 120.2 | 4.73 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 1400-3207 5/16" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 802 | 96.2 | 3.79 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1400-3209 3/8" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 668 | 80.1 | 3.15 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1400-3211 1/2" 4FL end mill HSS TiN LOC 1-1/4" OAL 3-1/4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1400-3213 5/8" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 401 | 67.3 | 2.65 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1400-3214 9/16" 4FL end mill HSS TiN LOC 1-3/8" OAL 3-3/8" | 445 | 74.7 | 2.94 | 0.042 | 3.572 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1400-3215 11/16" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 364 | 61.1 | 2.41 | 0.042 | 4.366 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1400-3217 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-7/8" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1400-3218 7/8" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 286 | 61.7 | 2.43 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 1400-3220 1" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 250 | 54.0 | 2.13 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize 1400-3221 1" 4FL end mill HSS TiN LOC 2" OAL 4-1/2" | 250 | 54.0 | 2.13 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 0530-0000 center drill No.0 1/8" x 1/32" 60deg HSS OAL 1-1/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  |  |
+| Accusize 0530-0100 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  |  |
+| Accusize 0530-0200 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  |  |
+| Accusize 0530-0300 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  |  |
+| Accusize 0530-0400 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  |  |
+| Accusize 0530-0500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  |  |
+| Accusize 0530-0600 center drill No.6 1/2" x 7/32" 60deg HSS OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-0116 R1/16" corner rounding HSS cutter 7/16" shank 3/8" OAL 2-1/2" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS cutter 5/8" shank 1/2" OAL 3" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS cutter 3/4" shank 1/2" OAL 3" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS cutter 7/8" shank 1/2" OAL 3" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-0334 R3/16" corner rounding HSS cutter 7/8" shank 3/4" OAL 3-1/8" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS cutter 1" shank 1/2" OAL 3-1/8" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS cutter 1-1/8" shank 1/2" OAL 3-1/4" | 222 | 11.9 | 0.47 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-3812 R5/16" corner rounding HSS cutter 1-1/8" shank 7/8" OAL 3-1/2" | 222 | 11.9 | 0.47 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS cutter 1-1/4" shank 1/2" OAL 3-1/2" | 200 | 10.8 | 0.43 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-0578 R3/8" corner rounding HSS cutter 1-1/4" shank 7/8" OAL 3-3/4" | 200 | 10.8 | 0.43 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-1201 R1/2" corner rounding HSS cutter 1-1/2" shank 1" OAL 4-1/8" | 167 | 9.0 | 0.35 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-1234 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 167 | 9.0 | 0.35 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-5834 R5/8" corner rounding HSS cutter 1-3/4" shank 3/4" OAL 4" | 143 | 7.7 | 0.3 | 0.054 |  |  |  |  |  |  |
+| Accusize 1011-3434 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 111 | 5.9 | 0.23 | 0.054 |  |  |  |  |  |  |
+| Accusize 2022-0013 1/4"-20NC spiral flute tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize 2022-0015 5/16"-18NC spiral flute tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize 2022-0017 3/8"-16NC spiral flute tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize 2022-0021 1/2"-13NC spiral flute tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-2-56 #2-56NC spiral point tap HSS thread 7/16" OAL 1-3/4" | 500 | 226.79 | 8.93 |  |  |  |  |  |  |  |
+| Accusize SPT-3-48 #3-48NC spiral point tap HSS thread 1/2" OAL 1-13/16" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-4-40 #4-40NC spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-4-48 #4-48NF spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-5-40 #5-40NC spiral point tap HSS thread 5/8" OAL 1-15/16" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-6-32 #6-32NC spiral point tap HSS thread 11/16" OAL 2" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-32 #8-32NC spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-36 #8-36NF spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 352.78 | 13.89 |  |  |  |  |  |  |  |
+| Accusize SPT-10-24 #10-24NC spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-10-32 #10-32NF spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-12-24 #12-24NC spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-12-28 #12-28NF spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-20 1/4"-20NC spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-28 1/4"-28NF spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-18 5/16"-18NC spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-24 5/16"-24NF spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-16 3/8"-16NC spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-24 3/8"-24NF spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-14 7/16"-14NC spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 907.14 | 35.71 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-20 7/16"-20NF spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-13 1/2"-13NC spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-20 1/2"-20NF spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-11 5/8"-11NC spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 401 | 925.95 | 36.45 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-18 5/8"-18NF spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 401 | 565.86 | 22.28 |  |  |  |  |  |  |  |
+| Accusize SPT-3/4-10 3/4"-10NC spiral point tap HSS thread 2" OAL 4-1/4" | 334 | 848.36 | 33.4 |  |  |  |  |  |  |  |
+| Accusize SPT-7/8-9 7/8"-9NC spiral point tap HSS thread 2-7/32" OAL 4-11/16" | 286 | 807.16 | 31.78 |  |  |  |  |  |  |  |
+| Accusize SPT-1-8 1"-8NC spiral point tap HSS thread 2-1/2" OAL 5-1/8" | 250 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize ZD62-001Cx5 center drill #1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  |  |
+| Accusize ZD62-002Cx5 center drill #2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  |  |
+| Accusize ZD62-003Cx5 center drill #3 1/4" x 7/64" 60deg HSS OAL 2" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  |  |
+| Accusize ZD62-004Cx5 center drill #4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  |  |
+| Accusize ZD62-005Cx5 center drill #5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  |  |
+| Accusize ZD62-006Cx5 center drill #6 1/2" x 7/32" 60deg HSS OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize 1002-0014 1/4" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 1002 | 120.2 | 4.73 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1002-0516 5/16" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 802 | 96.2 | 3.79 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1002-0038 3/8" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 668 | 80.1 | 3.15 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1002-0012 1/2" 4FL end mill roughing M42 cobalt LOC 1-1/4" OAL 3-1/4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1002-0120 1/2" 4FL end mill roughing M42 cobalt LOC 2" OAL 4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1002-0916 9/16" 4FL end mill roughing M42 cobalt LOC 1-3/8" OAL 3-3/8" | 445 | 74.7 | 2.94 | 0.042 | 3.572 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1002-0058 5/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 401 | 67.3 | 2.65 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1002-0580 5/8" 4FL end mill roughing M42 cobalt LOC 2-1/2" OAL 4-5/8" | 401 | 67.3 | 2.65 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 63.5 |  |
+| Accusize 1002-1116 11/16" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 364 | 61.1 | 2.41 | 0.042 | 4.366 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1002-0034 3/4" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1002-0340 3/4" 4FL end mill roughing M42 cobalt LOC 3" OAL 5-1/4" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 76.2 |  |
+| Accusize 1002-0078 7/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 4-1/8" | 286 | 61.7 | 2.43 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 41.275 |  |
+| Accusize 1002-1516 15/16" 4FL end mill roughing M42 cobalt LOC 1-7/8" OAL 4-1/8" | 267 | 57.6 | 2.27 | 0.054 | 5.953 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize 1002-0001 1" 5FL end mill roughing M42 cobalt LOC 2" OAL 4-1/2" | 250 | 67.5 | 2.66 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1002-0113 1" 5FL end mill roughing M42 cobalt LOC 3" OAL 5-1/2" | 250 | 67.5 | 2.66 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1002-0114 1" 5FL end mill roughing M42 cobalt LOC 4" OAL 6-1/2" | 250 | 67.5 | 2.66 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize CO-18 1/8" 4FL end mill M42 cobalt LOC 3/8" OAL 2-5/16" | 2005 | 120.3 | 4.74 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize CO-316 3/16" 4FL end mill M42 cobalt LOC 1/2" OAL 2-3/8" | 1336 | 80.1 | 3.15 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize CO-14 1/4" 4FL end mill M42 cobalt LOC 5/8" OAL 2-7/16" | 1002 | 120.2 | 4.73 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize CO-516 5/16" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 802 | 96.2 | 3.79 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize CO-38 3/8" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 668 | 80.1 | 3.15 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize CO-716 7/16" 4FL end mill M42 cobalt LOC 1" OAL 2-3/4" | 572 | 68.6 | 2.7 | 0.03 | 2.778 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize CO-12 1/2" 4FL end mill M42 cobalt LOC 1-1/4" OAL 3-1/4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize CO-916 9/16" 4FL end mill M42 cobalt LOC 1-3/8" OAL 3-3/8" | 445 | 74.7 | 2.94 | 0.042 | 3.572 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize CO-58 5/8" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 401 | 67.3 | 2.65 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize CO-1116 11/16" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 364 | 61.1 | 2.41 | 0.042 | 4.366 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize CO-34 3/4" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-7/8" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize CO-1316 13/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 308 | 66.5 | 2.62 | 0.054 | 5.159 | 2.064 | 30.956 | 1.651 | 47.625 |  |
+| Accusize CO-78 7/8" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 286 | 61.7 | 2.43 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize CO-1516 15/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 267 | 57.6 | 2.27 | 0.054 | 5.953 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize CO-134 1" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 250 | 54.0 | 2.13 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize CO-1 1" 4FL end mill M42 cobalt LOC 2" OAL 4-1/2" | 250 | 54.0 | 2.13 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 6800-4001 1/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/8" OAL 2-5/16" | 2005 | 120.3 | 4.74 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 6800-4021 1/4" 4FL end mill finishing M42 cobalt TiAlN LOC 5/8" OAL 2-7/16" | 1002 | 120.2 | 4.73 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 6800-4041 3/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 668 | 80.1 | 3.15 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 6800-4051 1/2" 4FL end mill finishing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 6800-4061 5/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 401 | 67.3 | 2.65 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 6800-4081 3/4" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-7/8" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 6800-4101 7/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-7/8" OAL 4-1/8" | 286 | 61.7 | 2.43 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 6800-4121 1" 4FL end mill finishing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 250 | 54.0 | 2.13 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 585-0460 center drill No.1 1/8" x 3/64" 60deg carbide OAL 1-1/4" | 10000 | 200.0 | 7.87 | 0.02 |  |  |  |  |  |  |
+| Accusize 585-0782 center drill No.2 3/16" x 5/64" 60deg carbide OAL 1-7/8" | 8020 | 160.4 | 6.31 | 0.02 |  |  |  |  |  |  |
+| Accusize 585-1092 center drill No.3 1/4" x 7/64" 60deg carbide OAL 2" | 6015 | 240.6 | 9.47 | 0.04 |  |  |  |  |  |  |
+| Accusize 585-1250 center drill No.4 5/16" x 1/8" 60deg carbide OAL 2-1/8" | 4812 | 192.4 | 7.57 | 0.04 |  |  |  |  |  |  |
+| Accusize 1102-0014 1/4" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 1002 | 120.2 | 4.73 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1102-0516 5/16" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 802 | 96.2 | 3.79 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1102-0038 3/8" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 668 | 80.1 | 3.15 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1102-0012 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1102-0120 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4" | 501 | 84.1 | 3.31 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1102-0058 5/8" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 401 | 67.3 | 2.65 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1102-0034 3/4" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1102-0001 1" 5FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 250 | 67.5 | 2.66 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1102-0031 1" 5FL end mill roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 250 | 67.5 | 2.66 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1102-0114 1" 5FL end mill roughing M42 cobalt TiAlN LOC 4" OAL 6-1/2" | 250 | 67.5 | 2.66 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize 1006-0018 1/8" 4FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 800.0 | 31.5 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1006-0316 3/16" 4FL end mill carbide TiAlN LOC 5/8" OAL 2" | 8020 | 641.6 | 25.26 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 1008-0116 1/16" 2FL end mill carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 200.0 | 7.87 | 0.01 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1008-0018 1/8" 2FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 400.0 | 15.75 | 0.02 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1008-0316 3/16" 2FL end mill carbide TiAlN LOC 5/8" OAL 2" | 8020 | 320.8 | 12.63 | 0.02 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize set 0029-0200 1/16" drill 135deg HSS LOC 7/8" OAL 1-7/8" | 4010 | 30.0 | 1.18 | 0.0075 |  |  |  |  |  | 0.794 |
+| Accusize set 0029-0200 5/64" drill 135deg HSS LOC 1" OAL 2" | 3208 | 24.0 | 0.94 | 0.0075 |  |  |  |  |  | 0.992 |
+| Accusize set 0029-0200 3/32" drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2673 | 20.0 | 0.79 | 0.0075 |  |  |  |  |  | 1.191 |
+| Accusize set 0029-0200 7/64" drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 2291 | 17.1 | 0.67 | 0.0075 |  |  |  |  |  | 1.389 |
+| Accusize set 0029-0200 1/8" drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  | 3.175 |
+| Accusize set 0029-0200 9/64" drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 1782 | 26.7 | 1.05 | 0.015 |  |  |  |  |  | 3.572 |
+| Accusize set 0029-0200 5/32" drill 135deg HSS LOC 2" OAL 3-1/8" | 1604 | 24.0 | 0.94 | 0.015 |  |  |  |  |  | 3.969 |
+| Accusize set 0029-0200 11/64" drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 1458 | 21.8 | 0.86 | 0.015 |  |  |  |  |  | 4.366 |
+| Accusize set 0029-0200 3/16" drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  | 4.763 |
+| Accusize set 0029-0200 13/64" drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 1233 | 18.4 | 0.72 | 0.015 |  |  |  |  |  | 5.159 |
+| Accusize set 0029-0200 7/32" drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 1145 | 17.1 | 0.67 | 0.015 |  |  |  |  |  | 5.556 |
+| Accusize set 0029-0200 15/64" drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 1069 | 16.0 | 0.63 | 0.015 |  |  |  |  |  | 5.953 |
+| Accusize set 0029-0200 1/4" drill 135deg HSS LOC 2-3/4" OAL 4" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  | 6.35 |
+| Accusize set 0029-0200 17/64" drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 943 | 28.2 | 1.11 | 0.03 |  |  |  |  |  | 6.747 |
+| Accusize set 0029-0200 9/32" drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 891 | 26.7 | 1.05 | 0.03 |  |  |  |  |  | 7.144 |
+| Accusize set 0029-0200 19/64" drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 844 | 25.3 | 1.0 | 0.03 |  |  |  |  |  | 7.541 |
+| Accusize set 0029-0200 5/16" drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  | 7.938 |
+| Accusize set 0029-0200 21/64" drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 763 | 22.8 | 0.9 | 0.03 |  |  |  |  |  | 8.334 |
+| Accusize set 0029-0200 11/32" drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 729 | 21.8 | 0.86 | 0.03 |  |  |  |  |  | 8.731 |
+| Accusize set 0029-0200 23/64" drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 697 | 20.9 | 0.82 | 0.03 |  |  |  |  |  | 9.128 |
+| Accusize set 0029-0200 3/8" drill 135deg HSS LOC 3-5/8" OAL 5" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  | 9.525 |
+| Accusize set 0029-0200 25/64" drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 641 | 19.2 | 0.76 | 0.03 |  |  |  |  |  | 9.922 |
+| Accusize set 0029-0200 13/32" drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 616 | 18.4 | 0.72 | 0.03 |  |  |  |  |  | 10.319 |
+| Accusize set 0029-0200 27/64" drill 135deg HSS LOC 3-15/16" OAL 5-3/8" | 594 | 17.8 | 0.7 | 0.03 |  |  |  |  |  | 10.716 |
+| Accusize set 0029-0200 7/16" drill 135deg HSS LOC 4-1/16" OAL 5-1/2" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  | 11.113 |
+| Accusize set 0029-0200 29/64" drill 135deg HSS LOC 4-3/16" OAL 5-5/8" | 553 | 16.5 | 0.65 | 0.03 |  |  |  |  |  | 11.509 |
+| Accusize set 0029-0200 15/32" drill 135deg HSS LOC 4-5/16" OAL 5-3/4" | 534 | 16.0 | 0.63 | 0.03 |  |  |  |  |  | 11.906 |
+| Accusize set 0029-0200 31/64" drill 135deg HSS LOC 4-3/8" OAL 5-7/8" | 517 | 21.7 | 0.85 | 0.042 |  |  |  |  |  | 12.303 |
+| Accusize set 0029-0200 1/2" drill 135deg HSS LOC 4-1/2" OAL 6" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 1/16" drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 4010 | 30.0 | 1.18 | 0.0075 |  |  |  |  |  | 0.794 |
+| Accusize set 0422-0003 5/64" drill 118deg HSS TiN LOC 1" OAL 2" | 3208 | 24.0 | 0.94 | 0.0075 |  |  |  |  |  | 0.992 |
+| Accusize set 0422-0003 3/32" drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2673 | 20.0 | 0.79 | 0.0075 |  |  |  |  |  | 1.191 |
+| Accusize set 0422-0003 7/64" drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 2291 | 17.1 | 0.67 | 0.0075 |  |  |  |  |  | 1.389 |
+| Accusize set 0422-0003 1/8" drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  | 3.175 |
+| Accusize set 0422-0003 9/64" drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 1782 | 26.7 | 1.05 | 0.015 |  |  |  |  |  | 3.572 |
+| Accusize set 0422-0003 5/32" drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 1604 | 24.0 | 0.94 | 0.015 |  |  |  |  |  | 3.969 |
+| Accusize set 0422-0003 11/64" drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 1458 | 21.8 | 0.86 | 0.015 |  |  |  |  |  | 4.366 |
+| Accusize set 0422-0003 3/16" drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  | 4.763 |
+| Accusize set 0422-0003 13/64" drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 1233 | 18.4 | 0.72 | 0.015 |  |  |  |  |  | 5.159 |
+| Accusize set 0422-0003 7/32" drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 1145 | 17.1 | 0.67 | 0.015 |  |  |  |  |  | 5.556 |
+| Accusize set 0422-0003 15/64" drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 1069 | 16.0 | 0.63 | 0.015 |  |  |  |  |  | 5.953 |
+| Accusize set 0422-0003 1/4" drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  | 6.35 |
+| Accusize set 0422-0003 17/64" drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 943 | 28.2 | 1.11 | 0.03 |  |  |  |  |  | 6.747 |
+| Accusize set 0422-0003 9/32" drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 891 | 26.7 | 1.05 | 0.03 |  |  |  |  |  | 7.144 |
+| Accusize set 0422-0003 19/64" drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 844 | 25.3 | 1.0 | 0.03 |  |  |  |  |  | 7.541 |
+| Accusize set 0422-0003 5/16" drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  | 7.938 |
+| Accusize set 0422-0003 21/64" drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 763 | 22.8 | 0.9 | 0.03 |  |  |  |  |  | 8.334 |
+| Accusize set 0422-0003 11/32" drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 729 | 21.8 | 0.86 | 0.03 |  |  |  |  |  | 8.731 |
+| Accusize set 0422-0003 23/64" drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 697 | 20.9 | 0.82 | 0.03 |  |  |  |  |  | 9.128 |
+| Accusize set 0422-0003 3/8" drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  | 9.525 |
+| Accusize set 0422-0003 25/64" drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 641 | 19.2 | 0.76 | 0.03 |  |  |  |  |  | 9.922 |
+| Accusize set 0422-0003 13/32" drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 616 | 18.4 | 0.72 | 0.03 |  |  |  |  |  | 10.319 |
+| Accusize set 0422-0003 27/64" drill 118deg HSS TiN LOC 3-15/16" OAL 5-3/8" | 594 | 17.8 | 0.7 | 0.03 |  |  |  |  |  | 10.716 |
+| Accusize set 0422-0003 7/16" drill 118deg HSS TiN LOC 4-1/16" OAL 5-1/2" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  | 11.113 |
+| Accusize set 0422-0003 29/64" drill 118deg HSS TiN LOC 4-3/16" OAL 5-5/8" | 553 | 16.5 | 0.65 | 0.03 |  |  |  |  |  | 11.509 |
+| Accusize set 0422-0003 15/32" drill 118deg HSS TiN LOC 4-5/16" OAL 5-3/4" | 534 | 16.0 | 0.63 | 0.03 |  |  |  |  |  | 11.906 |
+| Accusize set 0422-0003 31/64" drill 118deg HSS TiN LOC 4-3/8" OAL 5-7/8" | 517 | 21.7 | 0.85 | 0.042 |  |  |  |  |  | 12.303 |
+| Accusize set 0422-0003 1/2" drill 118deg HSS TiN LOC 4-1/2" OAL 6" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 #1 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 1099 | 16.4 | 0.65 | 0.015 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-0003 #2 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 1134 | 17.0 | 0.67 | 0.015 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-0003 #3 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 1176 | 17.6 | 0.69 | 0.015 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-0003 #4 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 1199 | 17.9 | 0.7 | 0.015 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-0003 #5 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 1219 | 18.2 | 0.72 | 0.015 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-0003 #6 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 1228 | 18.4 | 0.72 | 0.015 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-0003 #7 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1246 | 18.6 | 0.73 | 0.015 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-0003 #8 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1259 | 18.8 | 0.74 | 0.015 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-0003 #9 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1278 | 19.1 | 0.75 | 0.015 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-0003 #10 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1295 | 19.4 | 0.76 | 0.015 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-0003 #11 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1312 | 19.6 | 0.77 | 0.015 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-0003 #12 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 1326 | 19.8 | 0.78 | 0.015 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-0003 #13 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 1354 | 20.3 | 0.8 | 0.015 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-0003 #14 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 1377 | 20.6 | 0.81 | 0.015 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-0003 #15 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 1392 | 20.8 | 0.82 | 0.015 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-0003 #16 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 1416 | 21.2 | 0.83 | 0.015 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-0003 #17 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 1448 | 21.7 | 0.85 | 0.015 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-0003 #18 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 1478 | 22.1 | 0.87 | 0.015 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-0003 #19 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 1509 | 22.6 | 0.89 | 0.015 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-0003 #20 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 1556 | 23.3 | 0.92 | 0.015 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-0003 #21 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 1576 | 23.6 | 0.93 | 0.015 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-0003 #22 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 1596 | 23.9 | 0.94 | 0.015 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-0003 #23 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 1627 | 24.4 | 0.96 | 0.015 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-0003 #24 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 1648 | 24.7 | 0.97 | 0.015 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-0003 #25 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 1676 | 25.1 | 0.99 | 0.015 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-0003 #26 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 1705 | 25.5 | 1.0 | 0.015 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-0003 #27 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 1740 | 26.1 | 1.03 | 0.015 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-0003 #28 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 1783 | 26.7 | 1.05 | 0.015 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-0003 #29 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 1842 | 27.6 | 1.09 | 0.015 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-0003 #30 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 1950 | 29.2 | 1.15 | 0.015 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-0003 #31 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 2088 | 31.3 | 1.23 | 0.015 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-0003 #32 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 2160 | 16.2 | 0.64 | 0.0075 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-0003 #33 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 2218 | 16.6 | 0.65 | 0.0075 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-0003 #34 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 2257 | 16.9 | 0.67 | 0.0075 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-0003 #35 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 2278 | 17.0 | 0.67 | 0.0075 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-0003 #36 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2353 | 17.6 | 0.69 | 0.0075 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-0003 #37 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2409 | 18.0 | 0.71 | 0.0075 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-0003 #38 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2469 | 18.5 | 0.73 | 0.0075 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-0003 #39 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2518 | 18.8 | 0.74 | 0.0075 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-0003 #40 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2557 | 19.1 | 0.75 | 0.0075 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-0003 #41 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 2610 | 19.5 | 0.77 | 0.0075 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-0003 #42 drill 118deg HSS TiN LOC 1" OAL 2" | 2680 | 20.0 | 0.79 | 0.0075 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-0003 #43 drill 118deg HSS TiN LOC 1" OAL 2" | 2816 | 21.1 | 0.83 | 0.0075 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-0003 #44 drill 118deg HSS TiN LOC 1" OAL 2" | 2914 | 21.8 | 0.86 | 0.0075 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-0003 #45 drill 118deg HSS TiN LOC 1" OAL 2" | 3056 | 22.9 | 0.9 | 0.0075 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-0003 #46 drill 118deg HSS TiN LOC 1" OAL 2" | 3094 | 23.2 | 0.91 | 0.0075 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-0003 #47 drill 118deg HSS TiN LOC 1" OAL 2" | 3192 | 23.9 | 0.94 | 0.0075 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-0003 #48 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 3297 | 24.7 | 0.97 | 0.0075 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-0003 #49 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 3433 | 25.7 | 1.01 | 0.0075 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-0003 #50 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 3580 | 26.8 | 1.06 | 0.0075 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-0003 #51 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 3740 | 28.0 | 1.1 | 0.0075 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-0003 #52 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 3947 | 29.6 | 1.17 | 0.0075 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-0003 #53 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 4212 | 31.5 | 1.24 | 0.0075 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-0003 #54 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 4557 | 34.1 | 1.34 | 0.0075 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-0003 #55 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 4819 | 36.1 | 1.42 | 0.0075 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-0003 #56 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 5390 | 40.4 | 1.59 | 0.0075 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-0003 #57 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 5828 | 43.7 | 1.72 | 0.0075 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-0003 #58 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 5967 | 44.7 | 1.76 | 0.0075 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-0003 #59 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 6113 | 45.8 | 1.8 | 0.0075 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-0003 #60 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 6265 | 46.9 | 1.85 | 0.0075 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-0003 A drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 1071 | 16.0 | 0.63 | 0.015 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-0003 B drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 1053 | 31.5 | 1.24 | 0.03 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-0003 C drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 1035 | 31.0 | 1.22 | 0.03 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-0003 D drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 1018 | 30.5 | 1.2 | 0.03 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-0003 F drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 975 | 29.2 | 1.15 | 0.03 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-0003 G drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 960 | 28.8 | 1.13 | 0.03 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-0003 H drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 942 | 28.2 | 1.11 | 0.03 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-0003 I drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 921 | 27.6 | 1.09 | 0.03 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-0003 J drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 904 | 27.1 | 1.07 | 0.03 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-0003 K drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 891 | 26.7 | 1.05 | 0.03 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-0003 L drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 864 | 25.9 | 1.02 | 0.03 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-0003 M drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 849 | 25.4 | 1.0 | 0.03 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-0003 N drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 829 | 24.8 | 0.98 | 0.03 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-0003 O drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 793 | 23.7 | 0.93 | 0.03 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-0003 P drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 775 | 23.2 | 0.91 | 0.03 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-0003 Q drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 754 | 22.6 | 0.89 | 0.03 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-0003 R drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 739 | 22.1 | 0.87 | 0.03 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-0003 S drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 720 | 21.5 | 0.85 | 0.03 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-0003 T drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 700 | 21.0 | 0.83 | 0.03 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-0003 U drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 681 | 20.4 | 0.8 | 0.03 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-0003 V drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 664 | 19.9 | 0.78 | 0.03 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-0003 W drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 649 | 19.4 | 0.76 | 0.03 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-0003 X drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 631 | 18.9 | 0.74 | 0.03 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-0003 Y drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 620 | 18.5 | 0.73 | 0.03 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-0003 Z drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 606 | 18.1 | 0.71 | 0.03 |  |  |  |  |  | 10.49 |
+| Accusize set 1011-0004 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 167 | 9.0 | 0.35 | 0.054 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R9/16" corner rounding HSS cutter 1-5/16" shank 3/4" OAL 4" | 190 | 10.2 | 0.4 | 0.054 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R5/8" corner rounding HSS cutter 1-15/16" shank 3/4" OAL 4" | 129 | 6.9 | 0.27 | 0.054 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 111 | 5.9 | 0.23 | 0.054 |  |  |  |  |  |  |
+| Accusize set 1810-0100 3/16" 2FL end mill HSS TiN LOC 7/16" OAL 2-5/16" | 1336 | 40.0 | 1.57 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 11.113 |  |
+| Accusize set 1810-0100 1/4" 2FL end mill HSS TiN LOC 1/2" OAL 2-5/16" | 1002 | 60.1 | 2.37 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize set 1810-0100 5/16" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 802 | 48.1 | 1.89 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 14.287 |  |
+| Accusize set 1810-0100 3/8" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 668 | 40.0 | 1.57 | 0.03 | 2.381 | 0.953 | 14.287 | 0.762 | 14.287 |  |
+| Accusize set 1810-0100 7/16" 2FL end mill HSS TiN LOC 13/16" OAL 2-1/2" | 572 | 34.3 | 1.35 | 0.03 | 2.778 | 1.111 | 16.669 | 0.889 | 20.637 |  |
+| Accusize set 1810-0100 1/2" 2FL end mill HSS TiN LOC 1" OAL 3" | 501 | 42.0 | 1.65 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize set 1810-0100 9/16" 2FL end mill HSS TiN LOC 1-1/8" OAL 3-1/8" | 445 | 37.3 | 1.47 | 0.042 | 3.572 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize set 1810-0100 5/8" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 401 | 33.6 | 1.32 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 33.337 |  |
+| Accusize set 1810-0100 11/16" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 364 | 30.5 | 1.2 | 0.042 | 4.366 | 1.746 | 26.194 | 1.397 | 33.337 |  |
+| Accusize set 1810-0100 3/4" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-9/16" | 334 | 28.0 | 1.1 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 33.337 |  |
+| Accusize set 1810-0100 7/16" 4FL end mill HSS TiN LOC 1" OAL 2-11/16" | 572 | 68.6 | 2.7 | 0.03 | 2.778 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize set 1810-0100 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/8" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 3/4" 4FL end mill HSS LOC 1-5/8" OAL 3-7/8" | 334 | 56.1 | 2.21 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 7/8" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 286 | 61.7 | 2.43 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize set 1822-0206 1" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 250 | 54.0 | 2.13 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize set 1822-0206 1-1/8" 6FL end mill HSS LOC 2" OAL 4-1/4" | 222 | 71.9 | 2.83 | 0.054 | 7.144 | 2.857 | 42.862 | 2.286 | 50.8 |  |
+| Accusize set 1822-0206 1-1/4" 6FL end mill HSS LOC 2" OAL 4-1/4" | 200 | 64.8 | 2.55 | 0.054 | 7.938 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize set 1822-0206 1-1/2" 6FL end mill HSS LOC 2" OAL 4-1/4" | 167 | 54.1 | 2.13 | 0.054 | 9.525 | 3.81 | 50.8 | 3.048 | 50.8 |  |
+| Accusize set 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 182 | 9.8 | 0.39 | 0.054 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/8" x 3/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1/2" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/4" x 5/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1-3/8" x 9/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 182 | 9.8 | 0.39 | 0.054 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.1 1/8" x 3/64" 60deg HSS OAL 4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.2 3/16" x 5/64" 60deg HSS OAL 4" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.3 1/4" x 7/64" 60deg HSS OAL 4" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.4 5/16" x 1/8" 60deg HSS OAL 4" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.5 7/16" x 3/16" 60deg HSS OAL 4" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.1 1/8" x 3/64" 60deg HSS TiAlN OAL 1-1/4" | 2005 | 30.0 | 1.18 | 0.015 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.2 3/16" x 5/64" 60deg HSS TiAlN OAL 1-7/8" | 1336 | 20.0 | 0.79 | 0.015 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.3 1/4" x 7/64" 60deg HSS TiAlN OAL 2" | 1002 | 30.0 | 1.18 | 0.03 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.4 5/16" x 1/8" 60deg HSS TiAlN OAL 2-1/8" | 802 | 24.0 | 0.94 | 0.03 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.5 7/16" x 3/16" 60deg HSS TiAlN OAL 2-3/4" | 572 | 17.1 | 0.67 | 0.03 |  |  |  |  |  |  |
+| Accusize set H516-6502 9/16" drill 118deg HSS LOC 3" OAL 6" | 445 | 18.6 | 0.73 | 0.042 |  |  |  |  |  | 14.287 |
+| Accusize set H516-6502 5/8" drill 118deg HSS LOC 3" OAL 6" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  | 15.875 |
+| Accusize set H516-6502 11/16" drill 118deg HSS LOC 3" OAL 6" | 364 | 15.2 | 0.6 | 0.042 |  |  |  |  |  | 17.462 |
+| Accusize set H516-6502 3/4" drill 118deg HSS LOC 3" OAL 6" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  | 19.05 |
+| Accusize set H516-6502 13/16" drill 118deg HSS LOC 3" OAL 6" | 308 | 16.6 | 0.65 | 0.054 |  |  |  |  |  | 20.637 |
+| Accusize set H516-6502 7/8" drill 118deg HSS LOC 3" OAL 6" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  | 22.225 |
+| Accusize set H516-6502 15/16" drill 118deg HSS LOC 3" OAL 6" | 267 | 14.4 | 0.57 | 0.054 |  |  |  |  |  | 23.812 |
+| Accusize set H516-6502 1" drill 118deg HSS LOC 3" OAL 6" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  | 25.4 |
+| Accusize set H516-6506 33/64" drill 118deg HSS LOC 3" OAL 6" | 486 | 20.4 | 0.8 | 0.042 |  |  |  |  |  | 13.097 |
+| Accusize set H516-6506 17/32" drill 118deg HSS LOC 3" OAL 6" | 471 | 19.7 | 0.78 | 0.042 |  |  |  |  |  | 13.494 |
+| Accusize set H516-6506 35/64" drill 118deg HSS LOC 3" OAL 6" | 458 | 19.2 | 0.76 | 0.042 |  |  |  |  |  | 13.891 |
+| Accusize set H516-6506 37/64" drill 118deg HSS LOC 3" OAL 6" | 433 | 18.1 | 0.71 | 0.042 |  |  |  |  |  | 14.684 |
+| Accusize set H516-6506 19/32" drill 118deg HSS LOC 3" OAL 6" | 422 | 17.7 | 0.7 | 0.042 |  |  |  |  |  | 15.081 |
+| Accusize set H516-6506 39/64" drill 118deg HSS LOC 3" OAL 6" | 411 | 17.2 | 0.68 | 0.042 |  |  |  |  |  | 15.478 |
+| Accusize set H516-6506 41/64" drill 118deg HSS LOC 3" OAL 6" | 391 | 16.4 | 0.65 | 0.042 |  |  |  |  |  | 16.272 |
+| Accusize set H516-6506 21/32" drill 118deg HSS LOC 3" OAL 6" | 381 | 16.0 | 0.63 | 0.042 |  |  |  |  |  | 16.669 |
+| Accusize set H516-6506 43/64" drill 118deg HSS LOC 3" OAL 6" | 373 | 15.6 | 0.61 | 0.042 |  |  |  |  |  | 17.066 |
+| Accusize set H516-6506 45/64" drill 118deg HSS LOC 3" OAL 6" | 356 | 14.9 | 0.59 | 0.042 |  |  |  |  |  | 17.859 |
+| Accusize set H516-6506 23/32" drill 118deg HSS LOC 3" OAL 6" | 348 | 14.6 | 0.57 | 0.042 |  |  |  |  |  | 18.256 |
+| Accusize set H516-6506 47/64" drill 118deg HSS LOC 3" OAL 6" | 341 | 14.3 | 0.56 | 0.042 |  |  |  |  |  | 18.653 |
+| Accusize set H516-6506 49/64" drill 118deg HSS LOC 3" OAL 6" | 327 | 13.7 | 0.54 | 0.042 |  |  |  |  |  | 19.447 |
+| Accusize set H516-6506 25/32" drill 118deg HSS LOC 3" OAL 6" | 320 | 13.4 | 0.53 | 0.042 |  |  |  |  |  | 19.844 |
+| Accusize set H516-6506 51/64" drill 118deg HSS LOC 3" OAL 6" | 314 | 16.9 | 0.67 | 0.054 |  |  |  |  |  | 20.241 |
+| Accusize set H516-6506 53/64" drill 118deg HSS LOC 3" OAL 6" | 302 | 16.3 | 0.64 | 0.054 |  |  |  |  |  | 21.034 |
+| Accusize set H516-6506 27/32" drill 118deg HSS LOC 3" OAL 6" | 297 | 16.0 | 0.63 | 0.054 |  |  |  |  |  | 21.431 |
+| Accusize set H516-6506 55/64" drill 118deg HSS LOC 3" OAL 6" | 291 | 15.7 | 0.62 | 0.054 |  |  |  |  |  | 21.828 |
+| Accusize set H516-6506 57/64" drill 118deg HSS LOC 3" OAL 6" | 281 | 15.1 | 0.59 | 0.054 |  |  |  |  |  | 22.622 |
+| Accusize set H516-6506 29/32" drill 118deg HSS LOC 3" OAL 6" | 276 | 14.9 | 0.59 | 0.054 |  |  |  |  |  | 23.019 |
+| Accusize set H516-6506 59/64" drill 118deg HSS LOC 3" OAL 6" | 271 | 14.6 | 0.57 | 0.054 |  |  |  |  |  | 23.416 |
+| Accusize set H516-6506 61/64" drill 118deg HSS LOC 3" OAL 6" | 262 | 14.1 | 0.56 | 0.054 |  |  |  |  |  | 24.209 |
+| Accusize set H516-6506 31/32" drill 118deg HSS LOC 3" OAL 6" | 258 | 13.9 | 0.55 | 0.054 |  |  |  |  |  | 24.606 |
+| Accusize set H516-6506 63/64" drill 118deg HSS LOC 3" OAL 6" | 254 | 13.7 | 0.54 | 0.054 |  |  |  |  |  | 25.003 |
+| Accusize set 0522-1808 3/8" car reamer HSS flute 2-3/4" OAL 4-5/8" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
+| Accusize set 0522-1808 1/2" car reamer HSS flute 4" OAL 5-7/8" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
+| Accusize set 0522-1808 9/16" car reamer HSS flute 4-3/8" OAL 6-1/4" | 445 | 18.6 | 0.73 | 0.042 |  |  |  |  |  |  |
+| Accusize set 0522-1808 5/8" car reamer HSS flute 4-1/2" OAL 6-3/8" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
+| Accusize set 0522-1808 3/4" car reamer HSS flute 5" OAL 6-7/8" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
+| Accusize set 0422-1003 #1 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 1099 | 16.4 | 0.65 | 0.015 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-1003 #2 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 1134 | 17.0 | 0.67 | 0.015 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-1003 #3 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 1176 | 17.6 | 0.69 | 0.015 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-1003 #4 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 1199 | 17.9 | 0.7 | 0.015 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-1003 #5 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 1219 | 18.2 | 0.72 | 0.015 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-1003 #6 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 1228 | 18.4 | 0.72 | 0.015 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-1003 #7 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1246 | 18.6 | 0.73 | 0.015 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-1003 #8 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1259 | 18.8 | 0.74 | 0.015 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-1003 #9 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1278 | 19.1 | 0.75 | 0.015 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-1003 #10 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1295 | 19.4 | 0.76 | 0.015 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-1003 #11 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1312 | 19.6 | 0.77 | 0.015 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-1003 #12 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 1326 | 19.8 | 0.78 | 0.015 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-1003 #13 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 1354 | 20.3 | 0.8 | 0.015 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-1003 #14 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 1377 | 20.6 | 0.81 | 0.015 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-1003 #15 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 1392 | 20.8 | 0.82 | 0.015 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-1003 #16 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 1416 | 21.2 | 0.83 | 0.015 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-1003 #17 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 1448 | 21.7 | 0.85 | 0.015 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-1003 #18 drill 135deg HSS LOC 2" OAL 3-1/8" | 1478 | 22.1 | 0.87 | 0.015 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-1003 #19 drill 135deg HSS LOC 2" OAL 3-1/8" | 1509 | 22.6 | 0.89 | 0.015 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-1003 #20 drill 135deg HSS LOC 2" OAL 3-1/8" | 1556 | 23.3 | 0.92 | 0.015 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-1003 #21 drill 135deg HSS LOC 2" OAL 3-1/8" | 1576 | 23.6 | 0.93 | 0.015 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-1003 #22 drill 135deg HSS LOC 2" OAL 3-1/8" | 1596 | 23.9 | 0.94 | 0.015 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-1003 #23 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 1627 | 24.4 | 0.96 | 0.015 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-1003 #24 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 1648 | 24.7 | 0.97 | 0.015 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-1003 #25 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 1676 | 25.1 | 0.99 | 0.015 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-1003 #26 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 1705 | 25.5 | 1.0 | 0.015 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-1003 #27 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 1740 | 26.1 | 1.03 | 0.015 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-1003 #28 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 1783 | 26.7 | 1.05 | 0.015 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-1003 #29 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 1842 | 27.6 | 1.09 | 0.015 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-1003 #30 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 1950 | 29.2 | 1.15 | 0.015 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-1003 #31 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 2088 | 31.3 | 1.23 | 0.015 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-1003 #32 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 2160 | 16.2 | 0.64 | 0.0075 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-1003 #33 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 2218 | 16.6 | 0.65 | 0.0075 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-1003 #34 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 2257 | 16.9 | 0.67 | 0.0075 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-1003 #35 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 2278 | 17.0 | 0.67 | 0.0075 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-1003 #36 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2353 | 17.6 | 0.69 | 0.0075 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-1003 #37 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2409 | 18.0 | 0.71 | 0.0075 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-1003 #38 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2469 | 18.5 | 0.73 | 0.0075 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-1003 #39 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2518 | 18.8 | 0.74 | 0.0075 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-1003 #40 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2557 | 19.1 | 0.75 | 0.0075 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-1003 #41 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 2610 | 19.5 | 0.77 | 0.0075 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-1003 #42 drill 135deg HSS LOC 1" OAL 2" | 2680 | 20.0 | 0.79 | 0.0075 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-1003 #43 drill 135deg HSS LOC 1" OAL 2" | 2816 | 21.1 | 0.83 | 0.0075 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-1003 #44 drill 135deg HSS LOC 1" OAL 2" | 2914 | 21.8 | 0.86 | 0.0075 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-1003 #45 drill 135deg HSS LOC 1" OAL 2" | 3056 | 22.9 | 0.9 | 0.0075 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-1003 #46 drill 135deg HSS LOC 1" OAL 2" | 3094 | 23.2 | 0.91 | 0.0075 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-1003 #47 drill 135deg HSS LOC 1" OAL 2" | 3192 | 23.9 | 0.94 | 0.0075 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-1003 #48 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 3297 | 24.7 | 0.97 | 0.0075 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-1003 #49 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 3433 | 25.7 | 1.01 | 0.0075 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-1003 #50 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 3580 | 26.8 | 1.06 | 0.0075 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-1003 #51 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 3740 | 28.0 | 1.1 | 0.0075 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-1003 #52 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 3947 | 29.6 | 1.17 | 0.0075 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-1003 #53 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 4212 | 31.5 | 1.24 | 0.0075 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-1003 #54 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 4557 | 34.1 | 1.34 | 0.0075 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-1003 #55 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 4819 | 36.1 | 1.42 | 0.0075 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-1003 #56 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 5390 | 40.4 | 1.59 | 0.0075 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-1003 #57 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 5828 | 43.7 | 1.72 | 0.0075 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-1003 #58 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 5967 | 44.7 | 1.76 | 0.0075 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-1003 #59 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 6113 | 45.8 | 1.8 | 0.0075 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-1003 #60 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 6265 | 46.9 | 1.85 | 0.0075 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-1003 A drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 1071 | 16.0 | 0.63 | 0.015 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-1003 B drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 1053 | 31.5 | 1.24 | 0.03 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-1003 C drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 1035 | 31.0 | 1.22 | 0.03 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-1003 D drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 1018 | 30.5 | 1.2 | 0.03 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-1003 F drill 135deg HSS LOC 2-3/4" OAL 4" | 975 | 29.2 | 1.15 | 0.03 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-1003 G drill 135deg HSS LOC 2-3/4" OAL 4" | 960 | 28.8 | 1.13 | 0.03 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-1003 H drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 942 | 28.2 | 1.11 | 0.03 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-1003 I drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 921 | 27.6 | 1.09 | 0.03 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-1003 J drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 904 | 27.1 | 1.07 | 0.03 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-1003 K drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 891 | 26.7 | 1.05 | 0.03 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-1003 L drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 864 | 25.9 | 1.02 | 0.03 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-1003 M drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 849 | 25.4 | 1.0 | 0.03 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-1003 N drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 829 | 24.8 | 0.98 | 0.03 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-1003 O drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 793 | 23.7 | 0.93 | 0.03 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-1003 P drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 775 | 23.2 | 0.91 | 0.03 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-1003 Q drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 754 | 22.6 | 0.89 | 0.03 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-1003 R drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 739 | 22.1 | 0.87 | 0.03 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-1003 S drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 720 | 21.5 | 0.85 | 0.03 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-1003 T drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 700 | 21.0 | 0.83 | 0.03 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-1003 U drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 681 | 20.4 | 0.8 | 0.03 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-1003 V drill 135deg HSS LOC 3-5/8" OAL 5" | 664 | 19.9 | 0.78 | 0.03 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-1003 W drill 135deg HSS LOC 3-5/8" OAL 5" | 649 | 19.4 | 0.76 | 0.03 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-1003 X drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 631 | 18.9 | 0.74 | 0.03 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-1003 Y drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 620 | 18.5 | 0.73 | 0.03 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-1003 Z drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 606 | 18.1 | 0.71 | 0.03 |  |  |  |  |  | 10.49 |
+
+### accusize-inch - stainless
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 0021-0808 1/2" 2FL end mill router bit carbide LOC 1-1/2" OAL 3.2008" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 38.1 |  |
+| Accusize 0021-0818 1/2" 2FL end mill router bit carbide LOC 2" OAL 3.7126" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0021-0828 1/2" 2FL end mill router bit carbide LOC 3" OAL 4.6063" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 76.2 |  |
+| Accusize 0193-6327 1/2" 2FL bull nose R1/64" carbide LOC 1" OAL 3" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 0193-6400 5/8" 2FL bull nose R1/64" carbide LOC 1-1/4" OAL 3-5/8" | 1203 | 101.0 | 3.98 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0193-6483 3/4" 2FL bull nose R1/64" carbide LOC 1-1/2" OAL 4-1/8" | 1002 | 84.1 | 3.31 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0193-6640 1" 2FL bull nose R1/64" carbide LOC 1-3/4" OAL 4-3/4" | 751 | 81.1 | 3.19 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 44.45 |  |
+| Accusize 1008-0014 1/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 3007 | 180.4 | 7.1 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1008-0516 5/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 2406 | 144.3 | 5.68 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1008-0038 3/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 2005 | 120.3 | 4.74 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1008-0012 1/2" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1008-0916 9/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 1336 | 112.2 | 4.42 | 0.042 | 3.572 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1008-0058 5/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 1203 | 101.0 | 3.98 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1008-0034 3/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1002 | 84.1 | 3.31 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1008-0078 7/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 859 | 92.7 | 3.65 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1008-0001 1" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 751 | 81.1 | 3.19 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 1007-0018 1/8" 4FL end mill carbide LOC 1/4" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 1007-0014 1/4" 4FL end mill carbide LOC 1/2" OAL 2-1/2" | 3007 | 360.8 | 14.2 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 1006-0116 1/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/16" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1006-0014 1/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 3007 | 360.8 | 14.2 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1006-0516 5/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 2406 | 288.7 | 11.37 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1006-0038 3/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 2005 | 240.6 | 9.47 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1006-0012 1/2" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 1503 | 252.5 | 9.94 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1006-0916 9/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 1336 | 224.4 | 8.83 | 0.042 | 3.572 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1006-0058 5/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 1203 | 202.1 | 7.96 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1006-0034 3/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1002 | 168.3 | 6.63 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1006-0078 7/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 859 | 185.5 | 7.3 | 0.054 | 5.556 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1006-0001 1" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 751 | 162.2 | 6.39 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0412-0916 9/16" drill 135deg HSS LOC 3" OAL 6" | 222 | 6.2 | 0.24 | 0.028 |  |  |  |  |  | 7.144 |
+| Accusize 0412-0058 5/8" drill 135deg HSS LOC 3" OAL 6" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  | 7.938 |
+| Accusize 0412-1116 11/16" drill 135deg HSS LOC 3" OAL 6" | 182 | 5.0 | 0.2 | 0.028 |  |  |  |  |  | 8.731 |
+| Accusize 0412-0034 3/4" drill 135deg HSS LOC 3" OAL 6" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  | 9.525 |
+| Accusize 0412-1316 13/16" drill 135deg HSS LOC 3" OAL 6" | 154 | 5.5 | 0.22 | 0.036 |  |  |  |  |  | 10.319 |
+| Accusize 0412-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  | 11.113 |
+| Accusize 0434-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  | 11.113 |
+| Accusize 0412-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  | 11.906 |
+| Accusize 0434-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  | 11.906 |
+| Accusize 0412-0001 1" drill 135deg HSS LOC 3" OAL 6" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  | 12.7 |
+| Accusize 0434-0001 1" drill 135deg HSS LOC 3" OAL 6" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  | 12.7 |
+| Accusize 0434-0118 1-1/8" drill 135deg HSS LOC 3" OAL 6" | 111 | 3.9 | 0.15 | 0.036 |  |  |  |  |  | 14.287 |
+| Accusize 0412-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 100 | 3.6 | 0.14 | 0.036 |  |  |  |  |  | 15.875 |
+| Accusize 0434-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 100 | 3.6 | 0.14 | 0.036 |  |  |  |  |  | 15.875 |
+| Accusize 0412-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 91 | 3.2 | 0.13 | 0.036 |  |  |  |  |  | 17.462 |
+| Accusize 0434-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 91 | 3.2 | 0.13 | 0.036 |  |  |  |  |  | 17.462 |
+| Accusize 0412-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 83 | 2.9 | 0.11 | 0.036 |  |  |  |  |  | 19.05 |
+| Accusize 0434-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 83 | 2.9 | 0.11 | 0.036 |  |  |  |  |  | 19.05 |
+| Accusize 0434-0158 1-5/8" drill 135deg HSS LOC 3" OAL 6" | 77 | 2.7 | 0.11 | 0.036 |  |  |  |  |  | 20.637 |
+| Accusize 0012-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.4803" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0012-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1002 | 84.1 | 3.31 | 0.042 | 4.763 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0012-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 859 | 92.7 | 3.65 | 0.054 | 5.556 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0012-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 751 | 81.1 | 3.19 | 0.054 | 6.35 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0012-0114 1-1/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 601 | 64.9 | 2.56 | 0.054 | 7.938 | 3.175 | 20.0 | 2.54 | 20.0 |  |
+| Accusize 0012-0112 1-1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 501 | 54.1 | 2.13 | 0.054 | 9.525 | 3.81 | 20.0 | 3.048 | 20.0 |  |
+| Accusize 0012-0002 2" 2FL end mill bottom-cleaning router bit carbide LOC .5906" OAL 2.0866" | 375 | 40.5 | 1.59 | 0.054 | 12.7 | 5.08 | 15.0 | 4.064 | 15.0 |  |
+| Accusize 0014-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 1503 | 126.2 | 4.97 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0014-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 1002 | 84.1 | 3.31 | 0.042 | 4.763 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0014-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 859 | 92.7 | 3.65 | 0.054 | 5.556 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0014-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 751 | 81.1 | 3.19 | 0.054 | 6.35 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0523-6025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 182 | 5.0 | 0.2 | 0.028 |  |  |  |  |  |  |
+| Accusize 0523-6035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 154 | 5.5 | 0.22 | 0.036 |  |  |  |  |  |  |
+| Accusize 0523-6045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  |  |
+| Accusize 0523-6055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 117 | 4.2 | 0.17 | 0.036 |  |  |  |  |  |  |
+| Accusize 1523-8025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 182 | 5.0 | 0.2 | 0.028 |  |  |  |  |  |  |
+| Accusize 1523-8035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 154 | 5.5 | 0.22 | 0.036 |  |  |  |  |  |  |
+| Accusize 1523-8045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  |  |
+| Accusize 1523-8055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 117 | 4.2 | 0.17 | 0.036 |  |  |  |  |  |  |
+| Accusize 1104-0014 1/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 501 | 10.0 | 0.39 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1104-0516 5/16" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 401 | 8.0 | 0.31 | 0.02 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1104-0038 3/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 334 | 6.6 | 0.26 | 0.02 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1104-0012 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 250 | 6.9 | 0.27 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1104-0120 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4" | 250 | 6.9 | 0.27 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1104-0058 5/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 200 | 5.6 | 0.22 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1104-0034 3/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 167 | 4.6 | 0.18 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1104-0001 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 125 | 4.5 | 0.18 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1104-0031 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 125 | 4.5 | 0.18 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 0002-1014 1/8" 3FL end mill carbide ZrN LOC 1/4" OAL 1-1/2" | 6015 | 270.6 | 10.65 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 0002-1016 1/8" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 6015 | 270.6 | 10.65 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 0002-0425 1/8" 3FL end mill carbide ZrN LOC 1/2" OAL 1-1/2" | 6015 | 270.6 | 10.65 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0002-1018 3/16" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 4010 | 180.4 | 7.1 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 9.525 |  |
+| Accusize 0002-0435 3/16" 3FL end mill carbide ZrN LOC 5/8" OAL 2" | 4010 | 180.4 | 7.1 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0002-1020 1/4" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 3007 | 270.6 | 10.65 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 9.525 |  |
+| Accusize 0002-1022 1/4" 3FL end mill carbide ZrN LOC 1/2" OAL 2" | 3007 | 270.6 | 10.65 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0002-0409 1/4" 3FL end mill carbide ZrN LOC 3/4" OAL 2-1/2" | 3007 | 270.6 | 10.65 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0002-0410 1/4" 3FL end mill carbide ZrN LOC 1-1/2" OAL 4" | 3007 | 270.6 | 10.65 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 38.1 |  |
+| Accusize 0002-1024 5/16" 3FL end mill carbide ZrN LOC 7/16" OAL 2" | 2406 | 216.5 | 8.52 | 0.03 | 1.984 | 0.794 | 11.113 | 0.635 | 11.113 |  |
+| Accusize 0002-0475 5/16" 3FL end mill carbide ZrN LOC 7/8" OAL 2-1/2" | 2406 | 216.5 | 8.52 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0007-0334 1/16" 4FL bull nose R.01" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0337 1/16" 4FL bull nose R.015" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0979 3/32" 4FL bull nose R.01" carbide TiAlN LOC 3/8" OAL 1-1/2" | 8020 | 240.6 | 9.47 | 0.0075 | 0.298 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0982 3/32" 4FL bull nose R.015" carbide TiAlN LOC 3/8" OAL 1-1/2" | 8020 | 240.6 | 9.47 | 0.0075 | 0.298 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0985 3/32" 4FL bull nose R.02" carbide TiAlN LOC 3/8" OAL 1-1/2" | 8020 | 240.6 | 9.47 | 0.0075 | 0.298 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0742 1/8" 4FL bull nose R.01" carbide TiAlN LOC 1/2" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0007-0745 1/8" 4FL bull nose R.015" carbide TiAlN LOC 1/2" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0174 1/8" 4FL end mill carbide GMS² LOC 1/2" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0598 1/8" 4FL end mill carbide WTF LOC 1/2" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0196 3/16" 4FL end mill carbide GMS² LOC 5/8" OAL 2" | 4010 | 240.6 | 9.47 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0620 3/16" 4FL end mill carbide WTF LOC 5/8" OAL 2" | 4010 | 240.6 | 9.47 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0144 1/4" 4FL end mill carbide GMS² LOC 3/4" OAL 2-1/2" | 3007 | 360.8 | 14.2 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0000-0568 1/4" 4FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 3007 | 360.8 | 14.2 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0305 1/8" 4FL end mill carbide GMX-35 LOC 1/2" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0001-0535 5/32" 4FL end mill carbide GMX-35 LOC 1/2" OAL 2" | 4812 | 288.7 | 11.37 | 0.015 | 0.992 | 0.397 | 5.953 | 0.318 | 12.7 |  |
+| Accusize 0001-0344 3/16" 4FL end mill carbide GMX-35 LOC 5/8" OAL 2" | 4010 | 240.6 | 9.47 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0001-0248 1/4" 4FL end mill carbide GMX-35 LOC 3/4" OAL 2-1/2" | 3007 | 360.8 | 14.2 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0502 5/16" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 2406 | 288.7 | 11.37 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0001-0456 3/8" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 2005 | 240.6 | 9.47 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0007-0676 1/64" 4FL end mill carbide TiALN LOC 1/32" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.05 | 0.02 | 0.298 | 0.016 | 0.397 |  |
+| Accusize 0007-0514 1/32" 4FL end mill carbide TiALN LOC 5/64" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.099 | 0.04 | 0.595 | 0.032 | 0.992 |  |
+| Accusize 0007-1108 3/64" 4FL end mill carbide TiALN LOC 7/64" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.149 | 0.06 | 0.893 | 0.048 | 1.389 |  |
+| Accusize 0007-0325 1/16" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.0075 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-1297 5/64" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 9624 | 288.7 | 11.37 | 0.0075 | 0.248 | 0.099 | 1.488 | 0.079 | 2.381 |  |
+| Accusize 0003-2380 1/4" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 3007 | 541.2 | 21.31 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2381 1/4" 6FL ball nose carbide WTF LOC 1/2" OAL 2" | 3007 | 541.2 | 21.31 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2376 1/4" 6FL ball nose carbide GMS2 LOC 3/4" OAL 2-1/2" | 3007 | 541.2 | 21.31 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2377 1/4" 6FL ball nose carbide WTF LOC 3/4" OAL 2-1/2" | 3007 | 541.2 | 21.31 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2378 1/4" 6FL ball nose carbide GMS2 LOC 1-1/4" OAL 3" | 3007 | 541.2 | 21.31 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2379 1/4" 6FL ball nose carbide WTF LOC 1-1/4" OAL 3" | 3007 | 541.2 | 21.31 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2404 5/16" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 2406 | 433.0 | 17.05 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2405 5/16" 6FL ball nose carbide LOC 1/2" OAL 2" | 2406 | 433.0 | 17.05 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2030 1/4" 7FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 3007 | 631.4 | 24.86 | 0.03 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2105 5/16" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 2406 | 505.2 | 19.89 | 0.03 | 1.984 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0003-2085 3/8" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 2005 | 421.0 | 16.57 | 0.03 | 2.381 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0003-2137 7/16" 7FL end mill carbide WTF LOC 1" OAL 2-1/2" | 1718 | 360.7 | 14.2 | 0.03 | 2.778 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize 0003-2000 1/2" 7FL end mill carbide WTF LOC 1-1/4" OAL 3" | 1503 | 441.8 | 17.39 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 0003-2117 5/8" 7FL end mill carbide WTF LOC 1-1/4" OAL 3-1/2" | 1203 | 353.6 | 13.92 | 0.042 | 3.969 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0003-2057 3/4" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 1002 | 294.5 | 11.59 | 0.042 | 4.763 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0003-1932 1" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 751 | 283.8 | 11.17 | 0.054 | 6.35 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0003-1976 1-1/4" 7FL end mill carbide WTF LOC 2" OAL 4-1/2" | 601 | 227.1 | 8.94 | 0.054 | 7.938 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize 0003-0254 1/2" 7FL bull nose R.09" carbide GMS² LOC 2" OAL 4" | 1503 | 441.8 | 17.39 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2028 1/2" 7FL bull nose R.09" carbide WTF LOC 2" OAL 4" | 1503 | 441.8 | 17.39 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2448 1/2" 7FL bull nose R.06" carbide GMS² LOC 2-1/2" OAL 5" | 1503 | 441.8 | 17.39 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0003-2449 1/2" 7FL bull nose R.06" carbide WTF LOC 2-1/2" OAL 5" | 1503 | 441.8 | 17.39 | 0.042 | 3.175 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0522-0038 3/8" bridge (aligning) reamer HSS flute 2-3/4" OAL 4-5/8" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize 0522-0012 1/2" bridge (aligning) reamer HSS flute 4" OAL 5-7/8" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 0522-0058 5/8" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize 0522-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 182 | 5.0 | 0.2 | 0.028 |  |  |  |  |  |  |
+| Accusize 0522-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 0522-1316 13/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 154 | 5.5 | 0.22 | 0.036 |  |  |  |  |  |  |
+| Accusize 0522-0078 7/8" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  |  |
+| Accusize 0522-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  |  |
+| Accusize 0522-0001 1" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize 0522-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 117 | 4.2 | 0.17 | 0.036 |  |  |  |  |  |  |
+| Accusize 0521-0916 9/16" bridge (aligning) reamer HSS flute 4" OAL 5-1/2" | 222 | 6.2 | 0.24 | 0.028 |  |  |  |  |  |  |
+| Accusize 0521-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 182 | 5.0 | 0.2 | 0.028 |  |  |  |  |  |  |
+| Accusize 0521-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 0521-0316 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 154 | 5.5 | 0.22 | 0.036 |  |  |  |  |  |  |
+| Accusize 0521-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  |  |
+| Accusize 0521-0001 1" bridge (aligning) reamer HSS flute 5" OAL 7" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize 0521-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 117 | 4.2 | 0.17 | 0.036 |  |  |  |  |  |  |
+| Accusize 0521-1316 1-3/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 105 | 3.7 | 0.15 | 0.036 |  |  |  |  |  |  |
+| Accusize 0521-0114 1-1/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 100 | 3.6 | 0.14 | 0.036 |  |  |  |  |  |  |
+| Accusize 2810-0332 R3/32" concave radius cutter HSS 3/4" width 3/8" shank 1/2" OAL 3" | 167 | 28.0 | 1.1 | 0.028 |  |  |  |  |  |  |
+| Accusize 2810-0018 R1/8" concave radius cutter HSS 1" width 7/16" shank 3/4" OAL 3-1/2" | 125 | 27.0 | 1.06 | 0.036 |  |  |  |  |  |  |
+| Accusize 2810-0532 R5/32" concave radius cutter HSS 1" width 9/16" shank 3/4" OAL 3-1/2" | 125 | 27.0 | 1.06 | 0.036 |  |  |  |  |  |  |
+| Accusize 2810-0316 R3/16" concave radius cutter HSS 1" width 5/8" shank 3/4" OAL 3-1/2" | 125 | 27.0 | 1.06 | 0.036 |  |  |  |  |  |  |
+| Accusize 2810-0014 R1/4" concave radius cutter HSS 1-1/4" width 13/16" shank 3/4" OAL 4" | 100 | 14.4 | 0.57 | 0.036 |  |  |  |  |  |  |
+| Accusize 2805-0332 R3/32" convex radius cutter HSS 7/8" width 3/16" shank 1/2" OAL 3" | 143 | 30.8 | 1.21 | 0.036 |  |  |  |  |  |  |
+| Accusize 2805-0018 R1/8" convex radius cutter HSS 1-1/4" width 1/4" shank 3/4" OAL 3-1/2" | 100 | 21.6 | 0.85 | 0.036 |  |  |  |  |  |  |
+| Accusize 2805-0532 R5/32" convex radius cutter HSS 1-5/16" width 5/16" shank 3/4" OAL 3-1/2" | 95 | 20.5 | 0.81 | 0.036 |  |  |  |  |  |  |
+| Accusize 2805-0316 R3/16" convex radius cutter HSS 1-3/8" width 3/8" shank 3/4" OAL 3-1/2" | 91 | 19.6 | 0.77 | 0.036 |  |  |  |  |  |  |
+| Accusize 2805-0014 R1/4" convex radius cutter HSS 1-1/2" width 1/2" shank 3/4" OAL 4" | 83 | 11.9 | 0.47 | 0.036 |  |  |  |  |  |  |
+| Accusize 1400-3201 1/8" 4FL end mill HSS TiN LOC 3/8" OAL 2-5/16" | 1002 | 40.0 | 1.57 | 0.01 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 1400-3203 3/16" 4FL end mill HSS TiN LOC 1/2" OAL 2-3/8" | 668 | 26.7 | 1.05 | 0.01 | 1.191 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize 1400-3205 1/4" 4FL end mill HSS TiN LOC 5/8" OAL 2-7/16" | 501 | 40.0 | 1.57 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 1400-3207 5/16" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 401 | 32.0 | 1.26 | 0.02 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1400-3209 3/8" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 334 | 26.7 | 1.05 | 0.02 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1400-3211 1/2" 4FL end mill HSS TiN LOC 1-1/4" OAL 3-1/4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1400-3213 5/8" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 200 | 22.4 | 0.88 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1400-3214 9/16" 4FL end mill HSS TiN LOC 1-3/8" OAL 3-3/8" | 222 | 24.8 | 0.98 | 0.028 | 3.572 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1400-3215 11/16" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 182 | 20.3 | 0.8 | 0.028 | 4.366 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1400-3217 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-7/8" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1400-3218 7/8" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 143 | 20.5 | 0.81 | 0.036 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 1400-3220 1" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 125 | 18.0 | 0.71 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize 1400-3221 1" 4FL end mill HSS TiN LOC 2" OAL 4-1/2" | 125 | 18.0 | 0.71 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 0530-0000 center drill No.0 1/8" x 1/32" 60deg HSS OAL 1-1/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  |  |
+| Accusize 0530-0100 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  |  |
+| Accusize 0530-0200 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  |  |
+| Accusize 0530-0300 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0400 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0600 center drill No.6 1/2" x 7/32" 60deg HSS OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-0116 R1/16" corner rounding HSS cutter 7/16" shank 3/8" OAL 2-1/2" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS cutter 5/8" shank 1/2" OAL 3" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS cutter 3/4" shank 1/2" OAL 3" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS cutter 7/8" shank 1/2" OAL 3" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-0334 R3/16" corner rounding HSS cutter 7/8" shank 3/4" OAL 3-1/8" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS cutter 1" shank 1/2" OAL 3-1/8" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS cutter 1-1/8" shank 1/2" OAL 3-1/4" | 111 | 3.9 | 0.15 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-3812 R5/16" corner rounding HSS cutter 1-1/8" shank 7/8" OAL 3-1/2" | 111 | 3.9 | 0.15 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS cutter 1-1/4" shank 1/2" OAL 3-1/2" | 100 | 3.6 | 0.14 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-0578 R3/8" corner rounding HSS cutter 1-1/4" shank 7/8" OAL 3-3/4" | 100 | 3.6 | 0.14 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-1201 R1/2" corner rounding HSS cutter 1-1/2" shank 1" OAL 4-1/8" | 83 | 2.9 | 0.11 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-1234 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 83 | 2.9 | 0.11 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-5834 R5/8" corner rounding HSS cutter 1-3/4" shank 3/4" OAL 4" | 71 | 2.5 | 0.1 | 0.036 |  |  |  |  |  |  |
+| Accusize 1011-3434 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 55 | 1.9 | 0.07 | 0.036 |  |  |  |  |  |  |
+| Accusize 2022-0013 1/4"-20NC spiral flute tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize 2022-0015 5/16"-18NC spiral flute tap HSS thread 1-1/8" OAL 2-23/32" | 401 | 565.86 | 22.28 |  |  |  |  |  |  |  |
+| Accusize 2022-0017 3/8"-16NC spiral flute tap HSS thread 1-1/4" OAL 2-15/16" | 334 | 530.23 | 20.88 |  |  |  |  |  |  |  |
+| Accusize 2022-0021 1/2"-13NC spiral flute tap HSS thread 1-21/32" OAL 3-3/8" | 250 | 488.46 | 19.23 |  |  |  |  |  |  |  |
+| Accusize SPT-2-56 #2-56NC spiral point tap HSS thread 7/16" OAL 1-3/4" | 500 | 226.79 | 8.93 |  |  |  |  |  |  |  |
+| Accusize SPT-3-48 #3-48NC spiral point tap HSS thread 1/2" OAL 1-13/16" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-4-40 #4-40NC spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-4-48 #4-48NF spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-5-40 #5-40NC spiral point tap HSS thread 5/8" OAL 1-15/16" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-6-32 #6-32NC spiral point tap HSS thread 11/16" OAL 2" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-32 #8-32NC spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-36 #8-36NF spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 352.78 | 13.89 |  |  |  |  |  |  |  |
+| Accusize SPT-10-24 #10-24NC spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-10-32 #10-32NF spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-12-24 #12-24NC spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-12-28 #12-28NF spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-20 1/4"-20NC spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-28 1/4"-28NF spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-18 5/16"-18NC spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 401 | 565.86 | 22.28 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-24 5/16"-24NF spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 401 | 424.39 | 16.71 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-16 3/8"-16NC spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 334 | 530.23 | 20.88 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-24 3/8"-24NF spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 334 | 353.48 | 13.92 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-14 7/16"-14NC spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 286 | 518.89 | 20.43 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-20 7/16"-20NF spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 286 | 363.22 | 14.3 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-13 1/2"-13NC spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 250 | 488.46 | 19.23 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-20 1/2"-20NF spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 250 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-11 5/8"-11NC spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 200 | 461.82 | 18.18 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-18 5/8"-18NF spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 200 | 282.22 | 11.11 |  |  |  |  |  |  |  |
+| Accusize SPT-3/4-10 3/4"-10NC spiral point tap HSS thread 2" OAL 4-1/4" | 167 | 424.18 | 16.7 |  |  |  |  |  |  |  |
+| Accusize SPT-7/8-9 7/8"-9NC spiral point tap HSS thread 2-7/32" OAL 4-11/16" | 143 | 403.58 | 15.89 |  |  |  |  |  |  |  |
+| Accusize SPT-1-8 1"-8NC spiral point tap HSS thread 2-1/2" OAL 5-1/8" | 125 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize ZD62-001Cx5 center drill #1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  |  |
+| Accusize ZD62-002Cx5 center drill #2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  |  |
+| Accusize ZD62-003Cx5 center drill #3 1/4" x 7/64" 60deg HSS OAL 2" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-004Cx5 center drill #4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-005Cx5 center drill #5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-006Cx5 center drill #6 1/2" x 7/32" 60deg HSS OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize 1002-0014 1/4" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 501 | 40.0 | 1.57 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1002-0516 5/16" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 401 | 32.0 | 1.26 | 0.02 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1002-0038 3/8" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 334 | 26.7 | 1.05 | 0.02 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1002-0012 1/2" 4FL end mill roughing M42 cobalt LOC 1-1/4" OAL 3-1/4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1002-0120 1/2" 4FL end mill roughing M42 cobalt LOC 2" OAL 4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1002-0916 9/16" 4FL end mill roughing M42 cobalt LOC 1-3/8" OAL 3-3/8" | 222 | 24.8 | 0.98 | 0.028 | 3.572 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1002-0058 5/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 200 | 22.4 | 0.88 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1002-0580 5/8" 4FL end mill roughing M42 cobalt LOC 2-1/2" OAL 4-5/8" | 200 | 22.4 | 0.88 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 63.5 |  |
+| Accusize 1002-1116 11/16" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 182 | 20.3 | 0.8 | 0.028 | 4.366 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1002-0034 3/4" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1002-0340 3/4" 4FL end mill roughing M42 cobalt LOC 3" OAL 5-1/4" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 76.2 |  |
+| Accusize 1002-0078 7/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 4-1/8" | 143 | 20.5 | 0.81 | 0.036 | 5.556 | 2.223 | 33.338 | 1.778 | 41.275 |  |
+| Accusize 1002-1516 15/16" 4FL end mill roughing M42 cobalt LOC 1-7/8" OAL 4-1/8" | 133 | 19.1 | 0.75 | 0.036 | 5.953 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize 1002-0001 1" 5FL end mill roughing M42 cobalt LOC 2" OAL 4-1/2" | 125 | 22.5 | 0.89 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1002-0113 1" 5FL end mill roughing M42 cobalt LOC 3" OAL 5-1/2" | 125 | 22.5 | 0.89 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1002-0114 1" 5FL end mill roughing M42 cobalt LOC 4" OAL 6-1/2" | 125 | 22.5 | 0.89 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize CO-18 1/8" 4FL end mill M42 cobalt LOC 3/8" OAL 2-5/16" | 1002 | 40.0 | 1.57 | 0.01 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize CO-316 3/16" 4FL end mill M42 cobalt LOC 1/2" OAL 2-3/8" | 668 | 26.7 | 1.05 | 0.01 | 1.191 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize CO-14 1/4" 4FL end mill M42 cobalt LOC 5/8" OAL 2-7/16" | 501 | 40.0 | 1.57 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize CO-516 5/16" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 401 | 32.0 | 1.26 | 0.02 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize CO-38 3/8" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 334 | 26.7 | 1.05 | 0.02 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize CO-716 7/16" 4FL end mill M42 cobalt LOC 1" OAL 2-3/4" | 286 | 22.8 | 0.9 | 0.02 | 2.778 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize CO-12 1/2" 4FL end mill M42 cobalt LOC 1-1/4" OAL 3-1/4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize CO-916 9/16" 4FL end mill M42 cobalt LOC 1-3/8" OAL 3-3/8" | 222 | 24.8 | 0.98 | 0.028 | 3.572 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize CO-58 5/8" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 200 | 22.4 | 0.88 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize CO-1116 11/16" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 182 | 20.3 | 0.8 | 0.028 | 4.366 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize CO-34 3/4" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-7/8" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize CO-1316 13/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 154 | 22.1 | 0.87 | 0.036 | 5.159 | 2.064 | 30.956 | 1.651 | 47.625 |  |
+| Accusize CO-78 7/8" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 143 | 20.5 | 0.81 | 0.036 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize CO-1516 15/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 133 | 19.1 | 0.75 | 0.036 | 5.953 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize CO-134 1" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 125 | 18.0 | 0.71 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize CO-1 1" 4FL end mill M42 cobalt LOC 2" OAL 4-1/2" | 125 | 18.0 | 0.71 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 6800-4001 1/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/8" OAL 2-5/16" | 1002 | 40.0 | 1.57 | 0.01 | 0.794 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 6800-4021 1/4" 4FL end mill finishing M42 cobalt TiAlN LOC 5/8" OAL 2-7/16" | 501 | 40.0 | 1.57 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 6800-4041 3/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 334 | 26.7 | 1.05 | 0.02 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 6800-4051 1/2" 4FL end mill finishing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 6800-4061 5/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 200 | 22.4 | 0.88 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 6800-4081 3/4" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-7/8" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 6800-4101 7/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-7/8" OAL 4-1/8" | 143 | 20.5 | 0.81 | 0.036 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 6800-4121 1" 4FL end mill finishing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 125 | 18.0 | 0.71 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 585-0460 center drill No.1 1/8" x 3/64" 60deg carbide OAL 1-1/4" | 6015 | 90.2 | 3.55 | 0.015 |  |  |  |  |  |  |
+| Accusize 585-0782 center drill No.2 3/16" x 5/64" 60deg carbide OAL 1-7/8" | 4010 | 60.1 | 2.37 | 0.015 |  |  |  |  |  |  |
+| Accusize 585-1092 center drill No.3 1/4" x 7/64" 60deg carbide OAL 2" | 3007 | 90.2 | 3.55 | 0.03 |  |  |  |  |  |  |
+| Accusize 585-1250 center drill No.4 5/16" x 1/8" 60deg carbide OAL 2-1/8" | 2406 | 72.1 | 2.84 | 0.03 |  |  |  |  |  |  |
+| Accusize 1102-0014 1/4" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 501 | 40.0 | 1.57 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1102-0516 5/16" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 401 | 32.0 | 1.26 | 0.02 | 1.984 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1102-0038 3/8" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 334 | 26.7 | 1.05 | 0.02 | 2.381 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1102-0012 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1102-0120 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4" | 250 | 27.9 | 1.1 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1102-0058 5/8" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 200 | 22.4 | 0.88 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1102-0034 3/4" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1102-0001 1" 5FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 125 | 22.5 | 0.89 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1102-0031 1" 5FL end mill roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 125 | 22.5 | 0.89 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1102-0114 1" 5FL end mill roughing M42 cobalt TiAlN LOC 4" OAL 6-1/2" | 125 | 22.5 | 0.89 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize 1006-0018 1/8" 4FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 6015 | 360.9 | 14.21 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1006-0316 3/16" 4FL end mill carbide TiAlN LOC 5/8" OAL 2" | 4010 | 240.6 | 9.47 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 1008-0116 1/16" 2FL end mill carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 150.0 | 5.91 | 0.0075 | 0.198 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1008-0018 1/8" 2FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 6015 | 180.4 | 7.1 | 0.015 | 0.794 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1008-0316 3/16" 2FL end mill carbide TiAlN LOC 5/8" OAL 2" | 4010 | 120.3 | 4.74 | 0.015 | 1.191 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize set 0029-0200 1/16" drill 135deg HSS LOC 7/8" OAL 1-7/8" | 2005 | 10.0 | 0.39 | 0.005 |  |  |  |  |  | 0.397 |
+| Accusize set 0029-0200 5/64" drill 135deg HSS LOC 1" OAL 2" | 1604 | 8.0 | 0.31 | 0.005 |  |  |  |  |  | 0.496 |
+| Accusize set 0029-0200 3/32" drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1336 | 6.6 | 0.26 | 0.005 |  |  |  |  |  | 0.595 |
+| Accusize set 0029-0200 7/64" drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 1145 | 5.7 | 0.22 | 0.005 |  |  |  |  |  | 0.695 |
+| Accusize set 0029-0200 1/8" drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  | 1.587 |
+| Accusize set 0029-0200 9/64" drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 891 | 8.9 | 0.35 | 0.01 |  |  |  |  |  | 1.786 |
+| Accusize set 0029-0200 5/32" drill 135deg HSS LOC 2" OAL 3-1/8" | 802 | 8.0 | 0.31 | 0.01 |  |  |  |  |  | 1.984 |
+| Accusize set 0029-0200 11/64" drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 729 | 7.2 | 0.28 | 0.01 |  |  |  |  |  | 2.183 |
+| Accusize set 0029-0200 3/16" drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  | 2.381 |
+| Accusize set 0029-0200 13/64" drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 616 | 6.1 | 0.24 | 0.01 |  |  |  |  |  | 2.58 |
+| Accusize set 0029-0200 7/32" drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 572 | 5.7 | 0.22 | 0.01 |  |  |  |  |  | 2.778 |
+| Accusize set 0029-0200 15/64" drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 534 | 5.3 | 0.21 | 0.01 |  |  |  |  |  | 2.977 |
+| Accusize set 0029-0200 1/4" drill 135deg HSS LOC 2-3/4" OAL 4" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  | 3.175 |
+| Accusize set 0029-0200 17/64" drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 471 | 9.4 | 0.37 | 0.02 |  |  |  |  |  | 3.373 |
+| Accusize set 0029-0200 9/32" drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 445 | 8.9 | 0.35 | 0.02 |  |  |  |  |  | 3.572 |
+| Accusize set 0029-0200 19/64" drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 422 | 8.4 | 0.33 | 0.02 |  |  |  |  |  | 3.77 |
+| Accusize set 0029-0200 5/16" drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  | 3.969 |
+| Accusize set 0029-0200 21/64" drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 381 | 7.6 | 0.3 | 0.02 |  |  |  |  |  | 4.167 |
+| Accusize set 0029-0200 11/32" drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 364 | 7.2 | 0.28 | 0.02 |  |  |  |  |  | 4.366 |
+| Accusize set 0029-0200 23/64" drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 348 | 6.9 | 0.27 | 0.02 |  |  |  |  |  | 4.564 |
+| Accusize set 0029-0200 3/8" drill 135deg HSS LOC 3-5/8" OAL 5" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  | 4.763 |
+| Accusize set 0029-0200 25/64" drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 320 | 6.4 | 0.25 | 0.02 |  |  |  |  |  | 4.961 |
+| Accusize set 0029-0200 13/32" drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 308 | 6.1 | 0.24 | 0.02 |  |  |  |  |  | 5.159 |
+| Accusize set 0029-0200 27/64" drill 135deg HSS LOC 3-15/16" OAL 5-3/8" | 297 | 5.9 | 0.23 | 0.02 |  |  |  |  |  | 5.358 |
+| Accusize set 0029-0200 7/16" drill 135deg HSS LOC 4-1/16" OAL 5-1/2" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  | 5.556 |
+| Accusize set 0029-0200 29/64" drill 135deg HSS LOC 4-3/16" OAL 5-5/8" | 276 | 5.5 | 0.22 | 0.02 |  |  |  |  |  | 5.755 |
+| Accusize set 0029-0200 15/32" drill 135deg HSS LOC 4-5/16" OAL 5-3/4" | 267 | 5.3 | 0.21 | 0.02 |  |  |  |  |  | 5.953 |
+| Accusize set 0029-0200 31/64" drill 135deg HSS LOC 4-3/8" OAL 5-7/8" | 258 | 7.2 | 0.28 | 0.028 |  |  |  |  |  | 6.152 |
+| Accusize set 0029-0200 1/2" drill 135deg HSS LOC 4-1/2" OAL 6" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  | 6.35 |
+| Accusize set 0422-0003 1/16" drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 2005 | 10.0 | 0.39 | 0.005 |  |  |  |  |  | 0.397 |
+| Accusize set 0422-0003 5/64" drill 118deg HSS TiN LOC 1" OAL 2" | 1604 | 8.0 | 0.31 | 0.005 |  |  |  |  |  | 0.496 |
+| Accusize set 0422-0003 3/32" drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1336 | 6.6 | 0.26 | 0.005 |  |  |  |  |  | 0.595 |
+| Accusize set 0422-0003 7/64" drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 1145 | 5.7 | 0.22 | 0.005 |  |  |  |  |  | 0.695 |
+| Accusize set 0422-0003 1/8" drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  | 1.587 |
+| Accusize set 0422-0003 9/64" drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 891 | 8.9 | 0.35 | 0.01 |  |  |  |  |  | 1.786 |
+| Accusize set 0422-0003 5/32" drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 802 | 8.0 | 0.31 | 0.01 |  |  |  |  |  | 1.984 |
+| Accusize set 0422-0003 11/64" drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 729 | 7.2 | 0.28 | 0.01 |  |  |  |  |  | 2.183 |
+| Accusize set 0422-0003 3/16" drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  | 2.381 |
+| Accusize set 0422-0003 13/64" drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 616 | 6.1 | 0.24 | 0.01 |  |  |  |  |  | 2.58 |
+| Accusize set 0422-0003 7/32" drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 572 | 5.7 | 0.22 | 0.01 |  |  |  |  |  | 2.778 |
+| Accusize set 0422-0003 15/64" drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 534 | 5.3 | 0.21 | 0.01 |  |  |  |  |  | 2.977 |
+| Accusize set 0422-0003 1/4" drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  | 3.175 |
+| Accusize set 0422-0003 17/64" drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 471 | 9.4 | 0.37 | 0.02 |  |  |  |  |  | 3.373 |
+| Accusize set 0422-0003 9/32" drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 445 | 8.9 | 0.35 | 0.02 |  |  |  |  |  | 3.572 |
+| Accusize set 0422-0003 19/64" drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 422 | 8.4 | 0.33 | 0.02 |  |  |  |  |  | 3.77 |
+| Accusize set 0422-0003 5/16" drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  | 3.969 |
+| Accusize set 0422-0003 21/64" drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 381 | 7.6 | 0.3 | 0.02 |  |  |  |  |  | 4.167 |
+| Accusize set 0422-0003 11/32" drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 364 | 7.2 | 0.28 | 0.02 |  |  |  |  |  | 4.366 |
+| Accusize set 0422-0003 23/64" drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 348 | 6.9 | 0.27 | 0.02 |  |  |  |  |  | 4.564 |
+| Accusize set 0422-0003 3/8" drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  | 4.763 |
+| Accusize set 0422-0003 25/64" drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 320 | 6.4 | 0.25 | 0.02 |  |  |  |  |  | 4.961 |
+| Accusize set 0422-0003 13/32" drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 308 | 6.1 | 0.24 | 0.02 |  |  |  |  |  | 5.159 |
+| Accusize set 0422-0003 27/64" drill 118deg HSS TiN LOC 3-15/16" OAL 5-3/8" | 297 | 5.9 | 0.23 | 0.02 |  |  |  |  |  | 5.358 |
+| Accusize set 0422-0003 7/16" drill 118deg HSS TiN LOC 4-1/16" OAL 5-1/2" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  | 5.556 |
+| Accusize set 0422-0003 29/64" drill 118deg HSS TiN LOC 4-3/16" OAL 5-5/8" | 276 | 5.5 | 0.22 | 0.02 |  |  |  |  |  | 5.755 |
+| Accusize set 0422-0003 15/32" drill 118deg HSS TiN LOC 4-5/16" OAL 5-3/4" | 267 | 5.3 | 0.21 | 0.02 |  |  |  |  |  | 5.953 |
+| Accusize set 0422-0003 31/64" drill 118deg HSS TiN LOC 4-3/8" OAL 5-7/8" | 258 | 7.2 | 0.28 | 0.028 |  |  |  |  |  | 6.152 |
+| Accusize set 0422-0003 1/2" drill 118deg HSS TiN LOC 4-1/2" OAL 6" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  | 6.35 |
+| Accusize set 0422-0003 #1 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 549 | 5.4 | 0.21 | 0.01 |  |  |  |  |  | 2.896 |
+| Accusize set 0422-0003 #2 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 567 | 5.6 | 0.22 | 0.01 |  |  |  |  |  | 2.807 |
+| Accusize set 0422-0003 #3 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 588 | 5.8 | 0.23 | 0.01 |  |  |  |  |  | 2.705 |
+| Accusize set 0422-0003 #4 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 599 | 5.9 | 0.23 | 0.01 |  |  |  |  |  | 2.654 |
+| Accusize set 0422-0003 #5 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 609 | 6.0 | 0.24 | 0.01 |  |  |  |  |  | 2.61 |
+| Accusize set 0422-0003 #6 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 614 | 6.1 | 0.24 | 0.01 |  |  |  |  |  | 2.591 |
+| Accusize set 0422-0003 #7 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 623 | 6.2 | 0.24 | 0.01 |  |  |  |  |  | 2.553 |
+| Accusize set 0422-0003 #8 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 629 | 6.2 | 0.24 | 0.01 |  |  |  |  |  | 2.527 |
+| Accusize set 0422-0003 #9 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 639 | 6.3 | 0.25 | 0.01 |  |  |  |  |  | 2.489 |
+| Accusize set 0422-0003 #10 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 647 | 6.4 | 0.25 | 0.01 |  |  |  |  |  | 2.457 |
+| Accusize set 0422-0003 #11 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 656 | 6.5 | 0.26 | 0.01 |  |  |  |  |  | 2.426 |
+| Accusize set 0422-0003 #12 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 663 | 6.6 | 0.26 | 0.01 |  |  |  |  |  | 2.4 |
+| Accusize set 0422-0003 #13 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 677 | 6.7 | 0.26 | 0.01 |  |  |  |  |  | 2.349 |
+| Accusize set 0422-0003 #14 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 688 | 6.8 | 0.27 | 0.01 |  |  |  |  |  | 2.311 |
+| Accusize set 0422-0003 #15 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 696 | 6.9 | 0.27 | 0.01 |  |  |  |  |  | 2.286 |
+| Accusize set 0422-0003 #16 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 708 | 7.0 | 0.28 | 0.01 |  |  |  |  |  | 2.248 |
+| Accusize set 0422-0003 #17 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 724 | 7.2 | 0.28 | 0.01 |  |  |  |  |  | 2.197 |
+| Accusize set 0422-0003 #18 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 739 | 7.3 | 0.29 | 0.01 |  |  |  |  |  | 2.153 |
+| Accusize set 0422-0003 #19 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 754 | 7.5 | 0.3 | 0.01 |  |  |  |  |  | 2.108 |
+| Accusize set 0422-0003 #20 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 778 | 7.7 | 0.3 | 0.01 |  |  |  |  |  | 2.045 |
+| Accusize set 0422-0003 #21 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 788 | 7.8 | 0.31 | 0.01 |  |  |  |  |  | 2.019 |
+| Accusize set 0422-0003 #22 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 798 | 7.9 | 0.31 | 0.01 |  |  |  |  |  | 1.994 |
+| Accusize set 0422-0003 #23 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 813 | 8.1 | 0.32 | 0.01 |  |  |  |  |  | 1.956 |
+| Accusize set 0422-0003 #24 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 824 | 8.2 | 0.32 | 0.01 |  |  |  |  |  | 1.93 |
+| Accusize set 0422-0003 #25 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 838 | 8.3 | 0.33 | 0.01 |  |  |  |  |  | 1.899 |
+| Accusize set 0422-0003 #26 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 852 | 8.5 | 0.33 | 0.01 |  |  |  |  |  | 1.867 |
+| Accusize set 0422-0003 #27 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 870 | 8.7 | 0.34 | 0.01 |  |  |  |  |  | 1.829 |
+| Accusize set 0422-0003 #28 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 891 | 8.9 | 0.35 | 0.01 |  |  |  |  |  | 1.784 |
+| Accusize set 0422-0003 #29 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 921 | 9.2 | 0.36 | 0.01 |  |  |  |  |  | 1.727 |
+| Accusize set 0422-0003 #30 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 975 | 9.7 | 0.38 | 0.01 |  |  |  |  |  | 1.632 |
+| Accusize set 0422-0003 #31 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 1044 | 10.4 | 0.41 | 0.01 |  |  |  |  |  | 1.524 |
+| Accusize set 0422-0003 #32 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 1080 | 5.4 | 0.21 | 0.005 |  |  |  |  |  | 0.737 |
+| Accusize set 0422-0003 #33 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 1109 | 5.5 | 0.22 | 0.005 |  |  |  |  |  | 0.718 |
+| Accusize set 0422-0003 #34 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 1128 | 5.6 | 0.22 | 0.005 |  |  |  |  |  | 0.705 |
+| Accusize set 0422-0003 #35 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 1139 | 5.6 | 0.22 | 0.005 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-0003 #36 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1176 | 5.8 | 0.23 | 0.005 |  |  |  |  |  | 0.676 |
+| Accusize set 0422-0003 #37 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1204 | 6.0 | 0.24 | 0.005 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-0003 #38 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1234 | 6.1 | 0.24 | 0.005 |  |  |  |  |  | 0.645 |
+| Accusize set 0422-0003 #39 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1259 | 6.2 | 0.24 | 0.005 |  |  |  |  |  | 0.632 |
+| Accusize set 0422-0003 #40 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1278 | 6.3 | 0.25 | 0.005 |  |  |  |  |  | 0.622 |
+| Accusize set 0422-0003 #41 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 1305 | 6.5 | 0.26 | 0.005 |  |  |  |  |  | 0.61 |
+| Accusize set 0422-0003 #42 drill 118deg HSS TiN LOC 1" OAL 2" | 1340 | 6.7 | 0.26 | 0.005 |  |  |  |  |  | 0.594 |
+| Accusize set 0422-0003 #43 drill 118deg HSS TiN LOC 1" OAL 2" | 1408 | 7.0 | 0.28 | 0.005 |  |  |  |  |  | 0.565 |
+| Accusize set 0422-0003 #44 drill 118deg HSS TiN LOC 1" OAL 2" | 1457 | 7.2 | 0.28 | 0.005 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-0003 #45 drill 118deg HSS TiN LOC 1" OAL 2" | 1528 | 7.6 | 0.3 | 0.005 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-0003 #46 drill 118deg HSS TiN LOC 1" OAL 2" | 1547 | 7.7 | 0.3 | 0.005 |  |  |  |  |  | 0.514 |
+| Accusize set 0422-0003 #47 drill 118deg HSS TiN LOC 1" OAL 2" | 1596 | 7.9 | 0.31 | 0.005 |  |  |  |  |  | 0.498 |
+| Accusize set 0422-0003 #48 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 1648 | 8.2 | 0.32 | 0.005 |  |  |  |  |  | 0.483 |
+| Accusize set 0422-0003 #49 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 1716 | 8.5 | 0.33 | 0.005 |  |  |  |  |  | 0.464 |
+| Accusize set 0422-0003 #50 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 1790 | 8.9 | 0.35 | 0.005 |  |  |  |  |  | 0.445 |
+| Accusize set 0422-0003 #51 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 1870 | 9.3 | 0.37 | 0.005 |  |  |  |  |  | 0.425 |
+| Accusize set 0422-0003 #52 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 1973 | 9.8 | 0.39 | 0.005 |  |  |  |  |  | 0.403 |
+| Accusize set 0422-0003 #53 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 2106 | 10.5 | 0.41 | 0.005 |  |  |  |  |  | 0.378 |
+| Accusize set 0422-0003 #54 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 2278 | 11.3 | 0.44 | 0.005 |  |  |  |  |  | 0.349 |
+| Accusize set 0422-0003 #55 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 2409 | 12.0 | 0.47 | 0.005 |  |  |  |  |  | 0.33 |
+| Accusize set 0422-0003 #56 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 2695 | 13.4 | 0.53 | 0.005 |  |  |  |  |  | 0.295 |
+| Accusize set 0422-0003 #57 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 2914 | 14.5 | 0.57 | 0.005 |  |  |  |  |  | 0.273 |
+| Accusize set 0422-0003 #58 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 2983 | 14.9 | 0.59 | 0.005 |  |  |  |  |  | 0.267 |
+| Accusize set 0422-0003 #59 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 3056 | 15.2 | 0.6 | 0.005 |  |  |  |  |  | 0.26 |
+| Accusize set 0422-0003 #60 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 3132 | 15.6 | 0.61 | 0.005 |  |  |  |  |  | 0.254 |
+| Accusize set 0422-0003 A drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 535 | 5.3 | 0.21 | 0.01 |  |  |  |  |  | 2.972 |
+| Accusize set 0422-0003 B drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 526 | 10.5 | 0.41 | 0.02 |  |  |  |  |  | 3.023 |
+| Accusize set 0422-0003 C drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 517 | 10.3 | 0.41 | 0.02 |  |  |  |  |  | 3.073 |
+| Accusize set 0422-0003 D drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 509 | 10.1 | 0.4 | 0.02 |  |  |  |  |  | 3.124 |
+| Accusize set 0422-0003 F drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 487 | 9.7 | 0.38 | 0.02 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-0003 G drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 480 | 9.6 | 0.38 | 0.02 |  |  |  |  |  | 3.315 |
+| Accusize set 0422-0003 H drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 471 | 9.4 | 0.37 | 0.02 |  |  |  |  |  | 3.378 |
+| Accusize set 0422-0003 I drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 460 | 9.2 | 0.36 | 0.02 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-0003 J drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 452 | 9.0 | 0.35 | 0.02 |  |  |  |  |  | 3.518 |
+| Accusize set 0422-0003 K drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 445 | 8.9 | 0.35 | 0.02 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-0003 L drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 432 | 8.6 | 0.34 | 0.02 |  |  |  |  |  | 3.683 |
+| Accusize set 0422-0003 M drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 424 | 8.4 | 0.33 | 0.02 |  |  |  |  |  | 3.747 |
+| Accusize set 0422-0003 N drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 414 | 8.2 | 0.32 | 0.02 |  |  |  |  |  | 3.835 |
+| Accusize set 0422-0003 O drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 396 | 7.9 | 0.31 | 0.02 |  |  |  |  |  | 4.013 |
+| Accusize set 0422-0003 P drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 387 | 7.7 | 0.3 | 0.02 |  |  |  |  |  | 4.102 |
+| Accusize set 0422-0003 Q drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 377 | 7.5 | 0.3 | 0.02 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-0003 R drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 369 | 7.3 | 0.29 | 0.02 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-0003 S drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 360 | 7.2 | 0.28 | 0.02 |  |  |  |  |  | 4.42 |
+| Accusize set 0422-0003 T drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 350 | 7.0 | 0.28 | 0.02 |  |  |  |  |  | 4.547 |
+| Accusize set 0422-0003 U drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 340 | 6.8 | 0.27 | 0.02 |  |  |  |  |  | 4.674 |
+| Accusize set 0422-0003 V drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 332 | 6.6 | 0.26 | 0.02 |  |  |  |  |  | 4.788 |
+| Accusize set 0422-0003 W drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 324 | 6.4 | 0.25 | 0.02 |  |  |  |  |  | 4.902 |
+| Accusize set 0422-0003 X drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 315 | 6.3 | 0.25 | 0.02 |  |  |  |  |  | 5.042 |
+| Accusize set 0422-0003 Y drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 310 | 6.2 | 0.24 | 0.02 |  |  |  |  |  | 5.131 |
+| Accusize set 0422-0003 Z drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 303 | 6.0 | 0.24 | 0.02 |  |  |  |  |  | 5.245 |
+| Accusize set 1011-0004 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 83 | 2.9 | 0.11 | 0.036 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R9/16" corner rounding HSS cutter 1-5/16" shank 3/4" OAL 4" | 95 | 3.4 | 0.13 | 0.036 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R5/8" corner rounding HSS cutter 1-15/16" shank 3/4" OAL 4" | 64 | 2.3 | 0.09 | 0.036 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 55 | 1.9 | 0.07 | 0.036 |  |  |  |  |  |  |
+| Accusize set 1810-0100 3/16" 2FL end mill HSS TiN LOC 7/16" OAL 2-5/16" | 668 | 13.3 | 0.52 | 0.01 | 1.191 | 0.476 | 7.144 | 0.381 | 11.113 |  |
+| Accusize set 1810-0100 1/4" 2FL end mill HSS TiN LOC 1/2" OAL 2-5/16" | 501 | 20.0 | 0.79 | 0.02 | 1.587 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize set 1810-0100 5/16" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 401 | 16.0 | 0.63 | 0.02 | 1.984 | 0.794 | 11.906 | 0.635 | 14.287 |  |
+| Accusize set 1810-0100 3/8" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 334 | 13.3 | 0.52 | 0.02 | 2.381 | 0.953 | 14.287 | 0.762 | 14.287 |  |
+| Accusize set 1810-0100 7/16" 2FL end mill HSS TiN LOC 13/16" OAL 2-1/2" | 286 | 11.4 | 0.45 | 0.02 | 2.778 | 1.111 | 16.669 | 0.889 | 20.637 |  |
+| Accusize set 1810-0100 1/2" 2FL end mill HSS TiN LOC 1" OAL 3" | 250 | 13.9 | 0.55 | 0.028 | 3.175 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize set 1810-0100 9/16" 2FL end mill HSS TiN LOC 1-1/8" OAL 3-1/8" | 222 | 12.4 | 0.49 | 0.028 | 3.572 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize set 1810-0100 5/8" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 200 | 11.2 | 0.44 | 0.028 | 3.969 | 1.588 | 23.812 | 1.27 | 33.337 |  |
+| Accusize set 1810-0100 11/16" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 182 | 10.1 | 0.4 | 0.028 | 4.366 | 1.746 | 26.194 | 1.397 | 33.337 |  |
+| Accusize set 1810-0100 3/4" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-9/16" | 167 | 9.3 | 0.37 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 33.337 |  |
+| Accusize set 1810-0100 7/16" 4FL end mill HSS TiN LOC 1" OAL 2-11/16" | 286 | 22.8 | 0.9 | 0.02 | 2.778 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize set 1810-0100 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/8" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 3/4" 4FL end mill HSS LOC 1-5/8" OAL 3-7/8" | 167 | 18.7 | 0.74 | 0.028 | 4.763 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 7/8" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 143 | 20.5 | 0.81 | 0.036 | 5.556 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize set 1822-0206 1" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 125 | 18.0 | 0.71 | 0.036 | 6.35 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize set 1822-0206 1-1/8" 6FL end mill HSS LOC 2" OAL 4-1/4" | 111 | 23.9 | 0.94 | 0.036 | 7.144 | 2.857 | 42.862 | 2.286 | 50.8 |  |
+| Accusize set 1822-0206 1-1/4" 6FL end mill HSS LOC 2" OAL 4-1/4" | 100 | 21.6 | 0.85 | 0.036 | 7.938 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize set 1822-0206 1-1/2" 6FL end mill HSS LOC 2" OAL 4-1/4" | 83 | 17.9 | 0.7 | 0.036 | 9.525 | 3.81 | 50.8 | 3.048 | 50.8 |  |
+| Accusize set 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 91 | 3.2 | 0.13 | 0.036 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/8" x 3/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1/2" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/4" x 5/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1-3/8" x 9/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 91 | 3.2 | 0.13 | 0.036 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.1 1/8" x 3/64" 60deg HSS OAL 4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.2 3/16" x 5/64" 60deg HSS OAL 4" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.3 1/4" x 7/64" 60deg HSS OAL 4" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.4 5/16" x 1/8" 60deg HSS OAL 4" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.5 7/16" x 3/16" 60deg HSS OAL 4" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.1 1/8" x 3/64" 60deg HSS TiAlN OAL 1-1/4" | 1002 | 10.0 | 0.39 | 0.01 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.2 3/16" x 5/64" 60deg HSS TiAlN OAL 1-7/8" | 668 | 6.6 | 0.26 | 0.01 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.3 1/4" x 7/64" 60deg HSS TiAlN OAL 2" | 501 | 10.0 | 0.39 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.4 5/16" x 1/8" 60deg HSS TiAlN OAL 2-1/8" | 401 | 8.0 | 0.31 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.5 7/16" x 3/16" 60deg HSS TiAlN OAL 2-3/4" | 286 | 5.7 | 0.22 | 0.02 |  |  |  |  |  |  |
+| Accusize set H516-6502 9/16" drill 118deg HSS LOC 3" OAL 6" | 222 | 6.2 | 0.24 | 0.028 |  |  |  |  |  | 7.144 |
+| Accusize set H516-6502 5/8" drill 118deg HSS LOC 3" OAL 6" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  | 7.938 |
+| Accusize set H516-6502 11/16" drill 118deg HSS LOC 3" OAL 6" | 182 | 5.0 | 0.2 | 0.028 |  |  |  |  |  | 8.731 |
+| Accusize set H516-6502 3/4" drill 118deg HSS LOC 3" OAL 6" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  | 9.525 |
+| Accusize set H516-6502 13/16" drill 118deg HSS LOC 3" OAL 6" | 154 | 5.5 | 0.22 | 0.036 |  |  |  |  |  | 10.319 |
+| Accusize set H516-6502 7/8" drill 118deg HSS LOC 3" OAL 6" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  | 11.113 |
+| Accusize set H516-6502 15/16" drill 118deg HSS LOC 3" OAL 6" | 133 | 4.7 | 0.19 | 0.036 |  |  |  |  |  | 11.906 |
+| Accusize set H516-6502 1" drill 118deg HSS LOC 3" OAL 6" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  | 12.7 |
+| Accusize set H516-6506 33/64" drill 118deg HSS LOC 3" OAL 6" | 243 | 6.8 | 0.27 | 0.028 |  |  |  |  |  | 6.548 |
+| Accusize set H516-6506 17/32" drill 118deg HSS LOC 3" OAL 6" | 235 | 6.5 | 0.26 | 0.028 |  |  |  |  |  | 6.747 |
+| Accusize set H516-6506 35/64" drill 118deg HSS LOC 3" OAL 6" | 229 | 6.4 | 0.25 | 0.028 |  |  |  |  |  | 6.945 |
+| Accusize set H516-6506 37/64" drill 118deg HSS LOC 3" OAL 6" | 216 | 6.0 | 0.24 | 0.028 |  |  |  |  |  | 7.342 |
+| Accusize set H516-6506 19/32" drill 118deg HSS LOC 3" OAL 6" | 211 | 5.9 | 0.23 | 0.028 |  |  |  |  |  | 7.541 |
+| Accusize set H516-6506 39/64" drill 118deg HSS LOC 3" OAL 6" | 205 | 5.7 | 0.22 | 0.028 |  |  |  |  |  | 7.739 |
+| Accusize set H516-6506 41/64" drill 118deg HSS LOC 3" OAL 6" | 195 | 5.4 | 0.21 | 0.028 |  |  |  |  |  | 8.136 |
+| Accusize set H516-6506 21/32" drill 118deg HSS LOC 3" OAL 6" | 190 | 5.3 | 0.21 | 0.028 |  |  |  |  |  | 8.334 |
+| Accusize set H516-6506 43/64" drill 118deg HSS LOC 3" OAL 6" | 186 | 5.2 | 0.2 | 0.028 |  |  |  |  |  | 8.533 |
+| Accusize set H516-6506 45/64" drill 118deg HSS LOC 3" OAL 6" | 178 | 4.9 | 0.19 | 0.028 |  |  |  |  |  | 8.93 |
+| Accusize set H516-6506 23/32" drill 118deg HSS LOC 3" OAL 6" | 174 | 4.8 | 0.19 | 0.028 |  |  |  |  |  | 9.128 |
+| Accusize set H516-6506 47/64" drill 118deg HSS LOC 3" OAL 6" | 170 | 4.7 | 0.19 | 0.028 |  |  |  |  |  | 9.327 |
+| Accusize set H516-6506 49/64" drill 118deg HSS LOC 3" OAL 6" | 163 | 4.5 | 0.18 | 0.028 |  |  |  |  |  | 9.723 |
+| Accusize set H516-6506 25/32" drill 118deg HSS LOC 3" OAL 6" | 160 | 4.4 | 0.17 | 0.028 |  |  |  |  |  | 9.922 |
+| Accusize set H516-6506 51/64" drill 118deg HSS LOC 3" OAL 6" | 157 | 5.6 | 0.22 | 0.036 |  |  |  |  |  | 10.12 |
+| Accusize set H516-6506 53/64" drill 118deg HSS LOC 3" OAL 6" | 151 | 5.4 | 0.21 | 0.036 |  |  |  |  |  | 10.517 |
+| Accusize set H516-6506 27/32" drill 118deg HSS LOC 3" OAL 6" | 148 | 5.3 | 0.21 | 0.036 |  |  |  |  |  | 10.716 |
+| Accusize set H516-6506 55/64" drill 118deg HSS LOC 3" OAL 6" | 145 | 5.2 | 0.2 | 0.036 |  |  |  |  |  | 10.914 |
+| Accusize set H516-6506 57/64" drill 118deg HSS LOC 3" OAL 6" | 140 | 5.0 | 0.2 | 0.036 |  |  |  |  |  | 11.311 |
+| Accusize set H516-6506 29/32" drill 118deg HSS LOC 3" OAL 6" | 138 | 4.9 | 0.19 | 0.036 |  |  |  |  |  | 11.509 |
+| Accusize set H516-6506 59/64" drill 118deg HSS LOC 3" OAL 6" | 135 | 4.8 | 0.19 | 0.036 |  |  |  |  |  | 11.708 |
+| Accusize set H516-6506 61/64" drill 118deg HSS LOC 3" OAL 6" | 131 | 4.7 | 0.19 | 0.036 |  |  |  |  |  | 12.105 |
+| Accusize set H516-6506 31/32" drill 118deg HSS LOC 3" OAL 6" | 129 | 4.6 | 0.18 | 0.036 |  |  |  |  |  | 12.303 |
+| Accusize set H516-6506 63/64" drill 118deg HSS LOC 3" OAL 6" | 127 | 4.5 | 0.18 | 0.036 |  |  |  |  |  | 12.502 |
+| Accusize set 0522-1808 3/8" car reamer HSS flute 2-3/4" OAL 4-5/8" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0522-1808 1/2" car reamer HSS flute 4" OAL 5-7/8" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
+| Accusize set 0522-1808 9/16" car reamer HSS flute 4-3/8" OAL 6-1/4" | 222 | 6.2 | 0.24 | 0.028 |  |  |  |  |  |  |
+| Accusize set 0522-1808 5/8" car reamer HSS flute 4-1/2" OAL 6-3/8" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
+| Accusize set 0522-1808 3/4" car reamer HSS flute 5" OAL 6-7/8" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
+| Accusize set 0422-1003 #1 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 549 | 5.4 | 0.21 | 0.01 |  |  |  |  |  | 2.896 |
+| Accusize set 0422-1003 #2 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 567 | 5.6 | 0.22 | 0.01 |  |  |  |  |  | 2.807 |
+| Accusize set 0422-1003 #3 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 588 | 5.8 | 0.23 | 0.01 |  |  |  |  |  | 2.705 |
+| Accusize set 0422-1003 #4 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 599 | 5.9 | 0.23 | 0.01 |  |  |  |  |  | 2.654 |
+| Accusize set 0422-1003 #5 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 609 | 6.0 | 0.24 | 0.01 |  |  |  |  |  | 2.61 |
+| Accusize set 0422-1003 #6 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 614 | 6.1 | 0.24 | 0.01 |  |  |  |  |  | 2.591 |
+| Accusize set 0422-1003 #7 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 623 | 6.2 | 0.24 | 0.01 |  |  |  |  |  | 2.553 |
+| Accusize set 0422-1003 #8 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 629 | 6.2 | 0.24 | 0.01 |  |  |  |  |  | 2.527 |
+| Accusize set 0422-1003 #9 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 639 | 6.3 | 0.25 | 0.01 |  |  |  |  |  | 2.489 |
+| Accusize set 0422-1003 #10 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 647 | 6.4 | 0.25 | 0.01 |  |  |  |  |  | 2.457 |
+| Accusize set 0422-1003 #11 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 656 | 6.5 | 0.26 | 0.01 |  |  |  |  |  | 2.426 |
+| Accusize set 0422-1003 #12 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 663 | 6.6 | 0.26 | 0.01 |  |  |  |  |  | 2.4 |
+| Accusize set 0422-1003 #13 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 677 | 6.7 | 0.26 | 0.01 |  |  |  |  |  | 2.349 |
+| Accusize set 0422-1003 #14 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 688 | 6.8 | 0.27 | 0.01 |  |  |  |  |  | 2.311 |
+| Accusize set 0422-1003 #15 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 696 | 6.9 | 0.27 | 0.01 |  |  |  |  |  | 2.286 |
+| Accusize set 0422-1003 #16 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 708 | 7.0 | 0.28 | 0.01 |  |  |  |  |  | 2.248 |
+| Accusize set 0422-1003 #17 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 724 | 7.2 | 0.28 | 0.01 |  |  |  |  |  | 2.197 |
+| Accusize set 0422-1003 #18 drill 135deg HSS LOC 2" OAL 3-1/8" | 739 | 7.3 | 0.29 | 0.01 |  |  |  |  |  | 2.153 |
+| Accusize set 0422-1003 #19 drill 135deg HSS LOC 2" OAL 3-1/8" | 754 | 7.5 | 0.3 | 0.01 |  |  |  |  |  | 2.108 |
+| Accusize set 0422-1003 #20 drill 135deg HSS LOC 2" OAL 3-1/8" | 778 | 7.7 | 0.3 | 0.01 |  |  |  |  |  | 2.045 |
+| Accusize set 0422-1003 #21 drill 135deg HSS LOC 2" OAL 3-1/8" | 788 | 7.8 | 0.31 | 0.01 |  |  |  |  |  | 2.019 |
+| Accusize set 0422-1003 #22 drill 135deg HSS LOC 2" OAL 3-1/8" | 798 | 7.9 | 0.31 | 0.01 |  |  |  |  |  | 1.994 |
+| Accusize set 0422-1003 #23 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 813 | 8.1 | 0.32 | 0.01 |  |  |  |  |  | 1.956 |
+| Accusize set 0422-1003 #24 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 824 | 8.2 | 0.32 | 0.01 |  |  |  |  |  | 1.93 |
+| Accusize set 0422-1003 #25 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 838 | 8.3 | 0.33 | 0.01 |  |  |  |  |  | 1.899 |
+| Accusize set 0422-1003 #26 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 852 | 8.5 | 0.33 | 0.01 |  |  |  |  |  | 1.867 |
+| Accusize set 0422-1003 #27 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 870 | 8.7 | 0.34 | 0.01 |  |  |  |  |  | 1.829 |
+| Accusize set 0422-1003 #28 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 891 | 8.9 | 0.35 | 0.01 |  |  |  |  |  | 1.784 |
+| Accusize set 0422-1003 #29 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 921 | 9.2 | 0.36 | 0.01 |  |  |  |  |  | 1.727 |
+| Accusize set 0422-1003 #30 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 975 | 9.7 | 0.38 | 0.01 |  |  |  |  |  | 1.632 |
+| Accusize set 0422-1003 #31 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 1044 | 10.4 | 0.41 | 0.01 |  |  |  |  |  | 1.524 |
+| Accusize set 0422-1003 #32 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 1080 | 5.4 | 0.21 | 0.005 |  |  |  |  |  | 0.737 |
+| Accusize set 0422-1003 #33 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 1109 | 5.5 | 0.22 | 0.005 |  |  |  |  |  | 0.718 |
+| Accusize set 0422-1003 #34 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 1128 | 5.6 | 0.22 | 0.005 |  |  |  |  |  | 0.705 |
+| Accusize set 0422-1003 #35 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 1139 | 5.6 | 0.22 | 0.005 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-1003 #36 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1176 | 5.8 | 0.23 | 0.005 |  |  |  |  |  | 0.676 |
+| Accusize set 0422-1003 #37 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1204 | 6.0 | 0.24 | 0.005 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-1003 #38 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1234 | 6.1 | 0.24 | 0.005 |  |  |  |  |  | 0.645 |
+| Accusize set 0422-1003 #39 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1259 | 6.2 | 0.24 | 0.005 |  |  |  |  |  | 0.632 |
+| Accusize set 0422-1003 #40 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1278 | 6.3 | 0.25 | 0.005 |  |  |  |  |  | 0.622 |
+| Accusize set 0422-1003 #41 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 1305 | 6.5 | 0.26 | 0.005 |  |  |  |  |  | 0.61 |
+| Accusize set 0422-1003 #42 drill 135deg HSS LOC 1" OAL 2" | 1340 | 6.7 | 0.26 | 0.005 |  |  |  |  |  | 0.594 |
+| Accusize set 0422-1003 #43 drill 135deg HSS LOC 1" OAL 2" | 1408 | 7.0 | 0.28 | 0.005 |  |  |  |  |  | 0.565 |
+| Accusize set 0422-1003 #44 drill 135deg HSS LOC 1" OAL 2" | 1457 | 7.2 | 0.28 | 0.005 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-1003 #45 drill 135deg HSS LOC 1" OAL 2" | 1528 | 7.6 | 0.3 | 0.005 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-1003 #46 drill 135deg HSS LOC 1" OAL 2" | 1547 | 7.7 | 0.3 | 0.005 |  |  |  |  |  | 0.514 |
+| Accusize set 0422-1003 #47 drill 135deg HSS LOC 1" OAL 2" | 1596 | 7.9 | 0.31 | 0.005 |  |  |  |  |  | 0.498 |
+| Accusize set 0422-1003 #48 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 1648 | 8.2 | 0.32 | 0.005 |  |  |  |  |  | 0.483 |
+| Accusize set 0422-1003 #49 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 1716 | 8.5 | 0.33 | 0.005 |  |  |  |  |  | 0.464 |
+| Accusize set 0422-1003 #50 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 1790 | 8.9 | 0.35 | 0.005 |  |  |  |  |  | 0.445 |
+| Accusize set 0422-1003 #51 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 1870 | 9.3 | 0.37 | 0.005 |  |  |  |  |  | 0.425 |
+| Accusize set 0422-1003 #52 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 1973 | 9.8 | 0.39 | 0.005 |  |  |  |  |  | 0.403 |
+| Accusize set 0422-1003 #53 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 2106 | 10.5 | 0.41 | 0.005 |  |  |  |  |  | 0.378 |
+| Accusize set 0422-1003 #54 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 2278 | 11.3 | 0.44 | 0.005 |  |  |  |  |  | 0.349 |
+| Accusize set 0422-1003 #55 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 2409 | 12.0 | 0.47 | 0.005 |  |  |  |  |  | 0.33 |
+| Accusize set 0422-1003 #56 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 2695 | 13.4 | 0.53 | 0.005 |  |  |  |  |  | 0.295 |
+| Accusize set 0422-1003 #57 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 2914 | 14.5 | 0.57 | 0.005 |  |  |  |  |  | 0.273 |
+| Accusize set 0422-1003 #58 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 2983 | 14.9 | 0.59 | 0.005 |  |  |  |  |  | 0.267 |
+| Accusize set 0422-1003 #59 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 3056 | 15.2 | 0.6 | 0.005 |  |  |  |  |  | 0.26 |
+| Accusize set 0422-1003 #60 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 3132 | 15.6 | 0.61 | 0.005 |  |  |  |  |  | 0.254 |
+| Accusize set 0422-1003 A drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 535 | 5.3 | 0.21 | 0.01 |  |  |  |  |  | 2.972 |
+| Accusize set 0422-1003 B drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 526 | 10.5 | 0.41 | 0.02 |  |  |  |  |  | 3.023 |
+| Accusize set 0422-1003 C drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 517 | 10.3 | 0.41 | 0.02 |  |  |  |  |  | 3.073 |
+| Accusize set 0422-1003 D drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 509 | 10.1 | 0.4 | 0.02 |  |  |  |  |  | 3.124 |
+| Accusize set 0422-1003 F drill 135deg HSS LOC 2-3/4" OAL 4" | 487 | 9.7 | 0.38 | 0.02 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-1003 G drill 135deg HSS LOC 2-3/4" OAL 4" | 480 | 9.6 | 0.38 | 0.02 |  |  |  |  |  | 3.315 |
+| Accusize set 0422-1003 H drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 471 | 9.4 | 0.37 | 0.02 |  |  |  |  |  | 3.378 |
+| Accusize set 0422-1003 I drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 460 | 9.2 | 0.36 | 0.02 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-1003 J drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 452 | 9.0 | 0.35 | 0.02 |  |  |  |  |  | 3.518 |
+| Accusize set 0422-1003 K drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 445 | 8.9 | 0.35 | 0.02 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-1003 L drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 432 | 8.6 | 0.34 | 0.02 |  |  |  |  |  | 3.683 |
+| Accusize set 0422-1003 M drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 424 | 8.4 | 0.33 | 0.02 |  |  |  |  |  | 3.747 |
+| Accusize set 0422-1003 N drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 414 | 8.2 | 0.32 | 0.02 |  |  |  |  |  | 3.835 |
+| Accusize set 0422-1003 O drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 396 | 7.9 | 0.31 | 0.02 |  |  |  |  |  | 4.013 |
+| Accusize set 0422-1003 P drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 387 | 7.7 | 0.3 | 0.02 |  |  |  |  |  | 4.102 |
+| Accusize set 0422-1003 Q drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 377 | 7.5 | 0.3 | 0.02 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-1003 R drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 369 | 7.3 | 0.29 | 0.02 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-1003 S drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 360 | 7.2 | 0.28 | 0.02 |  |  |  |  |  | 4.42 |
+| Accusize set 0422-1003 T drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 350 | 7.0 | 0.28 | 0.02 |  |  |  |  |  | 4.547 |
+| Accusize set 0422-1003 U drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 340 | 6.8 | 0.27 | 0.02 |  |  |  |  |  | 4.674 |
+| Accusize set 0422-1003 V drill 135deg HSS LOC 3-5/8" OAL 5" | 332 | 6.6 | 0.26 | 0.02 |  |  |  |  |  | 4.788 |
+| Accusize set 0422-1003 W drill 135deg HSS LOC 3-5/8" OAL 5" | 324 | 6.4 | 0.25 | 0.02 |  |  |  |  |  | 4.902 |
+| Accusize set 0422-1003 X drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 315 | 6.3 | 0.25 | 0.02 |  |  |  |  |  | 5.042 |
+| Accusize set 0422-1003 Y drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 310 | 6.2 | 0.24 | 0.02 |  |  |  |  |  | 5.131 |
+| Accusize set 0422-1003 Z drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 303 | 6.0 | 0.24 | 0.02 |  |  |  |  |  | 5.245 |
+
+### accusize-inch - brass
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 0021-0808 1/2" 2FL end mill router bit carbide LOC 1-1/2" OAL 3.2008" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 38.1 |  |
+| Accusize 0021-0818 1/2" 2FL end mill router bit carbide LOC 2" OAL 3.7126" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0021-0828 1/2" 2FL end mill router bit carbide LOC 3" OAL 4.6063" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 76.2 |  |
+| Accusize 0193-6327 1/2" 2FL bull nose R1/64" carbide LOC 1" OAL 3" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 0193-6400 5/8" 2FL bull nose R1/64" carbide LOC 1-1/4" OAL 3-5/8" | 3007 | 420.9 | 16.57 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0193-6483 3/4" 2FL bull nose R1/64" carbide LOC 1-1/2" OAL 4-1/8" | 2506 | 350.8 | 13.81 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0193-6640 1" 2FL bull nose R1/64" carbide LOC 1-3/4" OAL 4-3/4" | 1879 | 338.2 | 13.31 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 44.45 |  |
+| Accusize 1008-0014 1/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 7519 | 751.9 | 29.6 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1008-0516 5/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 6015 | 601.5 | 23.68 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1008-0038 3/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 5012 | 501.2 | 19.73 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1008-0012 1/2" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1008-0916 9/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 3341 | 467.7 | 18.41 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1008-0058 5/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 3007 | 420.9 | 16.57 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1008-0034 3/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2506 | 350.8 | 13.81 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1008-0078 7/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2148 | 386.6 | 15.22 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1008-0001 1" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1879 | 338.2 | 13.31 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 1007-0018 1/8" 4FL end mill carbide LOC 1/4" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 1007-0014 1/4" 4FL end mill carbide LOC 1/2" OAL 2-1/2" | 7519 | 1503.8 | 59.2 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 1006-0116 1/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1006-0014 1/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 7519 | 1503.8 | 59.2 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1006-0516 5/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 6015 | 1203.0 | 47.36 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1006-0038 3/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 5012 | 1002.4 | 39.46 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1006-0012 1/2" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 3759 | 1052.5 | 41.44 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1006-0916 9/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 3341 | 935.4 | 36.83 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1006-0058 5/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 3007 | 841.9 | 33.15 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1006-0034 3/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2506 | 701.6 | 27.62 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1006-0078 7/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2148 | 773.2 | 30.44 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1006-0001 1" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 1879 | 676.4 | 26.63 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0412-0916 9/16" drill 135deg HSS LOC 3" OAL 6" | 1336 | 74.8 | 2.94 | 0.056 |  |  |  |  |  | 14.287 |
+| Accusize 0412-0058 5/8" drill 135deg HSS LOC 3" OAL 6" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  | 15.875 |
+| Accusize 0412-1116 11/16" drill 135deg HSS LOC 3" OAL 6" | 1093 | 61.2 | 2.41 | 0.056 |  |  |  |  |  | 17.462 |
+| Accusize 0412-0034 3/4" drill 135deg HSS LOC 3" OAL 6" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  | 19.05 |
+| Accusize 0412-1316 13/16" drill 135deg HSS LOC 3" OAL 6" | 925 | 66.6 | 2.62 | 0.072 |  |  |  |  |  | 20.637 |
+| Accusize 0412-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  | 22.225 |
+| Accusize 0434-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  | 22.225 |
+| Accusize 0412-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  | 23.812 |
+| Accusize 0434-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  | 23.812 |
+| Accusize 0412-0001 1" drill 135deg HSS LOC 3" OAL 6" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0001 1" drill 135deg HSS LOC 3" OAL 6" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0118 1-1/8" drill 135deg HSS LOC 3" OAL 6" | 668 | 48.0 | 1.89 | 0.072 |  |  |  |  |  | 28.575 |
+| Accusize 0412-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 601 | 43.2 | 1.7 | 0.072 |  |  |  |  |  | 31.75 |
+| Accusize 0434-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 601 | 43.2 | 1.7 | 0.072 |  |  |  |  |  | 31.75 |
+| Accusize 0412-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 546 | 39.3 | 1.55 | 0.072 |  |  |  |  |  | 34.925 |
+| Accusize 0434-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 546 | 39.3 | 1.55 | 0.072 |  |  |  |  |  | 34.925 |
+| Accusize 0412-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 501 | 36.0 | 1.42 | 0.072 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 501 | 36.0 | 1.42 | 0.072 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0158 1-5/8" drill 135deg HSS LOC 3" OAL 6" | 462 | 33.2 | 1.31 | 0.072 |  |  |  |  |  | 41.275 |
+| Accusize 0012-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.4803" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0012-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2506 | 350.8 | 13.81 | 0.07 | 9.525 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0012-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2148 | 386.6 | 15.22 | 0.09 | 11.113 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0012-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1879 | 338.2 | 13.31 | 0.09 | 12.7 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0012-0114 1-1/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1503 | 270.5 | 10.65 | 0.09 | 15.875 | 3.175 | 20.0 | 2.54 | 20.0 |  |
+| Accusize 0012-0112 1-1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1253 | 225.5 | 8.88 | 0.09 | 19.05 | 3.81 | 20.0 | 3.048 | 20.0 |  |
+| Accusize 0012-0002 2" 2FL end mill bottom-cleaning router bit carbide LOC .5906" OAL 2.0866" | 939 | 169.0 | 6.65 | 0.09 | 15.0 | 5.08 | 15.0 | 4.064 | 15.0 |  |
+| Accusize 0014-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 3759 | 526.2 | 20.72 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0014-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 2506 | 350.8 | 13.81 | 0.07 | 9.525 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0014-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 2148 | 386.6 | 15.22 | 0.09 | 11.113 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0014-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 1879 | 338.2 | 13.31 | 0.09 | 12.7 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0523-6025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1093 | 61.2 | 2.41 | 0.056 |  |  |  |  |  |  |
+| Accusize 0523-6035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 925 | 66.6 | 2.62 | 0.072 |  |  |  |  |  |  |
+| Accusize 0523-6045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  |  |
+| Accusize 0523-6055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 707 | 50.9 | 2.0 | 0.072 |  |  |  |  |  |  |
+| Accusize 1523-8025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1093 | 61.2 | 2.41 | 0.056 |  |  |  |  |  |  |
+| Accusize 1523-8035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 925 | 66.6 | 2.62 | 0.072 |  |  |  |  |  |  |
+| Accusize 1523-8045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  |  |
+| Accusize 1523-8055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 707 | 50.9 | 2.0 | 0.072 |  |  |  |  |  |  |
+| Accusize 1104-0014 1/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3007 | 120.2 | 4.73 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1104-0516 5/16" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 2406 | 96.2 | 3.79 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1104-0038 3/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 2005 | 80.2 | 3.16 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1104-0012 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 1503 | 84.1 | 3.31 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1104-0120 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4" | 1503 | 84.1 | 3.31 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1104-0058 5/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1203 | 67.3 | 2.65 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1104-0034 3/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1002 | 56.1 | 2.21 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1104-0001 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 751 | 54.0 | 2.13 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1104-0031 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 751 | 54.0 | 2.13 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 0002-1014 1/8" 3FL end mill carbide ZrN LOC 1/4" OAL 1-1/2" | 10000 | 750.0 | 29.53 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 0002-1016 1/8" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 750.0 | 29.53 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 0002-0425 1/8" 3FL end mill carbide ZrN LOC 1/2" OAL 1-1/2" | 10000 | 750.0 | 29.53 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0002-1018 3/16" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 750.0 | 29.53 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 9.525 |  |
+| Accusize 0002-0435 3/16" 3FL end mill carbide ZrN LOC 5/8" OAL 2" | 10000 | 750.0 | 29.53 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0002-1020 1/4" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 7519 | 1127.8 | 44.4 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 9.525 |  |
+| Accusize 0002-1022 1/4" 3FL end mill carbide ZrN LOC 1/2" OAL 2" | 7519 | 1127.8 | 44.4 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0002-0409 1/4" 3FL end mill carbide ZrN LOC 3/4" OAL 2-1/2" | 7519 | 1127.8 | 44.4 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0002-0410 1/4" 3FL end mill carbide ZrN LOC 1-1/2" OAL 4" | 7519 | 1127.8 | 44.4 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 38.1 |  |
+| Accusize 0002-1024 5/16" 3FL end mill carbide ZrN LOC 7/16" OAL 2" | 6015 | 902.2 | 35.52 | 0.05 | 3.969 | 0.794 | 11.113 | 0.635 | 11.113 |  |
+| Accusize 0002-0475 5/16" 3FL end mill carbide ZrN LOC 7/8" OAL 2-1/2" | 6015 | 902.2 | 35.52 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0007-0334 1/16" 4FL bull nose R.01" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0337 1/16" 4FL bull nose R.015" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0979 3/32" 4FL bull nose R.01" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0982 3/32" 4FL bull nose R.015" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0985 3/32" 4FL bull nose R.02" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0742 1/8" 4FL bull nose R.01" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0007-0745 1/8" 4FL bull nose R.015" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0174 1/8" 4FL end mill carbide GMS² LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0598 1/8" 4FL end mill carbide WTF LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0196 3/16" 4FL end mill carbide GMS² LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0620 3/16" 4FL end mill carbide WTF LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0144 1/4" 4FL end mill carbide GMS² LOC 3/4" OAL 2-1/2" | 7519 | 1503.8 | 59.2 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0000-0568 1/4" 4FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 7519 | 1503.8 | 59.2 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0305 1/8" 4FL end mill carbide GMX-35 LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0001-0535 5/32" 4FL end mill carbide GMX-35 LOC 1/2" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.984 | 0.397 | 5.953 | 0.318 | 12.7 |  |
+| Accusize 0001-0344 3/16" 4FL end mill carbide GMX-35 LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0001-0248 1/4" 4FL end mill carbide GMX-35 LOC 3/4" OAL 2-1/2" | 7519 | 1503.8 | 59.2 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0502 5/16" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 6015 | 1203.0 | 47.36 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0001-0456 3/8" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 5012 | 1002.4 | 39.46 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0007-0676 1/64" 4FL end mill carbide TiALN LOC 1/32" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.099 | 0.02 | 0.298 | 0.016 | 0.397 |  |
+| Accusize 0007-0514 1/32" 4FL end mill carbide TiALN LOC 5/64" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.198 | 0.04 | 0.595 | 0.032 | 0.992 |  |
+| Accusize 0007-1108 3/64" 4FL end mill carbide TiALN LOC 7/64" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.298 | 0.06 | 0.893 | 0.048 | 1.389 |  |
+| Accusize 0007-0325 1/16" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-1297 5/64" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.0125 | 0.496 | 0.099 | 1.488 | 0.079 | 2.381 |  |
+| Accusize 0003-2380 1/4" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 7519 | 2255.7 | 88.81 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2381 1/4" 6FL ball nose carbide WTF LOC 1/2" OAL 2" | 7519 | 2255.7 | 88.81 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2376 1/4" 6FL ball nose carbide GMS2 LOC 3/4" OAL 2-1/2" | 7519 | 2255.7 | 88.81 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2377 1/4" 6FL ball nose carbide WTF LOC 3/4" OAL 2-1/2" | 7519 | 2255.7 | 88.81 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2378 1/4" 6FL ball nose carbide GMS2 LOC 1-1/4" OAL 3" | 7519 | 2255.7 | 88.81 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2379 1/4" 6FL ball nose carbide WTF LOC 1-1/4" OAL 3" | 7519 | 2255.7 | 88.81 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2404 5/16" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 6015 | 1804.5 | 71.04 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2405 5/16" 6FL ball nose carbide LOC 1/2" OAL 2" | 6015 | 1804.5 | 71.04 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2030 1/4" 7FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 7519 | 2631.6 | 103.61 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2105 5/16" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 6015 | 2105.2 | 82.88 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0003-2085 3/8" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 5012 | 1754.2 | 69.06 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0003-2137 7/16" 7FL end mill carbide WTF LOC 1" OAL 2-1/2" | 4296 | 1503.6 | 59.2 | 0.05 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize 0003-2000 1/2" 7FL end mill carbide WTF LOC 1-1/4" OAL 3" | 3759 | 1841.9 | 72.52 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 0003-2117 5/8" 7FL end mill carbide WTF LOC 1-1/4" OAL 3-1/2" | 3007 | 1473.4 | 58.01 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0003-2057 3/4" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 2506 | 1227.9 | 48.34 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0003-1932 1" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 1879 | 1183.7 | 46.6 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0003-1976 1-1/4" 7FL end mill carbide WTF LOC 2" OAL 4-1/2" | 1503 | 946.8 | 37.28 | 0.09 | 15.875 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize 0003-0254 1/2" 7FL bull nose R.09" carbide GMS² LOC 2" OAL 4" | 3759 | 1841.9 | 72.52 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2028 1/2" 7FL bull nose R.09" carbide WTF LOC 2" OAL 4" | 3759 | 1841.9 | 72.52 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2448 1/2" 7FL bull nose R.06" carbide GMS² LOC 2-1/2" OAL 5" | 3759 | 1841.9 | 72.52 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0003-2449 1/2" 7FL bull nose R.06" carbide WTF LOC 2-1/2" OAL 5" | 3759 | 1841.9 | 72.52 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0522-0038 3/8" bridge (aligning) reamer HSS flute 2-3/4" OAL 4-5/8" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize 0522-0012 1/2" bridge (aligning) reamer HSS flute 4" OAL 5-7/8" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-0058 5/8" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 1093 | 61.2 | 2.41 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 0522-1316 13/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 925 | 66.6 | 2.62 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-0078 7/8" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-0001 1" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize 0522-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 707 | 50.9 | 2.0 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-0916 9/16" bridge (aligning) reamer HSS flute 4" OAL 5-1/2" | 1336 | 74.8 | 2.94 | 0.056 |  |  |  |  |  |  |
+| Accusize 0521-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1093 | 61.2 | 2.41 | 0.056 |  |  |  |  |  |  |
+| Accusize 0521-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 0521-0316 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 925 | 66.6 | 2.62 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-0001 1" bridge (aligning) reamer HSS flute 5" OAL 7" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 707 | 50.9 | 2.0 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-1316 1-3/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 633 | 45.5 | 1.79 | 0.072 |  |  |  |  |  |  |
+| Accusize 0521-0114 1-1/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 601 | 43.2 | 1.7 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0332 R3/32" concave radius cutter HSS 3/4" width 3/8" shank 1/2" OAL 3" | 1002 | 336.6 | 13.25 | 0.056 |  |  |  |  |  |  |
+| Accusize 2810-0018 R1/8" concave radius cutter HSS 1" width 7/16" shank 3/4" OAL 3-1/2" | 751 | 324.4 | 12.77 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0532 R5/32" concave radius cutter HSS 1" width 9/16" shank 3/4" OAL 3-1/2" | 751 | 324.4 | 12.77 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0316 R3/16" concave radius cutter HSS 1" width 5/8" shank 3/4" OAL 3-1/2" | 751 | 324.4 | 12.77 | 0.072 |  |  |  |  |  |  |
+| Accusize 2810-0014 R1/4" concave radius cutter HSS 1-1/4" width 13/16" shank 3/4" OAL 4" | 601 | 173.0 | 6.81 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0332 R3/32" convex radius cutter HSS 7/8" width 3/16" shank 1/2" OAL 3" | 859 | 371.0 | 14.61 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0018 R1/8" convex radius cutter HSS 1-1/4" width 1/4" shank 3/4" OAL 3-1/2" | 601 | 259.6 | 10.22 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0532 R5/32" convex radius cutter HSS 1-5/16" width 5/16" shank 3/4" OAL 3-1/2" | 572 | 247.1 | 9.73 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0316 R3/16" convex radius cutter HSS 1-3/8" width 3/8" shank 3/4" OAL 3-1/2" | 546 | 235.8 | 9.28 | 0.072 |  |  |  |  |  |  |
+| Accusize 2805-0014 R1/4" convex radius cutter HSS 1-1/2" width 1/2" shank 3/4" OAL 4" | 501 | 144.2 | 5.68 | 0.072 |  |  |  |  |  |  |
+| Accusize 1400-3201 1/8" 4FL end mill HSS TiN LOC 3/8" OAL 2-5/16" | 6015 | 481.2 | 18.94 | 0.02 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 1400-3203 3/16" 4FL end mill HSS TiN LOC 1/2" OAL 2-3/8" | 4010 | 320.8 | 12.63 | 0.02 | 2.381 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize 1400-3205 1/4" 4FL end mill HSS TiN LOC 5/8" OAL 2-7/16" | 3007 | 481.1 | 18.94 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 1400-3207 5/16" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 2406 | 384.9 | 15.15 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1400-3209 3/8" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 2005 | 320.8 | 12.63 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1400-3211 1/2" 4FL end mill HSS TiN LOC 1-1/4" OAL 3-1/4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1400-3213 5/8" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 1203 | 269.4 | 10.61 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1400-3214 9/16" 4FL end mill HSS TiN LOC 1-3/8" OAL 3-3/8" | 1336 | 299.2 | 11.78 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1400-3215 11/16" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 1093 | 244.8 | 9.64 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1400-3217 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-7/8" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1400-3218 7/8" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 859 | 247.3 | 9.74 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 1400-3220 1" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 751 | 216.2 | 8.51 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize 1400-3221 1" 4FL end mill HSS TiN LOC 2" OAL 4-1/2" | 751 | 216.2 | 8.51 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 0530-0000 center drill No.0 1/8" x 1/32" 60deg HSS OAL 1-1/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0100 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0200 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  |  |
+| Accusize 0530-0300 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  |  |
+| Accusize 0530-0400 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  |  |
+| Accusize 0530-0500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  |  |
+| Accusize 0530-0600 center drill No.6 1/2" x 7/32" 60deg HSS OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0116 R1/16" corner rounding HSS cutter 7/16" shank 3/8" OAL 2-1/2" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS cutter 5/8" shank 1/2" OAL 3" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS cutter 3/4" shank 1/2" OAL 3" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS cutter 7/8" shank 1/2" OAL 3" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-0334 R3/16" corner rounding HSS cutter 7/8" shank 3/4" OAL 3-1/8" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS cutter 1" shank 1/2" OAL 3-1/8" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS cutter 1-1/8" shank 1/2" OAL 3-1/4" | 668 | 48.0 | 1.89 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-3812 R5/16" corner rounding HSS cutter 1-1/8" shank 7/8" OAL 3-1/2" | 668 | 48.0 | 1.89 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS cutter 1-1/4" shank 1/2" OAL 3-1/2" | 601 | 43.2 | 1.7 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-0578 R3/8" corner rounding HSS cutter 1-1/4" shank 7/8" OAL 3-3/4" | 601 | 43.2 | 1.7 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-1201 R1/2" corner rounding HSS cutter 1-1/2" shank 1" OAL 4-1/8" | 501 | 36.0 | 1.42 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-1234 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 501 | 36.0 | 1.42 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-5834 R5/8" corner rounding HSS cutter 1-3/4" shank 3/4" OAL 4" | 429 | 30.8 | 1.21 | 0.072 |  |  |  |  |  |  |
+| Accusize 1011-3434 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 334 | 24.0 | 0.94 | 0.072 |  |  |  |  |  |  |
+| Accusize 2022-0013 1/4"-20NC spiral flute tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize 2022-0015 5/16"-18NC spiral flute tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize 2022-0017 3/8"-16NC spiral flute tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize 2022-0021 1/2"-13NC spiral flute tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-2-56 #2-56NC spiral point tap HSS thread 7/16" OAL 1-3/4" | 500 | 226.79 | 8.93 |  |  |  |  |  |  |  |
+| Accusize SPT-3-48 #3-48NC spiral point tap HSS thread 1/2" OAL 1-13/16" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-4-40 #4-40NC spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-4-48 #4-48NF spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-5-40 #5-40NC spiral point tap HSS thread 5/8" OAL 1-15/16" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-6-32 #6-32NC spiral point tap HSS thread 11/16" OAL 2" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-32 #8-32NC spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-36 #8-36NF spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 352.78 | 13.89 |  |  |  |  |  |  |  |
+| Accusize SPT-10-24 #10-24NC spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-10-32 #10-32NF spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-12-24 #12-24NC spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-12-28 #12-28NF spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-20 1/4"-20NC spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-28 1/4"-28NF spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-18 5/16"-18NC spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-24 5/16"-24NF spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-16 3/8"-16NC spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-24 3/8"-24NF spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-14 7/16"-14NC spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 907.14 | 35.71 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-20 7/16"-20NF spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-13 1/2"-13NC spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-20 1/2"-20NF spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-11 5/8"-11NC spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 500 | 1154.55 | 45.45 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-18 5/8"-18NF spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-3/4-10 3/4"-10NC spiral point tap HSS thread 2" OAL 4-1/4" | 500 | 1270.0 | 50.0 |  |  |  |  |  |  |  |
+| Accusize SPT-7/8-9 7/8"-9NC spiral point tap HSS thread 2-7/32" OAL 4-11/16" | 500 | 1411.11 | 55.56 |  |  |  |  |  |  |  |
+| Accusize SPT-1-8 1"-8NC spiral point tap HSS thread 2-1/2" OAL 5-1/8" | 500 | 1587.5 | 62.5 |  |  |  |  |  |  |  |
+| Accusize ZD62-001Cx5 center drill #1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-002Cx5 center drill #2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  |  |
+| Accusize ZD62-003Cx5 center drill #3 1/4" x 7/64" 60deg HSS OAL 2" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  |  |
+| Accusize ZD62-004Cx5 center drill #4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  |  |
+| Accusize ZD62-005Cx5 center drill #5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  |  |
+| Accusize ZD62-006Cx5 center drill #6 1/2" x 7/32" 60deg HSS OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 1002-0014 1/4" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 3007 | 481.1 | 18.94 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1002-0516 5/16" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 2406 | 384.9 | 15.15 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1002-0038 3/8" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 2005 | 320.8 | 12.63 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1002-0012 1/2" 4FL end mill roughing M42 cobalt LOC 1-1/4" OAL 3-1/4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1002-0120 1/2" 4FL end mill roughing M42 cobalt LOC 2" OAL 4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1002-0916 9/16" 4FL end mill roughing M42 cobalt LOC 1-3/8" OAL 3-3/8" | 1336 | 299.2 | 11.78 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1002-0058 5/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1203 | 269.4 | 10.61 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1002-0580 5/8" 4FL end mill roughing M42 cobalt LOC 2-1/2" OAL 4-5/8" | 1203 | 269.4 | 10.61 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 63.5 |  |
+| Accusize 1002-1116 11/16" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1093 | 244.8 | 9.64 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1002-0034 3/4" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1002-0340 3/4" 4FL end mill roughing M42 cobalt LOC 3" OAL 5-1/4" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 76.2 |  |
+| Accusize 1002-0078 7/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 4-1/8" | 859 | 247.3 | 9.74 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 41.275 |  |
+| Accusize 1002-1516 15/16" 4FL end mill roughing M42 cobalt LOC 1-7/8" OAL 4-1/8" | 802 | 230.9 | 9.09 | 0.072 | 11.906 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize 1002-0001 1" 5FL end mill roughing M42 cobalt LOC 2" OAL 4-1/2" | 751 | 270.3 | 10.64 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1002-0113 1" 5FL end mill roughing M42 cobalt LOC 3" OAL 5-1/2" | 751 | 270.3 | 10.64 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1002-0114 1" 5FL end mill roughing M42 cobalt LOC 4" OAL 6-1/2" | 751 | 270.3 | 10.64 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize CO-18 1/8" 4FL end mill M42 cobalt LOC 3/8" OAL 2-5/16" | 6015 | 481.2 | 18.94 | 0.02 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize CO-316 3/16" 4FL end mill M42 cobalt LOC 1/2" OAL 2-3/8" | 4010 | 320.8 | 12.63 | 0.02 | 2.381 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize CO-14 1/4" 4FL end mill M42 cobalt LOC 5/8" OAL 2-7/16" | 3007 | 481.1 | 18.94 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize CO-516 5/16" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 2406 | 384.9 | 15.15 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize CO-38 3/8" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 2005 | 320.8 | 12.63 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize CO-716 7/16" 4FL end mill M42 cobalt LOC 1" OAL 2-3/4" | 1718 | 274.8 | 10.82 | 0.04 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize CO-12 1/2" 4FL end mill M42 cobalt LOC 1-1/4" OAL 3-1/4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize CO-916 9/16" 4FL end mill M42 cobalt LOC 1-3/8" OAL 3-3/8" | 1336 | 299.2 | 11.78 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize CO-58 5/8" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1203 | 269.4 | 10.61 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize CO-1116 11/16" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1093 | 244.8 | 9.64 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize CO-34 3/4" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-7/8" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize CO-1316 13/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 925 | 266.4 | 10.49 | 0.072 | 10.319 | 2.064 | 30.956 | 1.651 | 47.625 |  |
+| Accusize CO-78 7/8" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 859 | 247.3 | 9.74 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize CO-1516 15/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 802 | 230.9 | 9.09 | 0.072 | 11.906 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize CO-134 1" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 751 | 216.2 | 8.51 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize CO-1 1" 4FL end mill M42 cobalt LOC 2" OAL 4-1/2" | 751 | 216.2 | 8.51 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 6800-4001 1/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/8" OAL 2-5/16" | 6015 | 481.2 | 18.94 | 0.02 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 6800-4021 1/4" 4FL end mill finishing M42 cobalt TiAlN LOC 5/8" OAL 2-7/16" | 3007 | 481.1 | 18.94 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 6800-4041 3/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 2005 | 320.8 | 12.63 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 6800-4051 1/2" 4FL end mill finishing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 6800-4061 5/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1203 | 269.4 | 10.61 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 6800-4081 3/4" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-7/8" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 6800-4101 7/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-7/8" OAL 4-1/8" | 859 | 247.3 | 9.74 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 6800-4121 1" 4FL end mill finishing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 751 | 216.2 | 8.51 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 585-0460 center drill No.1 1/8" x 3/64" 60deg carbide OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize 585-0782 center drill No.2 3/16" x 5/64" 60deg carbide OAL 1-7/8" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize 585-1092 center drill No.3 1/4" x 7/64" 60deg carbide OAL 2" | 7519 | 375.9 | 14.8 | 0.05 |  |  |  |  |  |  |
+| Accusize 585-1250 center drill No.4 5/16" x 1/8" 60deg carbide OAL 2-1/8" | 6015 | 300.7 | 11.84 | 0.05 |  |  |  |  |  |  |
+| Accusize 1102-0014 1/4" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3007 | 481.1 | 18.94 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1102-0516 5/16" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 2406 | 384.9 | 15.15 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1102-0038 3/8" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 2005 | 320.8 | 12.63 | 0.04 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1102-0012 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1102-0120 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4" | 1503 | 336.6 | 13.25 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1102-0058 5/8" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1203 | 269.4 | 10.61 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1102-0034 3/4" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1102-0001 1" 5FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 751 | 270.3 | 10.64 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1102-0031 1" 5FL end mill roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 751 | 270.3 | 10.64 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1102-0114 1" 5FL end mill roughing M42 cobalt TiAlN LOC 4" OAL 6-1/2" | 751 | 270.3 | 10.64 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize 1006-0018 1/8" 4FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1006-0316 3/16" 4FL end mill carbide TiAlN LOC 5/8" OAL 2" | 10000 | 1000.0 | 39.37 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 1008-0116 1/16" 2FL end mill carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 250.0 | 9.84 | 0.0125 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1008-0018 1/8" 2FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 500.0 | 19.69 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1008-0316 3/16" 2FL end mill carbide TiAlN LOC 5/8" OAL 2" | 10000 | 500.0 | 19.69 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize set 0029-0200 1/16" drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.794 |
+| Accusize set 0029-0200 5/64" drill 135deg HSS LOC 1" OAL 2" | 9624 | 96.2 | 3.79 | 0.01 |  |  |  |  |  | 0.992 |
+| Accusize set 0029-0200 3/32" drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 8020 | 80.2 | 3.16 | 0.01 |  |  |  |  |  | 1.191 |
+| Accusize set 0029-0200 7/64" drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 6874 | 68.7 | 2.7 | 0.01 |  |  |  |  |  | 1.389 |
+| Accusize set 0029-0200 1/8" drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  | 3.175 |
+| Accusize set 0029-0200 9/64" drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 5346 | 106.9 | 4.21 | 0.02 |  |  |  |  |  | 3.572 |
+| Accusize set 0029-0200 5/32" drill 135deg HSS LOC 2" OAL 3-1/8" | 4812 | 96.2 | 3.79 | 0.02 |  |  |  |  |  | 3.969 |
+| Accusize set 0029-0200 11/64" drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 4374 | 87.4 | 3.44 | 0.02 |  |  |  |  |  | 4.366 |
+| Accusize set 0029-0200 3/16" drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  | 4.763 |
+| Accusize set 0029-0200 13/64" drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 3701 | 74.0 | 2.91 | 0.02 |  |  |  |  |  | 5.159 |
+| Accusize set 0029-0200 7/32" drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 3437 | 68.7 | 2.7 | 0.02 |  |  |  |  |  | 5.556 |
+| Accusize set 0029-0200 15/64" drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 3208 | 64.1 | 2.52 | 0.02 |  |  |  |  |  | 5.953 |
+| Accusize set 0029-0200 1/4" drill 135deg HSS LOC 2-3/4" OAL 4" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  | 6.35 |
+| Accusize set 0029-0200 17/64" drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 2830 | 113.2 | 4.46 | 0.04 |  |  |  |  |  | 6.747 |
+| Accusize set 0029-0200 9/32" drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 2673 | 106.9 | 4.21 | 0.04 |  |  |  |  |  | 7.144 |
+| Accusize set 0029-0200 19/64" drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 2532 | 101.2 | 3.98 | 0.04 |  |  |  |  |  | 7.541 |
+| Accusize set 0029-0200 5/16" drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  | 7.938 |
+| Accusize set 0029-0200 21/64" drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 2291 | 91.6 | 3.61 | 0.04 |  |  |  |  |  | 8.334 |
+| Accusize set 0029-0200 11/32" drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 2187 | 87.4 | 3.44 | 0.04 |  |  |  |  |  | 8.731 |
+| Accusize set 0029-0200 23/64" drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 2092 | 83.6 | 3.29 | 0.04 |  |  |  |  |  | 9.128 |
+| Accusize set 0029-0200 3/8" drill 135deg HSS LOC 3-5/8" OAL 5" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  | 9.525 |
+| Accusize set 0029-0200 25/64" drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 1924 | 76.9 | 3.03 | 0.04 |  |  |  |  |  | 9.922 |
+| Accusize set 0029-0200 13/32" drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 1850 | 74.0 | 2.91 | 0.04 |  |  |  |  |  | 10.319 |
+| Accusize set 0029-0200 27/64" drill 135deg HSS LOC 3-15/16" OAL 5-3/8" | 1782 | 71.2 | 2.8 | 0.04 |  |  |  |  |  | 10.716 |
+| Accusize set 0029-0200 7/16" drill 135deg HSS LOC 4-1/16" OAL 5-1/2" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  | 11.113 |
+| Accusize set 0029-0200 29/64" drill 135deg HSS LOC 4-3/16" OAL 5-5/8" | 1659 | 66.3 | 2.61 | 0.04 |  |  |  |  |  | 11.509 |
+| Accusize set 0029-0200 15/32" drill 135deg HSS LOC 4-5/16" OAL 5-3/4" | 1604 | 64.1 | 2.52 | 0.04 |  |  |  |  |  | 11.906 |
+| Accusize set 0029-0200 31/64" drill 135deg HSS LOC 4-3/8" OAL 5-7/8" | 1552 | 86.9 | 3.42 | 0.056 |  |  |  |  |  | 12.303 |
+| Accusize set 0029-0200 1/2" drill 135deg HSS LOC 4-1/2" OAL 6" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 1/16" drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.794 |
+| Accusize set 0422-0003 5/64" drill 118deg HSS TiN LOC 1" OAL 2" | 9624 | 96.2 | 3.79 | 0.01 |  |  |  |  |  | 0.992 |
+| Accusize set 0422-0003 3/32" drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 8020 | 80.2 | 3.16 | 0.01 |  |  |  |  |  | 1.191 |
+| Accusize set 0422-0003 7/64" drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 6874 | 68.7 | 2.7 | 0.01 |  |  |  |  |  | 1.389 |
+| Accusize set 0422-0003 1/8" drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  | 3.175 |
+| Accusize set 0422-0003 9/64" drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 5346 | 106.9 | 4.21 | 0.02 |  |  |  |  |  | 3.572 |
+| Accusize set 0422-0003 5/32" drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 4812 | 96.2 | 3.79 | 0.02 |  |  |  |  |  | 3.969 |
+| Accusize set 0422-0003 11/64" drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 4374 | 87.4 | 3.44 | 0.02 |  |  |  |  |  | 4.366 |
+| Accusize set 0422-0003 3/16" drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  | 4.763 |
+| Accusize set 0422-0003 13/64" drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 3701 | 74.0 | 2.91 | 0.02 |  |  |  |  |  | 5.159 |
+| Accusize set 0422-0003 7/32" drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 3437 | 68.7 | 2.7 | 0.02 |  |  |  |  |  | 5.556 |
+| Accusize set 0422-0003 15/64" drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 3208 | 64.1 | 2.52 | 0.02 |  |  |  |  |  | 5.953 |
+| Accusize set 0422-0003 1/4" drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  | 6.35 |
+| Accusize set 0422-0003 17/64" drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 2830 | 113.2 | 4.46 | 0.04 |  |  |  |  |  | 6.747 |
+| Accusize set 0422-0003 9/32" drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 2673 | 106.9 | 4.21 | 0.04 |  |  |  |  |  | 7.144 |
+| Accusize set 0422-0003 19/64" drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 2532 | 101.2 | 3.98 | 0.04 |  |  |  |  |  | 7.541 |
+| Accusize set 0422-0003 5/16" drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  | 7.938 |
+| Accusize set 0422-0003 21/64" drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 2291 | 91.6 | 3.61 | 0.04 |  |  |  |  |  | 8.334 |
+| Accusize set 0422-0003 11/32" drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 2187 | 87.4 | 3.44 | 0.04 |  |  |  |  |  | 8.731 |
+| Accusize set 0422-0003 23/64" drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 2092 | 83.6 | 3.29 | 0.04 |  |  |  |  |  | 9.128 |
+| Accusize set 0422-0003 3/8" drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  | 9.525 |
+| Accusize set 0422-0003 25/64" drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 1924 | 76.9 | 3.03 | 0.04 |  |  |  |  |  | 9.922 |
+| Accusize set 0422-0003 13/32" drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 1850 | 74.0 | 2.91 | 0.04 |  |  |  |  |  | 10.319 |
+| Accusize set 0422-0003 27/64" drill 118deg HSS TiN LOC 3-15/16" OAL 5-3/8" | 1782 | 71.2 | 2.8 | 0.04 |  |  |  |  |  | 10.716 |
+| Accusize set 0422-0003 7/16" drill 118deg HSS TiN LOC 4-1/16" OAL 5-1/2" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  | 11.113 |
+| Accusize set 0422-0003 29/64" drill 118deg HSS TiN LOC 4-3/16" OAL 5-5/8" | 1659 | 66.3 | 2.61 | 0.04 |  |  |  |  |  | 11.509 |
+| Accusize set 0422-0003 15/32" drill 118deg HSS TiN LOC 4-5/16" OAL 5-3/4" | 1604 | 64.1 | 2.52 | 0.04 |  |  |  |  |  | 11.906 |
+| Accusize set 0422-0003 31/64" drill 118deg HSS TiN LOC 4-3/8" OAL 5-7/8" | 1552 | 86.9 | 3.42 | 0.056 |  |  |  |  |  | 12.303 |
+| Accusize set 0422-0003 1/2" drill 118deg HSS TiN LOC 4-1/2" OAL 6" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 #1 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 3297 | 65.9 | 2.59 | 0.02 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-0003 #2 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 3402 | 68.0 | 2.68 | 0.02 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-0003 #3 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 3530 | 70.6 | 2.78 | 0.02 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-0003 #4 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 3597 | 71.9 | 2.83 | 0.02 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-0003 #5 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 3658 | 73.1 | 2.88 | 0.02 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-0003 #6 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 3685 | 73.7 | 2.9 | 0.02 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-0003 #7 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 3740 | 74.8 | 2.94 | 0.02 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-0003 #8 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 3778 | 75.5 | 2.97 | 0.02 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-0003 #9 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 3836 | 76.7 | 3.02 | 0.02 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-0003 #10 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 3885 | 77.7 | 3.06 | 0.02 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-0003 #11 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 3936 | 78.7 | 3.1 | 0.02 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-0003 #12 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 3978 | 79.5 | 3.13 | 0.02 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-0003 #13 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 4064 | 81.2 | 3.2 | 0.02 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-0003 #14 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 4131 | 82.6 | 3.25 | 0.02 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-0003 #15 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 4177 | 83.5 | 3.29 | 0.02 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-0003 #16 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 4248 | 84.9 | 3.34 | 0.02 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-0003 #17 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 4346 | 86.9 | 3.42 | 0.02 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-0003 #18 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 4436 | 88.7 | 3.49 | 0.02 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-0003 #19 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 4529 | 90.5 | 3.56 | 0.02 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-0003 #20 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 4670 | 93.4 | 3.68 | 0.02 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-0003 #21 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 4729 | 94.5 | 3.72 | 0.02 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-0003 #22 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 4789 | 95.7 | 3.77 | 0.02 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-0003 #23 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 4882 | 97.6 | 3.84 | 0.02 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-0003 #24 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 4946 | 98.9 | 3.89 | 0.02 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-0003 #25 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 5029 | 100.5 | 3.96 | 0.02 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-0003 #26 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 5115 | 102.3 | 4.03 | 0.02 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-0003 #27 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 5221 | 104.4 | 4.11 | 0.02 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-0003 #28 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 5351 | 107.0 | 4.21 | 0.02 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-0003 #29 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 5528 | 110.5 | 4.35 | 0.02 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-0003 #30 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 5851 | 117.0 | 4.61 | 0.02 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-0003 #31 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 6265 | 125.3 | 4.93 | 0.02 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-0003 #32 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 6482 | 64.8 | 2.55 | 0.01 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-0003 #33 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 6654 | 66.5 | 2.62 | 0.01 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-0003 #34 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 6773 | 67.7 | 2.67 | 0.01 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-0003 #35 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 6835 | 68.3 | 2.69 | 0.01 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-0003 #36 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 7060 | 70.6 | 2.78 | 0.01 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-0003 #37 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 7229 | 72.2 | 2.84 | 0.01 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-0003 #38 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 7408 | 74.0 | 2.91 | 0.01 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-0003 #39 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 7556 | 75.5 | 2.97 | 0.01 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-0003 #40 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 7672 | 76.7 | 3.02 | 0.01 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-0003 #41 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 7832 | 78.3 | 3.08 | 0.01 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-0003 #42 drill 118deg HSS TiN LOC 1" OAL 2" | 8041 | 80.4 | 3.17 | 0.01 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-0003 #43 drill 118deg HSS TiN LOC 1" OAL 2" | 8448 | 84.4 | 3.32 | 0.01 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-0003 #44 drill 118deg HSS TiN LOC 1" OAL 2" | 8743 | 87.4 | 3.44 | 0.01 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-0003 #45 drill 118deg HSS TiN LOC 1" OAL 2" | 9169 | 91.6 | 3.61 | 0.01 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-0003 #46 drill 118deg HSS TiN LOC 1" OAL 2" | 9282 | 92.8 | 3.65 | 0.01 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-0003 #47 drill 118deg HSS TiN LOC 1" OAL 2" | 9578 | 95.7 | 3.77 | 0.01 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-0003 #48 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 9893 | 98.9 | 3.89 | 0.01 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-0003 #49 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-0003 #50 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-0003 #51 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-0003 #52 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-0003 #53 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-0003 #54 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-0003 #55 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-0003 #56 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-0003 #57 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-0003 #58 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-0003 #59 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-0003 #60 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-0003 A drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 3213 | 64.2 | 2.53 | 0.02 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-0003 B drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 3159 | 126.3 | 4.97 | 0.04 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-0003 C drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 3107 | 124.2 | 4.89 | 0.04 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-0003 D drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 3056 | 122.2 | 4.81 | 0.04 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-0003 F drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 2925 | 117.0 | 4.61 | 0.04 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-0003 G drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 2880 | 115.2 | 4.54 | 0.04 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-0003 H drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 2826 | 113.0 | 4.45 | 0.04 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-0003 I drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 2764 | 110.5 | 4.35 | 0.04 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-0003 J drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 2714 | 108.5 | 4.27 | 0.04 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-0003 K drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 2675 | 107.0 | 4.21 | 0.04 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-0003 L drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 2592 | 103.6 | 4.08 | 0.04 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-0003 M drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 2548 | 101.9 | 4.01 | 0.04 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-0003 N drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 2489 | 99.5 | 3.92 | 0.04 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-0003 O drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 2379 | 95.1 | 3.74 | 0.04 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-0003 P drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 2327 | 93.0 | 3.66 | 0.04 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-0003 Q drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 2264 | 90.5 | 3.56 | 0.04 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-0003 R drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 2218 | 88.7 | 3.49 | 0.04 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-0003 S drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 2160 | 86.4 | 3.4 | 0.04 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-0003 T drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 2100 | 84.0 | 3.31 | 0.04 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-0003 U drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 2043 | 81.7 | 3.22 | 0.04 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-0003 V drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 1994 | 79.7 | 3.14 | 0.04 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-0003 W drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 1947 | 77.8 | 3.06 | 0.04 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-0003 X drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 1893 | 75.7 | 2.98 | 0.04 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-0003 Y drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 1861 | 74.4 | 2.93 | 0.04 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-0003 Z drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 1820 | 72.8 | 2.87 | 0.04 |  |  |  |  |  | 10.49 |
+| Accusize set 1011-0004 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 501 | 36.0 | 1.42 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R9/16" corner rounding HSS cutter 1-5/16" shank 3/4" OAL 4" | 572 | 41.1 | 1.62 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R5/8" corner rounding HSS cutter 1-15/16" shank 3/4" OAL 4" | 388 | 27.9 | 1.1 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 334 | 24.0 | 0.94 | 0.072 |  |  |  |  |  |  |
+| Accusize set 1810-0100 3/16" 2FL end mill HSS TiN LOC 7/16" OAL 2-5/16" | 4010 | 160.4 | 6.31 | 0.02 | 2.381 | 0.476 | 7.144 | 0.381 | 11.113 |  |
+| Accusize set 1810-0100 1/4" 2FL end mill HSS TiN LOC 1/2" OAL 2-5/16" | 3007 | 240.5 | 9.47 | 0.04 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize set 1810-0100 5/16" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 2406 | 192.4 | 7.57 | 0.04 | 3.969 | 0.794 | 11.906 | 0.635 | 14.287 |  |
+| Accusize set 1810-0100 3/8" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 2005 | 160.4 | 6.31 | 0.04 | 4.763 | 0.953 | 14.287 | 0.762 | 14.287 |  |
+| Accusize set 1810-0100 7/16" 2FL end mill HSS TiN LOC 13/16" OAL 2-1/2" | 1718 | 137.4 | 5.41 | 0.04 | 5.556 | 1.111 | 16.669 | 0.889 | 20.637 |  |
+| Accusize set 1810-0100 1/2" 2FL end mill HSS TiN LOC 1" OAL 3" | 1503 | 168.3 | 6.63 | 0.056 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize set 1810-0100 9/16" 2FL end mill HSS TiN LOC 1-1/8" OAL 3-1/8" | 1336 | 149.6 | 5.89 | 0.056 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize set 1810-0100 5/8" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 1203 | 134.7 | 5.3 | 0.056 | 7.938 | 1.588 | 23.812 | 1.27 | 33.337 |  |
+| Accusize set 1810-0100 11/16" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 1093 | 122.4 | 4.82 | 0.056 | 8.731 | 1.746 | 26.194 | 1.397 | 33.337 |  |
+| Accusize set 1810-0100 3/4" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-9/16" | 1002 | 112.2 | 4.42 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 33.337 |  |
+| Accusize set 1810-0100 7/16" 4FL end mill HSS TiN LOC 1" OAL 2-11/16" | 1718 | 274.8 | 10.82 | 0.04 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize set 1810-0100 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/8" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 3/4" 4FL end mill HSS LOC 1-5/8" OAL 3-7/8" | 1002 | 224.4 | 8.83 | 0.056 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 7/8" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 859 | 247.3 | 9.74 | 0.072 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize set 1822-0206 1" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 751 | 216.2 | 8.51 | 0.072 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize set 1822-0206 1-1/8" 6FL end mill HSS LOC 2" OAL 4-1/4" | 668 | 288.5 | 11.36 | 0.072 | 14.287 | 2.857 | 42.862 | 2.286 | 50.8 |  |
+| Accusize set 1822-0206 1-1/4" 6FL end mill HSS LOC 2" OAL 4-1/4" | 601 | 259.6 | 10.22 | 0.072 | 15.875 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize set 1822-0206 1-1/2" 6FL end mill HSS LOC 2" OAL 4-1/4" | 501 | 216.4 | 8.52 | 0.072 | 19.05 | 3.81 | 50.8 | 3.048 | 50.8 |  |
+| Accusize set 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 546 | 39.3 | 1.55 | 0.072 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/8" x 3/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1/2" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/4" x 5/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1-3/8" x 9/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 546 | 39.3 | 1.55 | 0.072 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.1 1/8" x 3/64" 60deg HSS OAL 4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.2 3/16" x 5/64" 60deg HSS OAL 4" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.3 1/4" x 7/64" 60deg HSS OAL 4" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.4 5/16" x 1/8" 60deg HSS OAL 4" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.5 7/16" x 3/16" 60deg HSS OAL 4" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.1 1/8" x 3/64" 60deg HSS TiAlN OAL 1-1/4" | 6015 | 120.3 | 4.74 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.2 3/16" x 5/64" 60deg HSS TiAlN OAL 1-7/8" | 4010 | 80.2 | 3.16 | 0.02 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.3 1/4" x 7/64" 60deg HSS TiAlN OAL 2" | 3007 | 120.2 | 4.73 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.4 5/16" x 1/8" 60deg HSS TiAlN OAL 2-1/8" | 2406 | 96.2 | 3.79 | 0.04 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.5 7/16" x 3/16" 60deg HSS TiAlN OAL 2-3/4" | 1718 | 68.7 | 2.7 | 0.04 |  |  |  |  |  |  |
+| Accusize set H516-6502 9/16" drill 118deg HSS LOC 3" OAL 6" | 1336 | 74.8 | 2.94 | 0.056 |  |  |  |  |  | 14.287 |
+| Accusize set H516-6502 5/8" drill 118deg HSS LOC 3" OAL 6" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  | 15.875 |
+| Accusize set H516-6502 11/16" drill 118deg HSS LOC 3" OAL 6" | 1093 | 61.2 | 2.41 | 0.056 |  |  |  |  |  | 17.462 |
+| Accusize set H516-6502 3/4" drill 118deg HSS LOC 3" OAL 6" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  | 19.05 |
+| Accusize set H516-6502 13/16" drill 118deg HSS LOC 3" OAL 6" | 925 | 66.6 | 2.62 | 0.072 |  |  |  |  |  | 20.637 |
+| Accusize set H516-6502 7/8" drill 118deg HSS LOC 3" OAL 6" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  | 22.225 |
+| Accusize set H516-6502 15/16" drill 118deg HSS LOC 3" OAL 6" | 802 | 57.7 | 2.27 | 0.072 |  |  |  |  |  | 23.812 |
+| Accusize set H516-6502 1" drill 118deg HSS LOC 3" OAL 6" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  | 25.4 |
+| Accusize set H516-6506 33/64" drill 118deg HSS LOC 3" OAL 6" | 1458 | 81.6 | 3.21 | 0.056 |  |  |  |  |  | 13.097 |
+| Accusize set H516-6506 17/32" drill 118deg HSS LOC 3" OAL 6" | 1415 | 79.2 | 3.12 | 0.056 |  |  |  |  |  | 13.494 |
+| Accusize set H516-6506 35/64" drill 118deg HSS LOC 3" OAL 6" | 1374 | 76.9 | 3.03 | 0.056 |  |  |  |  |  | 13.891 |
+| Accusize set H516-6506 37/64" drill 118deg HSS LOC 3" OAL 6" | 1300 | 72.8 | 2.87 | 0.056 |  |  |  |  |  | 14.684 |
+| Accusize set H516-6506 19/32" drill 118deg HSS LOC 3" OAL 6" | 1266 | 70.8 | 2.79 | 0.056 |  |  |  |  |  | 15.081 |
+| Accusize set H516-6506 39/64" drill 118deg HSS LOC 3" OAL 6" | 1233 | 69.0 | 2.72 | 0.056 |  |  |  |  |  | 15.478 |
+| Accusize set H516-6506 41/64" drill 118deg HSS LOC 3" OAL 6" | 1173 | 65.6 | 2.58 | 0.056 |  |  |  |  |  | 16.272 |
+| Accusize set H516-6506 21/32" drill 118deg HSS LOC 3" OAL 6" | 1145 | 64.1 | 2.52 | 0.056 |  |  |  |  |  | 16.669 |
+| Accusize set H516-6506 43/64" drill 118deg HSS LOC 3" OAL 6" | 1119 | 62.6 | 2.46 | 0.056 |  |  |  |  |  | 17.066 |
+| Accusize set H516-6506 45/64" drill 118deg HSS LOC 3" OAL 6" | 1069 | 59.8 | 2.35 | 0.056 |  |  |  |  |  | 17.859 |
+| Accusize set H516-6506 23/32" drill 118deg HSS LOC 3" OAL 6" | 1046 | 58.5 | 2.3 | 0.056 |  |  |  |  |  | 18.256 |
+| Accusize set H516-6506 47/64" drill 118deg HSS LOC 3" OAL 6" | 1023 | 57.2 | 2.25 | 0.056 |  |  |  |  |  | 18.653 |
+| Accusize set H516-6506 49/64" drill 118deg HSS LOC 3" OAL 6" | 982 | 54.9 | 2.16 | 0.056 |  |  |  |  |  | 19.447 |
+| Accusize set H516-6506 25/32" drill 118deg HSS LOC 3" OAL 6" | 962 | 53.8 | 2.12 | 0.056 |  |  |  |  |  | 19.844 |
+| Accusize set H516-6506 51/64" drill 118deg HSS LOC 3" OAL 6" | 943 | 67.8 | 2.67 | 0.072 |  |  |  |  |  | 20.241 |
+| Accusize set H516-6506 53/64" drill 118deg HSS LOC 3" OAL 6" | 907 | 65.3 | 2.57 | 0.072 |  |  |  |  |  | 21.034 |
+| Accusize set H516-6506 27/32" drill 118deg HSS LOC 3" OAL 6" | 891 | 64.1 | 2.52 | 0.072 |  |  |  |  |  | 21.431 |
+| Accusize set H516-6506 55/64" drill 118deg HSS LOC 3" OAL 6" | 874 | 62.9 | 2.48 | 0.072 |  |  |  |  |  | 21.828 |
+| Accusize set H516-6506 57/64" drill 118deg HSS LOC 3" OAL 6" | 844 | 60.7 | 2.39 | 0.072 |  |  |  |  |  | 22.622 |
+| Accusize set H516-6506 29/32" drill 118deg HSS LOC 3" OAL 6" | 829 | 59.6 | 2.35 | 0.072 |  |  |  |  |  | 23.019 |
+| Accusize set H516-6506 59/64" drill 118deg HSS LOC 3" OAL 6" | 815 | 58.6 | 2.31 | 0.072 |  |  |  |  |  | 23.416 |
+| Accusize set H516-6506 61/64" drill 118deg HSS LOC 3" OAL 6" | 788 | 56.7 | 2.23 | 0.072 |  |  |  |  |  | 24.209 |
+| Accusize set H516-6506 31/32" drill 118deg HSS LOC 3" OAL 6" | 776 | 55.8 | 2.2 | 0.072 |  |  |  |  |  | 24.606 |
+| Accusize set H516-6506 63/64" drill 118deg HSS LOC 3" OAL 6" | 763 | 54.9 | 2.16 | 0.072 |  |  |  |  |  | 25.003 |
+| Accusize set 0522-1808 3/8" car reamer HSS flute 2-3/4" OAL 4-5/8" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
+| Accusize set 0522-1808 1/2" car reamer HSS flute 4" OAL 5-7/8" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0522-1808 9/16" car reamer HSS flute 4-3/8" OAL 6-1/4" | 1336 | 74.8 | 2.94 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0522-1808 5/8" car reamer HSS flute 4-1/2" OAL 6-3/8" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0522-1808 3/4" car reamer HSS flute 5" OAL 6-7/8" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
+| Accusize set 0422-1003 #1 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 3297 | 65.9 | 2.59 | 0.02 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-1003 #2 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 3402 | 68.0 | 2.68 | 0.02 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-1003 #3 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 3530 | 70.6 | 2.78 | 0.02 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-1003 #4 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 3597 | 71.9 | 2.83 | 0.02 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-1003 #5 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 3658 | 73.1 | 2.88 | 0.02 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-1003 #6 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 3685 | 73.7 | 2.9 | 0.02 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-1003 #7 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 3740 | 74.8 | 2.94 | 0.02 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-1003 #8 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 3778 | 75.5 | 2.97 | 0.02 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-1003 #9 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 3836 | 76.7 | 3.02 | 0.02 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-1003 #10 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 3885 | 77.7 | 3.06 | 0.02 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-1003 #11 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 3936 | 78.7 | 3.1 | 0.02 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-1003 #12 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 3978 | 79.5 | 3.13 | 0.02 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-1003 #13 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 4064 | 81.2 | 3.2 | 0.02 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-1003 #14 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 4131 | 82.6 | 3.25 | 0.02 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-1003 #15 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 4177 | 83.5 | 3.29 | 0.02 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-1003 #16 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 4248 | 84.9 | 3.34 | 0.02 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-1003 #17 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 4346 | 86.9 | 3.42 | 0.02 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-1003 #18 drill 135deg HSS LOC 2" OAL 3-1/8" | 4436 | 88.7 | 3.49 | 0.02 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-1003 #19 drill 135deg HSS LOC 2" OAL 3-1/8" | 4529 | 90.5 | 3.56 | 0.02 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-1003 #20 drill 135deg HSS LOC 2" OAL 3-1/8" | 4670 | 93.4 | 3.68 | 0.02 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-1003 #21 drill 135deg HSS LOC 2" OAL 3-1/8" | 4729 | 94.5 | 3.72 | 0.02 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-1003 #22 drill 135deg HSS LOC 2" OAL 3-1/8" | 4789 | 95.7 | 3.77 | 0.02 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-1003 #23 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 4882 | 97.6 | 3.84 | 0.02 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-1003 #24 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 4946 | 98.9 | 3.89 | 0.02 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-1003 #25 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 5029 | 100.5 | 3.96 | 0.02 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-1003 #26 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 5115 | 102.3 | 4.03 | 0.02 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-1003 #27 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 5221 | 104.4 | 4.11 | 0.02 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-1003 #28 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 5351 | 107.0 | 4.21 | 0.02 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-1003 #29 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 5528 | 110.5 | 4.35 | 0.02 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-1003 #30 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 5851 | 117.0 | 4.61 | 0.02 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-1003 #31 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 6265 | 125.3 | 4.93 | 0.02 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-1003 #32 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 6482 | 64.8 | 2.55 | 0.01 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-1003 #33 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 6654 | 66.5 | 2.62 | 0.01 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-1003 #34 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 6773 | 67.7 | 2.67 | 0.01 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-1003 #35 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 6835 | 68.3 | 2.69 | 0.01 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-1003 #36 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 7060 | 70.6 | 2.78 | 0.01 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-1003 #37 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 7229 | 72.2 | 2.84 | 0.01 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-1003 #38 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 7408 | 74.0 | 2.91 | 0.01 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-1003 #39 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 7556 | 75.5 | 2.97 | 0.01 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-1003 #40 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 7672 | 76.7 | 3.02 | 0.01 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-1003 #41 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 7832 | 78.3 | 3.08 | 0.01 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-1003 #42 drill 135deg HSS LOC 1" OAL 2" | 8041 | 80.4 | 3.17 | 0.01 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-1003 #43 drill 135deg HSS LOC 1" OAL 2" | 8448 | 84.4 | 3.32 | 0.01 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-1003 #44 drill 135deg HSS LOC 1" OAL 2" | 8743 | 87.4 | 3.44 | 0.01 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-1003 #45 drill 135deg HSS LOC 1" OAL 2" | 9169 | 91.6 | 3.61 | 0.01 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-1003 #46 drill 135deg HSS LOC 1" OAL 2" | 9282 | 92.8 | 3.65 | 0.01 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-1003 #47 drill 135deg HSS LOC 1" OAL 2" | 9578 | 95.7 | 3.77 | 0.01 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-1003 #48 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 9893 | 98.9 | 3.89 | 0.01 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-1003 #49 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-1003 #50 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-1003 #51 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-1003 #52 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-1003 #53 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-1003 #54 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-1003 #55 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-1003 #56 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-1003 #57 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-1003 #58 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-1003 #59 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-1003 #60 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-1003 A drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 3213 | 64.2 | 2.53 | 0.02 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-1003 B drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 3159 | 126.3 | 4.97 | 0.04 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-1003 C drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 3107 | 124.2 | 4.89 | 0.04 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-1003 D drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 3056 | 122.2 | 4.81 | 0.04 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-1003 F drill 135deg HSS LOC 2-3/4" OAL 4" | 2925 | 117.0 | 4.61 | 0.04 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-1003 G drill 135deg HSS LOC 2-3/4" OAL 4" | 2880 | 115.2 | 4.54 | 0.04 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-1003 H drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 2826 | 113.0 | 4.45 | 0.04 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-1003 I drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 2764 | 110.5 | 4.35 | 0.04 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-1003 J drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 2714 | 108.5 | 4.27 | 0.04 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-1003 K drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 2675 | 107.0 | 4.21 | 0.04 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-1003 L drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 2592 | 103.6 | 4.08 | 0.04 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-1003 M drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 2548 | 101.9 | 4.01 | 0.04 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-1003 N drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 2489 | 99.5 | 3.92 | 0.04 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-1003 O drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 2379 | 95.1 | 3.74 | 0.04 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-1003 P drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 2327 | 93.0 | 3.66 | 0.04 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-1003 Q drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 2264 | 90.5 | 3.56 | 0.04 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-1003 R drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 2218 | 88.7 | 3.49 | 0.04 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-1003 S drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 2160 | 86.4 | 3.4 | 0.04 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-1003 T drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 2100 | 84.0 | 3.31 | 0.04 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-1003 U drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 2043 | 81.7 | 3.22 | 0.04 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-1003 V drill 135deg HSS LOC 3-5/8" OAL 5" | 1994 | 79.7 | 3.14 | 0.04 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-1003 W drill 135deg HSS LOC 3-5/8" OAL 5" | 1947 | 77.8 | 3.06 | 0.04 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-1003 X drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 1893 | 75.7 | 2.98 | 0.04 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-1003 Y drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 1861 | 74.4 | 2.93 | 0.04 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-1003 Z drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 1820 | 72.8 | 2.87 | 0.04 |  |  |  |  |  | 10.49 |
+
+### accusize-inch - acetal (Delrin/POM)
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 0021-0808 1/2" 2FL end mill router bit carbide LOC 1-1/2" OAL 3.2008" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 38.1 |  |
+| Accusize 0021-0818 1/2" 2FL end mill router bit carbide LOC 2" OAL 3.7126" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0021-0828 1/2" 2FL end mill router bit carbide LOC 3" OAL 4.6063" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 76.2 |  |
+| Accusize 0193-6327 1/2" 2FL bull nose R1/64" carbide LOC 1" OAL 3" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 0193-6400 5/8" 2FL bull nose R1/64" carbide LOC 1-1/4" OAL 3-5/8" | 4010 | 673.6 | 26.52 | 0.084 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0193-6483 3/4" 2FL bull nose R1/64" carbide LOC 1-1/2" OAL 4-1/8" | 3341 | 561.2 | 22.09 | 0.084 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0193-6640 1" 2FL bull nose R1/64" carbide LOC 1-3/4" OAL 4-3/4" | 2506 | 541.2 | 21.31 | 0.108 | 12.7 | 2.54 | 38.1 | 2.032 | 44.45 |  |
+| Accusize 1008-0014 1/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 10000 | 1200.0 | 47.24 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1008-0516 5/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 8020 | 962.4 | 37.89 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1008-0038 3/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 6683 | 801.9 | 31.57 | 0.06 | 4.763 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1008-0012 1/2" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1008-0916 9/16" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 4455 | 748.4 | 29.46 | 0.084 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1008-0058 5/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 4010 | 673.6 | 26.52 | 0.084 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1008-0034 3/4" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 3341 | 561.2 | 22.09 | 0.084 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1008-0078 7/8" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2864 | 618.6 | 24.35 | 0.108 | 11.113 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1008-0001 1" 2FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2506 | 541.2 | 21.31 | 0.108 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 1007-0018 1/8" 4FL end mill carbide LOC 1/4" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 1007-0014 1/4" 4FL end mill carbide LOC 1/2" OAL 2-1/2" | 10000 | 2400.0 | 94.49 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 1006-0116 1/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/16" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1006-0014 1/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 10000 | 2400.0 | 94.49 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1006-0516 5/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 3/4" OAL 2-1/2" | 8020 | 1924.8 | 75.78 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1006-0038 3/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 2-1/2" | 6683 | 1603.9 | 63.15 | 0.06 | 4.763 | 0.953 | 14.288 | 0.762 | 25.4 |  |
+| Accusize 1006-0012 1/2" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1" OAL 3" | 5012 | 1684.0 | 66.3 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize 1006-0916 9/16" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/8" OAL 3-1/2" | 4455 | 1496.8 | 58.93 | 0.084 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize 1006-0058 5/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/4" OAL 3-1/2" | 4010 | 1347.3 | 53.04 | 0.084 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 1006-0034 3/4" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 3341 | 1122.5 | 44.19 | 0.084 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 1006-0078 7/8" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2864 | 1237.2 | 48.71 | 0.108 | 11.113 | 2.223 | 33.338 | 1.778 | 38.1 |  |
+| Accusize 1006-0001 1" 4FL end mill carbide Titanium Nitrochloride (as the page words it) LOC 1-1/2" OAL 4" | 2506 | 1082.5 | 42.62 | 0.108 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0412-0916 9/16" drill 135deg HSS LOC 3" OAL 6" | 2227 | 155.8 | 6.13 | 0.07 |  |  |  |  |  | 14.287 |
+| Accusize 0412-0058 5/8" drill 135deg HSS LOC 3" OAL 6" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  | 15.875 |
+| Accusize 0412-1116 11/16" drill 135deg HSS LOC 3" OAL 6" | 1822 | 127.5 | 5.02 | 0.07 |  |  |  |  |  | 17.462 |
+| Accusize 0412-0034 3/4" drill 135deg HSS LOC 3" OAL 6" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  | 19.05 |
+| Accusize 0412-1316 13/16" drill 135deg HSS LOC 3" OAL 6" | 1542 | 138.7 | 5.46 | 0.09 |  |  |  |  |  | 20.637 |
+| Accusize 0412-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  | 22.225 |
+| Accusize 0434-0078 7/8" drill 135deg HSS LOC 3" OAL 6" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  | 22.225 |
+| Accusize 0412-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  | 23.812 |
+| Accusize 0434-1516 15/16" drill 135deg HSS LOC 3" OAL 6" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  | 23.812 |
+| Accusize 0412-0001 1" drill 135deg HSS LOC 3" OAL 6" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0001 1" drill 135deg HSS LOC 3" OAL 6" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  | 25.4 |
+| Accusize 0434-0118 1-1/8" drill 135deg HSS LOC 3" OAL 6" | 1113 | 100.1 | 3.94 | 0.09 |  |  |  |  |  | 28.575 |
+| Accusize 0412-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 1002 | 90.1 | 3.55 | 0.09 |  |  |  |  |  | 31.75 |
+| Accusize 0434-0114 1-1/4" drill 135deg HSS LOC 3" OAL 6" | 1002 | 90.1 | 3.55 | 0.09 |  |  |  |  |  | 31.75 |
+| Accusize 0412-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 911 | 81.9 | 3.22 | 0.09 |  |  |  |  |  | 34.925 |
+| Accusize 0434-0138 1-3/8" drill 135deg HSS LOC 3" OAL 6" | 911 | 81.9 | 3.22 | 0.09 |  |  |  |  |  | 34.925 |
+| Accusize 0412-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 835 | 75.1 | 2.96 | 0.09 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0112 1-1/2" drill 135deg HSS LOC 3" OAL 6" | 835 | 75.1 | 2.96 | 0.09 |  |  |  |  |  | 38.1 |
+| Accusize 0434-0158 1-5/8" drill 135deg HSS LOC 3" OAL 6" | 771 | 69.3 | 2.73 | 0.09 |  |  |  |  |  | 41.275 |
+| Accusize 0012-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.4803" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0012-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 3341 | 561.2 | 22.09 | 0.084 | 9.525 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0012-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2864 | 618.6 | 24.35 | 0.108 | 11.113 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0012-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2506 | 541.2 | 21.31 | 0.108 | 12.7 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0012-0114 1-1/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 2005 | 433.0 | 17.05 | 0.108 | 15.875 | 3.175 | 20.0 | 2.54 | 20.0 |  |
+| Accusize 0012-0112 1-1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.2835" | 1670 | 360.7 | 14.2 | 0.108 | 19.05 | 3.81 | 20.0 | 3.048 | 20.0 |  |
+| Accusize 0012-0002 2" 2FL end mill bottom-cleaning router bit carbide LOC .5906" OAL 2.0866" | 1253 | 270.6 | 10.65 | 0.108 | 15.0 | 5.08 | 15.0 | 4.064 | 15.0 |  |
+| Accusize 0014-0012 1/2" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 5012 | 842.0 | 33.15 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 20.0 |  |
+| Accusize 0014-0034 3/4" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 3341 | 561.2 | 22.09 | 0.084 | 9.525 | 1.905 | 20.0 | 1.524 | 20.0 |  |
+| Accusize 0014-0078 7/8" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 2864 | 618.6 | 24.35 | 0.108 | 11.113 | 2.223 | 20.0 | 1.778 | 20.0 |  |
+| Accusize 0014-0001 1" 2FL end mill bottom-cleaning router bit carbide LOC .7874" OAL 2.0472" | 2506 | 541.2 | 21.31 | 0.108 | 12.7 | 2.54 | 20.0 | 2.032 | 20.0 |  |
+| Accusize 0523-6025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1822 | 127.5 | 5.02 | 0.07 |  |  |  |  |  |  |
+| Accusize 0523-6035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1542 | 138.7 | 5.46 | 0.09 |  |  |  |  |  |  |
+| Accusize 0523-6045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  |  |
+| Accusize 0523-6055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1179 | 106.1 | 4.18 | 0.09 |  |  |  |  |  |  |
+| Accusize 1523-8025 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1822 | 127.5 | 5.02 | 0.07 |  |  |  |  |  |  |
+| Accusize 1523-8035 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1542 | 138.7 | 5.46 | 0.09 |  |  |  |  |  |  |
+| Accusize 1523-8045 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  |  |
+| Accusize 1523-8055 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1179 | 106.1 | 4.18 | 0.09 |  |  |  |  |  |  |
+| Accusize 1104-0014 1/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 5012 | 250.6 | 9.87 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1104-0516 5/16" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 4010 | 200.5 | 7.89 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1104-0038 3/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3341 | 167.0 | 6.57 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1104-0012 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 2506 | 175.4 | 6.91 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1104-0120 1/2" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4" | 2506 | 175.4 | 6.91 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1104-0058 5/8" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 2005 | 140.3 | 5.52 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1104-0034 3/4" end mill fine-tooth roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1670 | 116.9 | 4.6 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1104-0001 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 1253 | 112.7 | 4.44 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1104-0031 1" end mill fine-tooth roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 1253 | 112.7 | 4.44 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 0002-1014 1/8" 3FL end mill carbide ZrN LOC 1/4" OAL 1-1/2" | 10000 | 900.0 | 35.43 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 6.35 |  |
+| Accusize 0002-1016 1/8" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 900.0 | 35.43 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 0002-0425 1/8" 3FL end mill carbide ZrN LOC 1/2" OAL 1-1/2" | 10000 | 900.0 | 35.43 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0002-1018 3/16" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 900.0 | 35.43 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 9.525 |  |
+| Accusize 0002-0435 3/16" 3FL end mill carbide ZrN LOC 5/8" OAL 2" | 10000 | 900.0 | 35.43 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0002-1020 1/4" 3FL end mill carbide ZrN LOC 3/8" OAL 2" | 10000 | 1800.0 | 70.87 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 9.525 |  |
+| Accusize 0002-1022 1/4" 3FL end mill carbide ZrN LOC 1/2" OAL 2" | 10000 | 1800.0 | 70.87 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0002-0409 1/4" 3FL end mill carbide ZrN LOC 3/4" OAL 2-1/2" | 10000 | 1800.0 | 70.87 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0002-0410 1/4" 3FL end mill carbide ZrN LOC 1-1/2" OAL 4" | 10000 | 1800.0 | 70.87 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 38.1 |  |
+| Accusize 0002-1024 5/16" 3FL end mill carbide ZrN LOC 7/16" OAL 2" | 8020 | 1443.6 | 56.83 | 0.06 | 3.969 | 0.794 | 11.113 | 0.635 | 11.113 |  |
+| Accusize 0002-0475 5/16" 3FL end mill carbide ZrN LOC 7/8" OAL 2-1/2" | 8020 | 1443.6 | 56.83 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0007-0334 1/16" 4FL bull nose R.01" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0337 1/16" 4FL bull nose R.015" carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-0979 3/32" 4FL bull nose R.01" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0982 3/32" 4FL bull nose R.015" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0985 3/32" 4FL bull nose R.02" carbide TiAlN LOC 3/8" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.595 | 0.119 | 1.786 | 0.095 | 4.763 |  |
+| Accusize 0007-0742 1/8" 4FL bull nose R.01" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0007-0745 1/8" 4FL bull nose R.015" carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0174 1/8" 4FL end mill carbide GMS² LOC 1/2" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0598 1/8" 4FL end mill carbide WTF LOC 1/2" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0000-0196 3/16" 4FL end mill carbide GMS² LOC 5/8" OAL 2" | 10000 | 1200.0 | 47.24 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0620 3/16" 4FL end mill carbide WTF LOC 5/8" OAL 2" | 10000 | 1200.0 | 47.24 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0000-0144 1/4" 4FL end mill carbide GMS² LOC 3/4" OAL 2-1/2" | 10000 | 2400.0 | 94.49 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0000-0568 1/4" 4FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 10000 | 2400.0 | 94.49 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0305 1/8" 4FL end mill carbide GMX-35 LOC 1/2" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 0001-0535 5/32" 4FL end mill carbide GMX-35 LOC 1/2" OAL 2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.984 | 0.397 | 5.953 | 0.318 | 12.7 |  |
+| Accusize 0001-0344 3/16" 4FL end mill carbide GMX-35 LOC 5/8" OAL 2" | 10000 | 1200.0 | 47.24 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 0001-0248 1/4" 4FL end mill carbide GMX-35 LOC 3/4" OAL 2-1/2" | 10000 | 2400.0 | 94.49 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0001-0502 5/16" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 8020 | 1924.8 | 75.78 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0001-0456 3/8" 4FL end mill carbide GMX-35 LOC 7/8" OAL 2-1/2" | 6683 | 1603.9 | 63.15 | 0.06 | 4.763 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0007-0676 1/64" 4FL end mill carbide TiALN LOC 1/32" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.099 | 0.02 | 0.298 | 0.016 | 0.397 |  |
+| Accusize 0007-0514 1/32" 4FL end mill carbide TiALN LOC 5/64" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.198 | 0.04 | 0.595 | 0.032 | 0.992 |  |
+| Accusize 0007-1108 3/64" 4FL end mill carbide TiALN LOC 7/64" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.298 | 0.06 | 0.893 | 0.048 | 1.389 |  |
+| Accusize 0007-0325 1/16" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 0007-1297 5/64" 4FL end mill carbide TiALN LOC 3/16" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.015 | 0.496 | 0.099 | 1.488 | 0.079 | 2.381 |  |
+| Accusize 0003-2380 1/4" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 10000 | 3600.0 | 141.73 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2381 1/4" 6FL ball nose carbide WTF LOC 1/2" OAL 2" | 10000 | 3600.0 | 141.73 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize 0003-2376 1/4" 6FL ball nose carbide GMS2 LOC 3/4" OAL 2-1/2" | 10000 | 3600.0 | 141.73 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2377 1/4" 6FL ball nose carbide WTF LOC 3/4" OAL 2-1/2" | 10000 | 3600.0 | 141.73 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2378 1/4" 6FL ball nose carbide GMS2 LOC 1-1/4" OAL 3" | 10000 | 3600.0 | 141.73 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2379 1/4" 6FL ball nose carbide WTF LOC 1-1/4" OAL 3" | 10000 | 3600.0 | 141.73 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 31.75 |  |
+| Accusize 0003-2404 5/16" 6FL ball nose carbide GMS2 LOC 1/2" OAL 2" | 8020 | 2887.2 | 113.67 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2405 5/16" 6FL ball nose carbide LOC 1/2" OAL 2" | 8020 | 2887.2 | 113.67 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 12.7 |  |
+| Accusize 0003-2030 1/4" 7FL end mill carbide WTF LOC 3/4" OAL 2-1/2" | 10000 | 4200.0 | 165.35 | 0.06 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 0003-2105 5/16" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 8020 | 3368.4 | 132.61 | 0.06 | 3.969 | 0.794 | 11.906 | 0.635 | 22.225 |  |
+| Accusize 0003-2085 3/8" 7FL end mill carbide WTF LOC 7/8" OAL 2-1/2" | 6683 | 2806.8 | 110.5 | 0.06 | 4.763 | 0.953 | 14.288 | 0.762 | 22.225 |  |
+| Accusize 0003-2137 7/16" 7FL end mill carbide WTF LOC 1" OAL 2-1/2" | 5728 | 2405.7 | 94.71 | 0.06 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize 0003-2000 1/2" 7FL end mill carbide WTF LOC 1-1/4" OAL 3" | 5012 | 2947.0 | 116.02 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 0003-2117 5/8" 7FL end mill carbide WTF LOC 1-1/4" OAL 3-1/2" | 4010 | 2357.8 | 92.83 | 0.084 | 7.938 | 1.588 | 23.812 | 1.27 | 31.75 |  |
+| Accusize 0003-2057 3/4" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 3341 | 1964.5 | 77.34 | 0.084 | 9.525 | 1.905 | 28.575 | 1.524 | 38.1 |  |
+| Accusize 0003-1932 1" 7FL end mill carbide WTF LOC 1-1/2" OAL 4" | 2506 | 1894.5 | 74.59 | 0.108 | 12.7 | 2.54 | 38.1 | 2.032 | 38.1 |  |
+| Accusize 0003-1976 1-1/4" 7FL end mill carbide WTF LOC 2" OAL 4-1/2" | 2005 | 1515.7 | 59.67 | 0.108 | 15.875 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize 0003-0254 1/2" 7FL bull nose R.09" carbide GMS² LOC 2" OAL 4" | 5012 | 2947.0 | 116.02 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2028 1/2" 7FL bull nose R.09" carbide WTF LOC 2" OAL 4" | 5012 | 2947.0 | 116.02 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 0003-2448 1/2" 7FL bull nose R.06" carbide GMS² LOC 2-1/2" OAL 5" | 5012 | 2947.0 | 116.02 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0003-2449 1/2" 7FL bull nose R.06" carbide WTF LOC 2-1/2" OAL 5" | 5012 | 2947.0 | 116.02 | 0.084 | 6.35 | 1.27 | 19.05 | 1.016 | 63.5 |  |
+| Accusize 0522-0038 3/8" bridge (aligning) reamer HSS flute 2-3/4" OAL 4-5/8" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize 0522-0012 1/2" bridge (aligning) reamer HSS flute 4" OAL 5-7/8" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 0522-0058 5/8" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize 0522-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-3/8" | 1822 | 127.5 | 5.02 | 0.07 |  |  |  |  |  |  |
+| Accusize 0522-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 0522-1316 13/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1542 | 138.7 | 5.46 | 0.09 |  |  |  |  |  |  |
+| Accusize 0522-0078 7/8" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  |  |
+| Accusize 0522-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  |  |
+| Accusize 0522-0001 1" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize 0522-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 6-7/8" | 1179 | 106.1 | 4.18 | 0.09 |  |  |  |  |  |  |
+| Accusize 0521-0916 9/16" bridge (aligning) reamer HSS flute 4" OAL 5-1/2" | 2227 | 155.8 | 6.13 | 0.07 |  |  |  |  |  |  |
+| Accusize 0521-1116 11/16" bridge (aligning) reamer HSS flute 4-1/2" OAL 6-1/2" | 1822 | 127.5 | 5.02 | 0.07 |  |  |  |  |  |  |
+| Accusize 0521-0034 3/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 0521-0316 13/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1542 | 138.7 | 5.46 | 0.09 |  |  |  |  |  |  |
+| Accusize 0521-1516 15/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  |  |
+| Accusize 0521-0001 1" bridge (aligning) reamer HSS flute 5" OAL 7" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize 0521-1716 1-1/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1179 | 106.1 | 4.18 | 0.09 |  |  |  |  |  |  |
+| Accusize 0521-1316 1-3/16" bridge (aligning) reamer HSS flute 5" OAL 7" | 1055 | 94.9 | 3.74 | 0.09 |  |  |  |  |  |  |
+| Accusize 0521-0114 1-1/4" bridge (aligning) reamer HSS flute 5" OAL 7" | 1002 | 90.1 | 3.55 | 0.09 |  |  |  |  |  |  |
+| Accusize 2810-0332 R3/32" concave radius cutter HSS 3/4" width 3/8" shank 1/2" OAL 3" | 1670 | 701.3 | 27.61 | 0.07 |  |  |  |  |  |  |
+| Accusize 2810-0018 R1/8" concave radius cutter HSS 1" width 7/16" shank 3/4" OAL 3-1/2" | 1253 | 676.6 | 26.64 | 0.09 |  |  |  |  |  |  |
+| Accusize 2810-0532 R5/32" concave radius cutter HSS 1" width 9/16" shank 3/4" OAL 3-1/2" | 1253 | 676.6 | 26.64 | 0.09 |  |  |  |  |  |  |
+| Accusize 2810-0316 R3/16" concave radius cutter HSS 1" width 5/8" shank 3/4" OAL 3-1/2" | 1253 | 676.6 | 26.64 | 0.09 |  |  |  |  |  |  |
+| Accusize 2810-0014 R1/4" concave radius cutter HSS 1-1/4" width 13/16" shank 3/4" OAL 4" | 1002 | 360.7 | 14.2 | 0.09 |  |  |  |  |  |  |
+| Accusize 2805-0332 R3/32" convex radius cutter HSS 7/8" width 3/16" shank 1/2" OAL 3" | 1432 | 773.2 | 30.44 | 0.09 |  |  |  |  |  |  |
+| Accusize 2805-0018 R1/8" convex radius cutter HSS 1-1/4" width 1/4" shank 3/4" OAL 3-1/2" | 1002 | 541.0 | 21.3 | 0.09 |  |  |  |  |  |  |
+| Accusize 2805-0532 R5/32" convex radius cutter HSS 1-5/16" width 5/16" shank 3/4" OAL 3-1/2" | 954 | 515.1 | 20.28 | 0.09 |  |  |  |  |  |  |
+| Accusize 2805-0316 R3/16" convex radius cutter HSS 1-3/8" width 3/8" shank 3/4" OAL 3-1/2" | 911 | 491.9 | 19.37 | 0.09 |  |  |  |  |  |  |
+| Accusize 2805-0014 R1/4" convex radius cutter HSS 1-1/2" width 1/2" shank 3/4" OAL 4" | 835 | 300.6 | 11.83 | 0.09 |  |  |  |  |  |  |
+| Accusize 1400-3201 1/8" 4FL end mill HSS TiN LOC 3/8" OAL 2-5/16" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 1400-3203 3/16" 4FL end mill HSS TiN LOC 1/2" OAL 2-3/8" | 6683 | 668.3 | 26.31 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize 1400-3205 1/4" 4FL end mill HSS TiN LOC 5/8" OAL 2-7/16" | 5012 | 1002.4 | 39.46 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 1400-3207 5/16" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 4010 | 802.0 | 31.57 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1400-3209 3/8" 4FL end mill HSS TiN LOC 3/4" OAL 2-1/2" | 3341 | 668.2 | 26.31 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1400-3211 1/2" 4FL end mill HSS TiN LOC 1-1/4" OAL 3-1/4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1400-3213 5/8" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 2005 | 561.4 | 22.1 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1400-3214 9/16" 4FL end mill HSS TiN LOC 1-3/8" OAL 3-3/8" | 2227 | 623.5 | 24.55 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1400-3215 11/16" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/4" | 1822 | 510.1 | 20.08 | 0.07 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1400-3217 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-7/8" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1400-3218 7/8" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 1432 | 515.5 | 20.3 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 1400-3220 1" 4FL end mill HSS TiN LOC 1-7/8" OAL 4-1/8" | 1253 | 451.0 | 17.76 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize 1400-3221 1" 4FL end mill HSS TiN LOC 2" OAL 4-1/2" | 1253 | 451.0 | 17.76 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 0530-0000 center drill No.0 1/8" x 1/32" 60deg HSS OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize 0530-0100 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize 0530-0200 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  |  |
+| Accusize 0530-0300 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  |  |
+| Accusize 0530-0400 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  |  |
+| Accusize 0530-0500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  |  |
+| Accusize 0530-0600 center drill No.6 1/2" x 7/32" 60deg HSS OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-0116 R1/16" corner rounding HSS cutter 7/16" shank 3/8" OAL 2-1/2" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  |  |
+| Accusize 1011-0018 R1/8" corner rounding HSS cutter 5/8" shank 1/2" OAL 3" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-0532 R5/32" corner rounding HSS cutter 3/4" shank 1/2" OAL 3" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize 1011-0312 R3/16" corner rounding HSS cutter 7/8" shank 1/2" OAL 3" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-0334 R3/16" corner rounding HSS cutter 7/8" shank 3/4" OAL 3-1/8" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-1412 R1/4" corner rounding HSS cutter 1" shank 1/2" OAL 3-1/8" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-0512 R5/16" corner rounding HSS cutter 1-1/8" shank 1/2" OAL 3-1/4" | 1113 | 100.1 | 3.94 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-3812 R5/16" corner rounding HSS cutter 1-1/8" shank 7/8" OAL 3-1/2" | 1113 | 100.1 | 3.94 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-3878 R3/8" corner rounding HSS cutter 1-1/4" shank 1/2" OAL 3-1/2" | 1002 | 90.1 | 3.55 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-0578 R3/8" corner rounding HSS cutter 1-1/4" shank 7/8" OAL 3-3/4" | 1002 | 90.1 | 3.55 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-1201 R1/2" corner rounding HSS cutter 1-1/2" shank 1" OAL 4-1/8" | 835 | 75.1 | 2.96 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-1234 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 835 | 75.1 | 2.96 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-5834 R5/8" corner rounding HSS cutter 1-3/4" shank 3/4" OAL 4" | 716 | 64.4 | 2.54 | 0.09 |  |  |  |  |  |  |
+| Accusize 1011-3434 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 556 | 50.0 | 1.97 | 0.09 |  |  |  |  |  |  |
+| Accusize 2022-0013 1/4"-20NC spiral flute tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize 2022-0015 5/16"-18NC spiral flute tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize 2022-0017 3/8"-16NC spiral flute tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize 2022-0021 1/2"-13NC spiral flute tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-2-56 #2-56NC spiral point tap HSS thread 7/16" OAL 1-3/4" | 500 | 226.79 | 8.93 |  |  |  |  |  |  |  |
+| Accusize SPT-3-48 #3-48NC spiral point tap HSS thread 1/2" OAL 1-13/16" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-4-40 #4-40NC spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-4-48 #4-48NF spiral point tap HSS thread 9/16" OAL 1-7/8" | 500 | 264.58 | 10.42 |  |  |  |  |  |  |  |
+| Accusize SPT-5-40 #5-40NC spiral point tap HSS thread 5/8" OAL 1-15/16" | 500 | 317.5 | 12.5 |  |  |  |  |  |  |  |
+| Accusize SPT-6-32 #6-32NC spiral point tap HSS thread 11/16" OAL 2" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-32 #8-32NC spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8-36 #8-36NF spiral point tap HSS thread 3/4" OAL 2-1/8" | 500 | 352.78 | 13.89 |  |  |  |  |  |  |  |
+| Accusize SPT-10-24 #10-24NC spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-10-32 #10-32NF spiral point tap HSS thread 7/8" OAL 2-3/8" | 500 | 396.88 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-12-24 #12-24NC spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-12-28 #12-28NF spiral point tap HSS thread 15/16" OAL 2-3/8" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-20 1/4"-20NC spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/4-28 1/4"-28NF spiral point tap HSS thread 1" OAL 2-1/2" | 500 | 453.57 | 17.86 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-18 5/16"-18NC spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5/16-24 5/16"-24NF spiral point tap HSS thread 1-1/8" OAL 2-23/32" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-16 3/8"-16NC spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 793.75 | 31.25 |  |  |  |  |  |  |  |
+| Accusize SPT-3/8-24 3/8"-24NF spiral point tap HSS thread 1-1/4" OAL 2-15/16" | 500 | 529.17 | 20.83 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-14 7/16"-14NC spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 907.14 | 35.71 |  |  |  |  |  |  |  |
+| Accusize SPT-7/16-20 7/16"-20NF spiral point tap HSS thread 1-7/16" OAL 3-5/32" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-13 1/2"-13NC spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 976.92 | 38.46 |  |  |  |  |  |  |  |
+| Accusize SPT-1/2-20 1/2"-20NF spiral point tap HSS thread 1-21/32" OAL 3-3/8" | 500 | 635.0 | 25.0 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-11 5/8"-11NC spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 500 | 1154.55 | 45.45 |  |  |  |  |  |  |  |
+| Accusize SPT-5/8-18 5/8"-18NF spiral point tap HSS thread 1-13/16" OAL 3-13/16" | 500 | 705.56 | 27.78 |  |  |  |  |  |  |  |
+| Accusize SPT-3/4-10 3/4"-10NC spiral point tap HSS thread 2" OAL 4-1/4" | 500 | 1270.0 | 50.0 |  |  |  |  |  |  |  |
+| Accusize SPT-7/8-9 7/8"-9NC spiral point tap HSS thread 2-7/32" OAL 4-11/16" | 500 | 1411.11 | 55.56 |  |  |  |  |  |  |  |
+| Accusize SPT-1-8 1"-8NC spiral point tap HSS thread 2-1/2" OAL 5-1/8" | 500 | 1587.5 | 62.5 |  |  |  |  |  |  |  |
+| Accusize ZD62-001Cx5 center drill #1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize ZD62-002Cx5 center drill #2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  |  |
+| Accusize ZD62-003Cx5 center drill #3 1/4" x 7/64" 60deg HSS OAL 2" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  |  |
+| Accusize ZD62-004Cx5 center drill #4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  |  |
+| Accusize ZD62-005Cx5 center drill #5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  |  |
+| Accusize ZD62-006Cx5 center drill #6 1/2" x 7/32" 60deg HSS OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize 1002-0014 1/4" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 5012 | 1002.4 | 39.46 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1002-0516 5/16" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 4010 | 802.0 | 31.57 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1002-0038 3/8" 4FL end mill roughing M42 cobalt LOC 3/4" OAL 2-1/2" | 3341 | 668.2 | 26.31 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1002-0012 1/2" 4FL end mill roughing M42 cobalt LOC 1-1/4" OAL 3-1/4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1002-0120 1/2" 4FL end mill roughing M42 cobalt LOC 2" OAL 4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1002-0916 9/16" 4FL end mill roughing M42 cobalt LOC 1-3/8" OAL 3-3/8" | 2227 | 623.5 | 24.55 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize 1002-0058 5/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 2005 | 561.4 | 22.1 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1002-0580 5/8" 4FL end mill roughing M42 cobalt LOC 2-1/2" OAL 4-5/8" | 2005 | 561.4 | 22.1 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 63.5 |  |
+| Accusize 1002-1116 11/16" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1822 | 510.1 | 20.08 | 0.07 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize 1002-0034 3/4" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1002-0340 3/4" 4FL end mill roughing M42 cobalt LOC 3" OAL 5-1/4" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 76.2 |  |
+| Accusize 1002-0078 7/8" 4FL end mill roughing M42 cobalt LOC 1-5/8" OAL 4-1/8" | 1432 | 515.5 | 20.3 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 41.275 |  |
+| Accusize 1002-1516 15/16" 4FL end mill roughing M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1336 | 480.9 | 18.93 | 0.09 | 11.906 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize 1002-0001 1" 5FL end mill roughing M42 cobalt LOC 2" OAL 4-1/2" | 1253 | 563.8 | 22.2 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1002-0113 1" 5FL end mill roughing M42 cobalt LOC 3" OAL 5-1/2" | 1253 | 563.8 | 22.2 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1002-0114 1" 5FL end mill roughing M42 cobalt LOC 4" OAL 6-1/2" | 1253 | 563.8 | 22.2 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize CO-18 1/8" 4FL end mill M42 cobalt LOC 3/8" OAL 2-5/16" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize CO-316 3/16" 4FL end mill M42 cobalt LOC 1/2" OAL 2-3/8" | 6683 | 668.3 | 26.31 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 12.7 |  |
+| Accusize CO-14 1/4" 4FL end mill M42 cobalt LOC 5/8" OAL 2-7/16" | 5012 | 1002.4 | 39.46 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize CO-516 5/16" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 4010 | 802.0 | 31.57 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize CO-38 3/8" 4FL end mill M42 cobalt LOC 3/4" OAL 2-1/2" | 3341 | 668.2 | 26.31 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize CO-716 7/16" 4FL end mill M42 cobalt LOC 1" OAL 2-3/4" | 2864 | 572.8 | 22.55 | 0.05 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize CO-12 1/2" 4FL end mill M42 cobalt LOC 1-1/4" OAL 3-1/4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize CO-916 9/16" 4FL end mill M42 cobalt LOC 1-3/8" OAL 3-3/8" | 2227 | 623.5 | 24.55 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 34.925 |  |
+| Accusize CO-58 5/8" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 2005 | 561.4 | 22.1 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize CO-1116 11/16" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-3/4" | 1822 | 510.1 | 20.08 | 0.07 | 8.731 | 1.746 | 26.194 | 1.397 | 41.275 |  |
+| Accusize CO-34 3/4" 4FL end mill M42 cobalt LOC 1-5/8" OAL 3-7/8" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize CO-1316 13/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1542 | 555.1 | 21.85 | 0.09 | 10.319 | 2.064 | 30.956 | 1.651 | 47.625 |  |
+| Accusize CO-78 7/8" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1432 | 515.5 | 20.3 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize CO-1516 15/16" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1336 | 480.9 | 18.93 | 0.09 | 11.906 | 2.381 | 35.719 | 1.905 | 47.625 |  |
+| Accusize CO-134 1" 4FL end mill M42 cobalt LOC 1-7/8" OAL 4-1/8" | 1253 | 451.0 | 17.76 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize CO-1 1" 4FL end mill M42 cobalt LOC 2" OAL 4-1/2" | 1253 | 451.0 | 17.76 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 6800-4001 1/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/8" OAL 2-5/16" | 10000 | 1000.0 | 39.37 | 0.025 | 1.587 | 0.318 | 4.762 | 0.254 | 9.525 |  |
+| Accusize 6800-4021 1/4" 4FL end mill finishing M42 cobalt TiAlN LOC 5/8" OAL 2-7/16" | 5012 | 1002.4 | 39.46 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 15.875 |  |
+| Accusize 6800-4041 3/8" 4FL end mill finishing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3341 | 668.2 | 26.31 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 6800-4051 1/2" 4FL end mill finishing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 6800-4061 5/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 2005 | 561.4 | 22.1 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 6800-4081 3/4" 4FL end mill finishing M42 cobalt TiAlN LOC 1-5/8" OAL 3-7/8" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 6800-4101 7/8" 4FL end mill finishing M42 cobalt TiAlN LOC 1-7/8" OAL 4-1/8" | 1432 | 515.5 | 20.3 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize 6800-4121 1" 4FL end mill finishing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 1253 | 451.0 | 17.76 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 585-0460 center drill No.1 1/8" x 3/64" 60deg carbide OAL 1-1/4" | 10000 | 300.0 | 11.81 | 0.03 |  |  |  |  |  |  |
+| Accusize 585-0782 center drill No.2 3/16" x 5/64" 60deg carbide OAL 1-7/8" | 10000 | 300.0 | 11.81 | 0.03 |  |  |  |  |  |  |
+| Accusize 585-1092 center drill No.3 1/4" x 7/64" 60deg carbide OAL 2" | 10000 | 600.0 | 23.62 | 0.06 |  |  |  |  |  |  |
+| Accusize 585-1250 center drill No.4 5/16" x 1/8" 60deg carbide OAL 2-1/8" | 8020 | 481.2 | 18.94 | 0.06 |  |  |  |  |  |  |
+| Accusize 1102-0014 1/4" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 5012 | 1002.4 | 39.46 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 19.05 |  |
+| Accusize 1102-0516 5/16" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 4010 | 802.0 | 31.57 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 19.05 |  |
+| Accusize 1102-0038 3/8" 4FL end mill roughing M42 cobalt TiAlN LOC 3/4" OAL 2-1/2" | 3341 | 668.2 | 26.31 | 0.05 | 4.763 | 0.953 | 14.288 | 0.762 | 19.05 |  |
+| Accusize 1102-0012 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 1-1/4" OAL 3-1/4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 31.75 |  |
+| Accusize 1102-0120 1/2" 4FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4" | 2506 | 701.6 | 27.62 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 50.8 |  |
+| Accusize 1102-0058 5/8" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 2005 | 561.4 | 22.1 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 41.275 |  |
+| Accusize 1102-0034 3/4" 4FL end mill roughing M42 cobalt TiAlN LOC 1-5/8" OAL 3-3/4" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize 1102-0001 1" 5FL end mill roughing M42 cobalt TiAlN LOC 2" OAL 4-1/2" | 1253 | 563.8 | 22.2 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 50.8 |  |
+| Accusize 1102-0031 1" 5FL end mill roughing M42 cobalt TiAlN LOC 3" OAL 5-1/2" | 1253 | 563.8 | 22.2 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 76.2 |  |
+| Accusize 1102-0114 1" 5FL end mill roughing M42 cobalt TiAlN LOC 4" OAL 6-1/2" | 1253 | 563.8 | 22.2 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 101.6 |  |
+| Accusize 1006-0018 1/8" 4FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 1200.0 | 47.24 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1006-0316 3/16" 4FL end mill carbide TiAlN LOC 5/8" OAL 2" | 10000 | 1200.0 | 47.24 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize 1008-0116 1/16" 2FL end mill carbide TiAlN LOC 3/16" OAL 1-1/2" | 10000 | 300.0 | 11.81 | 0.015 | 0.397 | 0.079 | 1.191 | 0.064 | 2.381 |  |
+| Accusize 1008-0018 1/8" 2FL end mill carbide TiAlN LOC 1/2" OAL 1-1/2" | 10000 | 600.0 | 23.62 | 0.03 | 1.587 | 0.318 | 4.762 | 0.254 | 12.7 |  |
+| Accusize 1008-0316 3/16" 2FL end mill carbide TiAlN LOC 5/8" OAL 2" | 10000 | 600.0 | 23.62 | 0.03 | 2.381 | 0.476 | 7.144 | 0.381 | 15.875 |  |
+| Accusize set 0029-0200 1/16" drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.794 |
+| Accusize set 0029-0200 5/64" drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.992 |
+| Accusize set 0029-0200 3/32" drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.191 |
+| Accusize set 0029-0200 7/64" drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.389 |
+| Accusize set 0029-0200 1/8" drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  | 3.175 |
+| Accusize set 0029-0200 9/64" drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8911 | 222.7 | 8.77 | 0.025 |  |  |  |  |  | 3.572 |
+| Accusize set 0029-0200 5/32" drill 135deg HSS LOC 2" OAL 3-1/8" | 8020 | 200.5 | 7.89 | 0.025 |  |  |  |  |  | 3.969 |
+| Accusize set 0029-0200 11/64" drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 7291 | 182.2 | 7.17 | 0.025 |  |  |  |  |  | 4.366 |
+| Accusize set 0029-0200 3/16" drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  | 4.763 |
+| Accusize set 0029-0200 13/64" drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 6169 | 154.2 | 6.07 | 0.025 |  |  |  |  |  | 5.159 |
+| Accusize set 0029-0200 7/32" drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5728 | 143.2 | 5.64 | 0.025 |  |  |  |  |  | 5.556 |
+| Accusize set 0029-0200 15/64" drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5346 | 133.6 | 5.26 | 0.025 |  |  |  |  |  | 5.953 |
+| Accusize set 0029-0200 1/4" drill 135deg HSS LOC 2-3/4" OAL 4" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  | 6.35 |
+| Accusize set 0029-0200 17/64" drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4717 | 235.8 | 9.28 | 0.05 |  |  |  |  |  | 6.747 |
+| Accusize set 0029-0200 9/32" drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 4455 | 222.7 | 8.77 | 0.05 |  |  |  |  |  | 7.144 |
+| Accusize set 0029-0200 19/64" drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 4221 | 211.0 | 8.31 | 0.05 |  |  |  |  |  | 7.541 |
+| Accusize set 0029-0200 5/16" drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  | 7.938 |
+| Accusize set 0029-0200 21/64" drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 3819 | 190.9 | 7.52 | 0.05 |  |  |  |  |  | 8.334 |
+| Accusize set 0029-0200 11/32" drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 3645 | 182.2 | 7.17 | 0.05 |  |  |  |  |  | 8.731 |
+| Accusize set 0029-0200 23/64" drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 3487 | 174.3 | 6.86 | 0.05 |  |  |  |  |  | 9.128 |
+| Accusize set 0029-0200 3/8" drill 135deg HSS LOC 3-5/8" OAL 5" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  | 9.525 |
+| Accusize set 0029-0200 25/64" drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 3208 | 160.4 | 6.31 | 0.05 |  |  |  |  |  | 9.922 |
+| Accusize set 0029-0200 13/32" drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 3084 | 154.2 | 6.07 | 0.05 |  |  |  |  |  | 10.319 |
+| Accusize set 0029-0200 27/64" drill 135deg HSS LOC 3-15/16" OAL 5-3/8" | 2970 | 148.5 | 5.85 | 0.05 |  |  |  |  |  | 10.716 |
+| Accusize set 0029-0200 7/16" drill 135deg HSS LOC 4-1/16" OAL 5-1/2" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  | 11.113 |
+| Accusize set 0029-0200 29/64" drill 135deg HSS LOC 4-3/16" OAL 5-5/8" | 2765 | 138.2 | 5.44 | 0.05 |  |  |  |  |  | 11.509 |
+| Accusize set 0029-0200 15/32" drill 135deg HSS LOC 4-5/16" OAL 5-3/4" | 2673 | 133.6 | 5.26 | 0.05 |  |  |  |  |  | 11.906 |
+| Accusize set 0029-0200 31/64" drill 135deg HSS LOC 4-3/8" OAL 5-7/8" | 2587 | 181.0 | 7.13 | 0.07 |  |  |  |  |  | 12.303 |
+| Accusize set 0029-0200 1/2" drill 135deg HSS LOC 4-1/2" OAL 6" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 1/16" drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.794 |
+| Accusize set 0422-0003 5/64" drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.992 |
+| Accusize set 0422-0003 3/32" drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.191 |
+| Accusize set 0422-0003 7/64" drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.389 |
+| Accusize set 0422-0003 1/8" drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  | 3.175 |
+| Accusize set 0422-0003 9/64" drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8911 | 222.7 | 8.77 | 0.025 |  |  |  |  |  | 3.572 |
+| Accusize set 0422-0003 5/32" drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 8020 | 200.5 | 7.89 | 0.025 |  |  |  |  |  | 3.969 |
+| Accusize set 0422-0003 11/64" drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 7291 | 182.2 | 7.17 | 0.025 |  |  |  |  |  | 4.366 |
+| Accusize set 0422-0003 3/16" drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  | 4.763 |
+| Accusize set 0422-0003 13/64" drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 6169 | 154.2 | 6.07 | 0.025 |  |  |  |  |  | 5.159 |
+| Accusize set 0422-0003 7/32" drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5728 | 143.2 | 5.64 | 0.025 |  |  |  |  |  | 5.556 |
+| Accusize set 0422-0003 15/64" drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5346 | 133.6 | 5.26 | 0.025 |  |  |  |  |  | 5.953 |
+| Accusize set 0422-0003 1/4" drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  | 6.35 |
+| Accusize set 0422-0003 17/64" drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4717 | 235.8 | 9.28 | 0.05 |  |  |  |  |  | 6.747 |
+| Accusize set 0422-0003 9/32" drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 4455 | 222.7 | 8.77 | 0.05 |  |  |  |  |  | 7.144 |
+| Accusize set 0422-0003 19/64" drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 4221 | 211.0 | 8.31 | 0.05 |  |  |  |  |  | 7.541 |
+| Accusize set 0422-0003 5/16" drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  | 7.938 |
+| Accusize set 0422-0003 21/64" drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 3819 | 190.9 | 7.52 | 0.05 |  |  |  |  |  | 8.334 |
+| Accusize set 0422-0003 11/32" drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 3645 | 182.2 | 7.17 | 0.05 |  |  |  |  |  | 8.731 |
+| Accusize set 0422-0003 23/64" drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 3487 | 174.3 | 6.86 | 0.05 |  |  |  |  |  | 9.128 |
+| Accusize set 0422-0003 3/8" drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  | 9.525 |
+| Accusize set 0422-0003 25/64" drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 3208 | 160.4 | 6.31 | 0.05 |  |  |  |  |  | 9.922 |
+| Accusize set 0422-0003 13/32" drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 3084 | 154.2 | 6.07 | 0.05 |  |  |  |  |  | 10.319 |
+| Accusize set 0422-0003 27/64" drill 118deg HSS TiN LOC 3-15/16" OAL 5-3/8" | 2970 | 148.5 | 5.85 | 0.05 |  |  |  |  |  | 10.716 |
+| Accusize set 0422-0003 7/16" drill 118deg HSS TiN LOC 4-1/16" OAL 5-1/2" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  | 11.113 |
+| Accusize set 0422-0003 29/64" drill 118deg HSS TiN LOC 4-3/16" OAL 5-5/8" | 2765 | 138.2 | 5.44 | 0.05 |  |  |  |  |  | 11.509 |
+| Accusize set 0422-0003 15/32" drill 118deg HSS TiN LOC 4-5/16" OAL 5-3/4" | 2673 | 133.6 | 5.26 | 0.05 |  |  |  |  |  | 11.906 |
+| Accusize set 0422-0003 31/64" drill 118deg HSS TiN LOC 4-3/8" OAL 5-7/8" | 2587 | 181.0 | 7.13 | 0.07 |  |  |  |  |  | 12.303 |
+| Accusize set 0422-0003 1/2" drill 118deg HSS TiN LOC 4-1/2" OAL 6" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  | 12.7 |
+| Accusize set 0422-0003 #1 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5496 | 137.4 | 5.41 | 0.025 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-0003 #2 drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5670 | 141.7 | 5.58 | 0.025 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-0003 #3 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 5883 | 147.0 | 5.79 | 0.025 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-0003 #4 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 5996 | 149.9 | 5.9 | 0.025 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-0003 #5 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 6098 | 152.4 | 6.0 | 0.025 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-0003 #6 drill 118deg HSS TiN LOC 2-7/16" OAL 3-5/8" | 6143 | 153.5 | 6.04 | 0.025 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-0003 #7 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6234 | 155.8 | 6.13 | 0.025 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-0003 #8 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6297 | 157.4 | 6.2 | 0.025 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-0003 #9 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6393 | 159.8 | 6.29 | 0.025 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-0003 #10 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6476 | 161.9 | 6.37 | 0.025 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-0003 #11 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6561 | 164.0 | 6.46 | 0.025 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-0003 #12 drill 118deg HSS TiN LOC 2-5/16" OAL 3-1/2" | 6630 | 165.7 | 6.52 | 0.025 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-0003 #13 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 6773 | 169.3 | 6.67 | 0.025 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-0003 #14 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 6885 | 172.1 | 6.78 | 0.025 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-0003 #15 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 6962 | 174.0 | 6.85 | 0.025 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-0003 #16 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 7080 | 177.0 | 6.97 | 0.025 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-0003 #17 drill 118deg HSS TiN LOC 2-1/8" OAL 3-1/4" | 7243 | 181.0 | 7.13 | 0.025 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-0003 #18 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7393 | 184.8 | 7.28 | 0.025 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-0003 #19 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7549 | 188.7 | 7.43 | 0.025 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-0003 #20 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7783 | 194.5 | 7.66 | 0.025 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-0003 #21 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7881 | 197.0 | 7.76 | 0.025 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-0003 #22 drill 118deg HSS TiN LOC 2" OAL 3-1/8" | 7982 | 199.5 | 7.85 | 0.025 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-0003 #23 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8137 | 203.4 | 8.01 | 0.025 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-0003 #24 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8244 | 206.1 | 8.11 | 0.025 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-0003 #25 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8382 | 209.5 | 8.25 | 0.025 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-0003 #26 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8525 | 213.1 | 8.39 | 0.025 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-0003 #27 drill 118deg HSS TiN LOC 1-3/4" OAL 2-7/8" | 8702 | 217.5 | 8.56 | 0.025 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-0003 #28 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 8919 | 222.9 | 8.78 | 0.025 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-0003 #29 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 9214 | 230.3 | 9.07 | 0.025 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-0003 #30 drill 118deg HSS TiN LOC 1-5/8" OAL 2-3/4" | 9752 | 243.8 | 9.6 | 0.025 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-0003 #31 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-0003 #32 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-0003 #33 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-0003 #34 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-0003 #35 drill 118deg HSS TiN LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-0003 #36 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-0003 #37 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-0003 #38 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-0003 #39 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-0003 #40 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-0003 #41 drill 118deg HSS TiN LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-0003 #42 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-0003 #43 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-0003 #44 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-0003 #45 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-0003 #46 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-0003 #47 drill 118deg HSS TiN LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-0003 #48 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-0003 #49 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-0003 #50 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-0003 #51 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-0003 #52 drill 118deg HSS TiN LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-0003 #53 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-0003 #54 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-0003 #55 drill 118deg HSS TiN LOC 3/4" OAL 1-3/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-0003 #56 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-0003 #57 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-0003 #58 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-0003 #59 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-0003 #60 drill 118deg HSS TiN LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-0003 A drill 118deg HSS TiN LOC 2-1/2" OAL 3-3/4" | 5355 | 133.8 | 5.27 | 0.025 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-0003 B drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5265 | 263.2 | 10.36 | 0.05 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-0003 C drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5178 | 258.9 | 10.19 | 0.05 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-0003 D drill 118deg HSS TiN LOC 2-5/8" OAL 3-7/8" | 5094 | 254.7 | 10.03 | 0.05 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-0003 F drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 4876 | 243.8 | 9.6 | 0.05 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-0003 G drill 118deg HSS TiN LOC 2-3/4" OAL 4" | 4801 | 240.0 | 9.45 | 0.05 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-0003 H drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4711 | 235.5 | 9.27 | 0.05 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-0003 I drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4607 | 230.3 | 9.07 | 0.05 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-0003 J drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4524 | 226.2 | 8.91 | 0.05 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-0003 K drill 118deg HSS TiN LOC 2-7/8" OAL 4-1/8" | 4459 | 222.9 | 8.78 | 0.05 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-0003 L drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 4321 | 216.0 | 8.5 | 0.05 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-0003 M drill 118deg HSS TiN LOC 2-15/16" OAL 4-1/4" | 4248 | 212.4 | 8.36 | 0.05 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-0003 N drill 118deg HSS TiN LOC 3-1/16" OAL 4-3/8" | 4149 | 207.4 | 8.17 | 0.05 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-0003 O drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 3965 | 198.2 | 7.8 | 0.05 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-0003 P drill 118deg HSS TiN LOC 3-3/16" OAL 4-1/2" | 3879 | 193.9 | 7.63 | 0.05 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-0003 Q drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 3774 | 188.7 | 7.43 | 0.05 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-0003 R drill 118deg HSS TiN LOC 3-5/16" OAL 4-5/8" | 3696 | 184.8 | 7.28 | 0.05 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-0003 S drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 3601 | 180.0 | 7.09 | 0.05 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-0003 T drill 118deg HSS TiN LOC 3-7/16" OAL 4-3/4" | 3500 | 175.0 | 6.89 | 0.05 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-0003 U drill 118deg HSS TiN LOC 3-1/2" OAL 4-7/8" | 3405 | 170.2 | 6.7 | 0.05 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-0003 V drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 3324 | 166.2 | 6.54 | 0.05 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-0003 W drill 118deg HSS TiN LOC 3-5/8" OAL 5" | 3246 | 162.3 | 6.39 | 0.05 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-0003 X drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 3156 | 157.8 | 6.21 | 0.05 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-0003 Y drill 118deg HSS TiN LOC 3-3/4" OAL 5-1/8" | 3101 | 155.0 | 6.1 | 0.05 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-0003 Z drill 118deg HSS TiN LOC 3-7/8" OAL 5-1/4" | 3034 | 151.7 | 5.97 | 0.05 |  |  |  |  |  | 10.49 |
+| Accusize set 1011-0004 R1/2" corner rounding HSS cutter 1-1/2" shank 3/4" OAL 3-7/8" | 835 | 75.1 | 2.96 | 0.09 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R9/16" corner rounding HSS cutter 1-5/16" shank 3/4" OAL 4" | 954 | 85.8 | 3.38 | 0.09 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R5/8" corner rounding HSS cutter 1-15/16" shank 3/4" OAL 4" | 646 | 58.1 | 2.29 | 0.09 |  |  |  |  |  |  |
+| Accusize set 1011-0004 R3/4" corner rounding HSS cutter 2-1/4" shank 3/4" OAL 4-1/8" | 556 | 50.0 | 1.97 | 0.09 |  |  |  |  |  |  |
+| Accusize set 1810-0100 3/16" 2FL end mill HSS TiN LOC 7/16" OAL 2-5/16" | 6683 | 334.1 | 13.15 | 0.025 | 2.381 | 0.476 | 7.144 | 0.381 | 11.113 |  |
+| Accusize set 1810-0100 1/4" 2FL end mill HSS TiN LOC 1/2" OAL 2-5/16" | 5012 | 501.2 | 19.73 | 0.05 | 3.175 | 0.635 | 9.525 | 0.508 | 12.7 |  |
+| Accusize set 1810-0100 5/16" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 4010 | 401.0 | 15.79 | 0.05 | 3.969 | 0.794 | 11.906 | 0.635 | 14.287 |  |
+| Accusize set 1810-0100 3/8" 2FL end mill HSS TiN LOC 9/16" OAL 2-5/16" | 3341 | 334.1 | 13.15 | 0.05 | 4.763 | 0.953 | 14.287 | 0.762 | 14.287 |  |
+| Accusize set 1810-0100 7/16" 2FL end mill HSS TiN LOC 13/16" OAL 2-1/2" | 2864 | 286.4 | 11.28 | 0.05 | 5.556 | 1.111 | 16.669 | 0.889 | 20.637 |  |
+| Accusize set 1810-0100 1/2" 2FL end mill HSS TiN LOC 1" OAL 3" | 2506 | 350.8 | 13.81 | 0.07 | 6.35 | 1.27 | 19.05 | 1.016 | 25.4 |  |
+| Accusize set 1810-0100 9/16" 2FL end mill HSS TiN LOC 1-1/8" OAL 3-1/8" | 2227 | 311.7 | 12.27 | 0.07 | 7.144 | 1.429 | 21.431 | 1.143 | 28.575 |  |
+| Accusize set 1810-0100 5/8" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 2005 | 280.7 | 11.05 | 0.07 | 7.938 | 1.588 | 23.812 | 1.27 | 33.337 |  |
+| Accusize set 1810-0100 11/16" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-7/16" | 1822 | 255.0 | 10.04 | 0.07 | 8.731 | 1.746 | 26.194 | 1.397 | 33.337 |  |
+| Accusize set 1810-0100 3/4" 2FL end mill HSS TiN LOC 1-5/16" OAL 3-9/16" | 1670 | 233.8 | 9.2 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 33.337 |  |
+| Accusize set 1810-0100 7/16" 4FL end mill HSS TiN LOC 1" OAL 2-11/16" | 2864 | 572.8 | 22.55 | 0.05 | 5.556 | 1.111 | 16.669 | 0.889 | 25.4 |  |
+| Accusize set 1810-0100 3/4" 4FL end mill HSS TiN LOC 1-5/8" OAL 3-3/8" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 3/4" 4FL end mill HSS LOC 1-5/8" OAL 3-7/8" | 1670 | 467.6 | 18.41 | 0.07 | 9.525 | 1.905 | 28.575 | 1.524 | 41.275 |  |
+| Accusize set 1822-0206 7/8" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 1432 | 515.5 | 20.3 | 0.09 | 11.113 | 2.223 | 33.338 | 1.778 | 47.625 |  |
+| Accusize set 1822-0206 1" 4FL end mill HSS LOC 1-7/8" OAL 4-1/8" | 1253 | 451.0 | 17.76 | 0.09 | 12.7 | 2.54 | 38.1 | 2.032 | 47.625 |  |
+| Accusize set 1822-0206 1-1/8" 6FL end mill HSS LOC 2" OAL 4-1/4" | 1113 | 601.0 | 23.66 | 0.09 | 14.287 | 2.857 | 42.862 | 2.286 | 50.8 |  |
+| Accusize set 1822-0206 1-1/4" 6FL end mill HSS LOC 2" OAL 4-1/4" | 1002 | 541.0 | 21.3 | 0.09 | 15.875 | 3.175 | 47.625 | 2.54 | 50.8 |  |
+| Accusize set 1822-0206 1-1/2" 6FL end mill HSS LOC 2" OAL 4-1/4" | 835 | 450.9 | 17.75 | 0.09 | 19.05 | 3.81 | 50.8 | 3.048 | 50.8 |  |
+| Accusize set 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize set 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize set 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 81.9 | 3.22 | 0.09 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/8" x 3/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1/2" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 3/4" x 5/16" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize set 4400-6206 60deg dovetail 1-3/8" x 9/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 81.9 | 3.22 | 0.09 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.1 1/8" x 3/64" 60deg HSS OAL 4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.2 3/16" x 5/64" 60deg HSS OAL 4" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.3 1/4" x 7/64" 60deg HSS OAL 4" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.4 5/16" x 1/8" 60deg HSS OAL 4" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  |  |
+| Accusize set 3560-1001 center drill No.5 7/16" x 3/16" 60deg HSS OAL 4" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.1 1/8" x 3/64" 60deg HSS OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.2 3/16" x 5/64" 60deg HSS OAL 1-7/8" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.3 1/4" x 7/64" 60deg HSS OAL 2" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.4 5/16" x 1/8" 60deg HSS OAL 2-1/8" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  |  |
+| Accusize set 0556-5500 center drill No.5 7/16" x 3/16" 60deg HSS OAL 2-3/4" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.1 1/8" x 3/64" 60deg HSS TiAlN OAL 1-1/4" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.2 3/16" x 5/64" 60deg HSS TiAlN OAL 1-7/8" | 6683 | 167.0 | 6.57 | 0.025 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.3 1/4" x 7/64" 60deg HSS TiAlN OAL 2" | 5012 | 250.6 | 9.87 | 0.05 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.4 5/16" x 1/8" 60deg HSS TiAlN OAL 2-1/8" | 4010 | 200.5 | 7.89 | 0.05 |  |  |  |  |  |  |
+| Accusize set 3500-6001 center drill No.5 7/16" x 3/16" 60deg HSS TiAlN OAL 2-3/4" | 2864 | 143.2 | 5.64 | 0.05 |  |  |  |  |  |  |
+| Accusize set H516-6502 9/16" drill 118deg HSS LOC 3" OAL 6" | 2227 | 155.8 | 6.13 | 0.07 |  |  |  |  |  | 14.287 |
+| Accusize set H516-6502 5/8" drill 118deg HSS LOC 3" OAL 6" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  | 15.875 |
+| Accusize set H516-6502 11/16" drill 118deg HSS LOC 3" OAL 6" | 1822 | 127.5 | 5.02 | 0.07 |  |  |  |  |  | 17.462 |
+| Accusize set H516-6502 3/4" drill 118deg HSS LOC 3" OAL 6" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  | 19.05 |
+| Accusize set H516-6502 13/16" drill 118deg HSS LOC 3" OAL 6" | 1542 | 138.7 | 5.46 | 0.09 |  |  |  |  |  | 20.637 |
+| Accusize set H516-6502 7/8" drill 118deg HSS LOC 3" OAL 6" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  | 22.225 |
+| Accusize set H516-6502 15/16" drill 118deg HSS LOC 3" OAL 6" | 1336 | 120.2 | 4.73 | 0.09 |  |  |  |  |  | 23.812 |
+| Accusize set H516-6502 1" drill 118deg HSS LOC 3" OAL 6" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  | 25.4 |
+| Accusize set H516-6506 33/64" drill 118deg HSS LOC 3" OAL 6" | 2430 | 170.1 | 6.7 | 0.07 |  |  |  |  |  | 13.097 |
+| Accusize set H516-6506 17/32" drill 118deg HSS LOC 3" OAL 6" | 2358 | 165.0 | 6.5 | 0.07 |  |  |  |  |  | 13.494 |
+| Accusize set H516-6506 35/64" drill 118deg HSS LOC 3" OAL 6" | 2291 | 160.3 | 6.31 | 0.07 |  |  |  |  |  | 13.891 |
+| Accusize set H516-6506 37/64" drill 118deg HSS LOC 3" OAL 6" | 2167 | 151.6 | 5.97 | 0.07 |  |  |  |  |  | 14.684 |
+| Accusize set H516-6506 19/32" drill 118deg HSS LOC 3" OAL 6" | 2110 | 147.7 | 5.81 | 0.07 |  |  |  |  |  | 15.081 |
+| Accusize set H516-6506 39/64" drill 118deg HSS LOC 3" OAL 6" | 2056 | 143.9 | 5.67 | 0.07 |  |  |  |  |  | 15.478 |
+| Accusize set H516-6506 41/64" drill 118deg HSS LOC 3" OAL 6" | 1956 | 136.9 | 5.39 | 0.07 |  |  |  |  |  | 16.272 |
+| Accusize set H516-6506 21/32" drill 118deg HSS LOC 3" OAL 6" | 1909 | 133.6 | 5.26 | 0.07 |  |  |  |  |  | 16.669 |
+| Accusize set H516-6506 43/64" drill 118deg HSS LOC 3" OAL 6" | 1865 | 130.5 | 5.14 | 0.07 |  |  |  |  |  | 17.066 |
+| Accusize set H516-6506 45/64" drill 118deg HSS LOC 3" OAL 6" | 1782 | 124.7 | 4.91 | 0.07 |  |  |  |  |  | 17.859 |
+| Accusize set H516-6506 23/32" drill 118deg HSS LOC 3" OAL 6" | 1743 | 122.0 | 4.8 | 0.07 |  |  |  |  |  | 18.256 |
+| Accusize set H516-6506 47/64" drill 118deg HSS LOC 3" OAL 6" | 1706 | 119.4 | 4.7 | 0.07 |  |  |  |  |  | 18.653 |
+| Accusize set H516-6506 49/64" drill 118deg HSS LOC 3" OAL 6" | 1636 | 114.5 | 4.51 | 0.07 |  |  |  |  |  | 19.447 |
+| Accusize set H516-6506 25/32" drill 118deg HSS LOC 3" OAL 6" | 1604 | 112.2 | 4.42 | 0.07 |  |  |  |  |  | 19.844 |
+| Accusize set H516-6506 51/64" drill 118deg HSS LOC 3" OAL 6" | 1572 | 141.4 | 5.57 | 0.09 |  |  |  |  |  | 20.241 |
+| Accusize set H516-6506 53/64" drill 118deg HSS LOC 3" OAL 6" | 1513 | 136.1 | 5.36 | 0.09 |  |  |  |  |  | 21.034 |
+| Accusize set H516-6506 27/32" drill 118deg HSS LOC 3" OAL 6" | 1485 | 133.6 | 5.26 | 0.09 |  |  |  |  |  | 21.431 |
+| Accusize set H516-6506 55/64" drill 118deg HSS LOC 3" OAL 6" | 1458 | 131.2 | 5.17 | 0.09 |  |  |  |  |  | 21.828 |
+| Accusize set H516-6506 57/64" drill 118deg HSS LOC 3" OAL 6" | 1407 | 126.6 | 4.98 | 0.09 |  |  |  |  |  | 22.622 |
+| Accusize set H516-6506 29/32" drill 118deg HSS LOC 3" OAL 6" | 1382 | 124.3 | 4.89 | 0.09 |  |  |  |  |  | 23.019 |
+| Accusize set H516-6506 59/64" drill 118deg HSS LOC 3" OAL 6" | 1359 | 122.3 | 4.81 | 0.09 |  |  |  |  |  | 23.416 |
+| Accusize set H516-6506 61/64" drill 118deg HSS LOC 3" OAL 6" | 1314 | 118.2 | 4.65 | 0.09 |  |  |  |  |  | 24.209 |
+| Accusize set H516-6506 31/32" drill 118deg HSS LOC 3" OAL 6" | 1293 | 116.3 | 4.58 | 0.09 |  |  |  |  |  | 24.606 |
+| Accusize set H516-6506 63/64" drill 118deg HSS LOC 3" OAL 6" | 1273 | 114.5 | 4.51 | 0.09 |  |  |  |  |  | 25.003 |
+| Accusize set 0522-1808 3/8" car reamer HSS flute 2-3/4" OAL 4-5/8" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
+| Accusize set 0522-1808 1/2" car reamer HSS flute 4" OAL 5-7/8" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
+| Accusize set 0522-1808 9/16" car reamer HSS flute 4-3/8" OAL 6-1/4" | 2227 | 155.8 | 6.13 | 0.07 |  |  |  |  |  |  |
+| Accusize set 0522-1808 5/8" car reamer HSS flute 4-1/2" OAL 6-3/8" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
+| Accusize set 0522-1808 3/4" car reamer HSS flute 5" OAL 6-7/8" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
+| Accusize set 0422-1003 #1 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5496 | 137.4 | 5.41 | 0.025 |  |  |  |  |  | 5.791 |
+| Accusize set 0422-1003 #2 drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5670 | 141.7 | 5.58 | 0.025 |  |  |  |  |  | 5.613 |
+| Accusize set 0422-1003 #3 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 5883 | 147.0 | 5.79 | 0.025 |  |  |  |  |  | 5.41 |
+| Accusize set 0422-1003 #4 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 5996 | 149.9 | 5.9 | 0.025 |  |  |  |  |  | 5.309 |
+| Accusize set 0422-1003 #5 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 6098 | 152.4 | 6.0 | 0.025 |  |  |  |  |  | 5.22 |
+| Accusize set 0422-1003 #6 drill 135deg HSS LOC 2-7/16" OAL 3-5/8" | 6143 | 153.5 | 6.04 | 0.025 |  |  |  |  |  | 5.182 |
+| Accusize set 0422-1003 #7 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6234 | 155.8 | 6.13 | 0.025 |  |  |  |  |  | 5.105 |
+| Accusize set 0422-1003 #8 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6297 | 157.4 | 6.2 | 0.025 |  |  |  |  |  | 5.055 |
+| Accusize set 0422-1003 #9 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6393 | 159.8 | 6.29 | 0.025 |  |  |  |  |  | 4.978 |
+| Accusize set 0422-1003 #10 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6476 | 161.9 | 6.37 | 0.025 |  |  |  |  |  | 4.915 |
+| Accusize set 0422-1003 #11 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6561 | 164.0 | 6.46 | 0.025 |  |  |  |  |  | 4.851 |
+| Accusize set 0422-1003 #12 drill 135deg HSS LOC 2-5/16" OAL 3-1/2" | 6630 | 165.7 | 6.52 | 0.025 |  |  |  |  |  | 4.801 |
+| Accusize set 0422-1003 #13 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 6773 | 169.3 | 6.67 | 0.025 |  |  |  |  |  | 4.699 |
+| Accusize set 0422-1003 #14 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 6885 | 172.1 | 6.78 | 0.025 |  |  |  |  |  | 4.623 |
+| Accusize set 0422-1003 #15 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 6962 | 174.0 | 6.85 | 0.025 |  |  |  |  |  | 4.572 |
+| Accusize set 0422-1003 #16 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 7080 | 177.0 | 6.97 | 0.025 |  |  |  |  |  | 4.496 |
+| Accusize set 0422-1003 #17 drill 135deg HSS LOC 2-1/8" OAL 3-1/4" | 7243 | 181.0 | 7.13 | 0.025 |  |  |  |  |  | 4.394 |
+| Accusize set 0422-1003 #18 drill 135deg HSS LOC 2" OAL 3-1/8" | 7393 | 184.8 | 7.28 | 0.025 |  |  |  |  |  | 4.305 |
+| Accusize set 0422-1003 #19 drill 135deg HSS LOC 2" OAL 3-1/8" | 7549 | 188.7 | 7.43 | 0.025 |  |  |  |  |  | 4.216 |
+| Accusize set 0422-1003 #20 drill 135deg HSS LOC 2" OAL 3-1/8" | 7783 | 194.5 | 7.66 | 0.025 |  |  |  |  |  | 4.089 |
+| Accusize set 0422-1003 #21 drill 135deg HSS LOC 2" OAL 3-1/8" | 7881 | 197.0 | 7.76 | 0.025 |  |  |  |  |  | 4.039 |
+| Accusize set 0422-1003 #22 drill 135deg HSS LOC 2" OAL 3-1/8" | 7982 | 199.5 | 7.85 | 0.025 |  |  |  |  |  | 3.988 |
+| Accusize set 0422-1003 #23 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8137 | 203.4 | 8.01 | 0.025 |  |  |  |  |  | 3.912 |
+| Accusize set 0422-1003 #24 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8244 | 206.1 | 8.11 | 0.025 |  |  |  |  |  | 3.861 |
+| Accusize set 0422-1003 #25 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8382 | 209.5 | 8.25 | 0.025 |  |  |  |  |  | 3.797 |
+| Accusize set 0422-1003 #26 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8525 | 213.1 | 8.39 | 0.025 |  |  |  |  |  | 3.734 |
+| Accusize set 0422-1003 #27 drill 135deg HSS LOC 1-3/4" OAL 2-7/8" | 8702 | 217.5 | 8.56 | 0.025 |  |  |  |  |  | 3.658 |
+| Accusize set 0422-1003 #28 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 8919 | 222.9 | 8.78 | 0.025 |  |  |  |  |  | 3.569 |
+| Accusize set 0422-1003 #29 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 9214 | 230.3 | 9.07 | 0.025 |  |  |  |  |  | 3.454 |
+| Accusize set 0422-1003 #30 drill 135deg HSS LOC 1-5/8" OAL 2-3/4" | 9752 | 243.8 | 9.6 | 0.025 |  |  |  |  |  | 3.264 |
+| Accusize set 0422-1003 #31 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 250.0 | 9.84 | 0.025 |  |  |  |  |  | 3.048 |
+| Accusize set 0422-1003 #32 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.473 |
+| Accusize set 0422-1003 #33 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.435 |
+| Accusize set 0422-1003 #34 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.41 |
+| Accusize set 0422-1003 #35 drill 135deg HSS LOC 1-1/2" OAL 2-5/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.397 |
+| Accusize set 0422-1003 #36 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.353 |
+| Accusize set 0422-1003 #37 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.321 |
+| Accusize set 0422-1003 #38 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.289 |
+| Accusize set 0422-1003 #39 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.264 |
+| Accusize set 0422-1003 #40 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.245 |
+| Accusize set 0422-1003 #41 drill 135deg HSS LOC 1-1/4" OAL 2-1/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.219 |
+| Accusize set 0422-1003 #42 drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.187 |
+| Accusize set 0422-1003 #43 drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.13 |
+| Accusize set 0422-1003 #44 drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.092 |
+| Accusize set 0422-1003 #45 drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.041 |
+| Accusize set 0422-1003 #46 drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.029 |
+| Accusize set 0422-1003 #47 drill 135deg HSS LOC 1" OAL 2" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.997 |
+| Accusize set 0422-1003 #48 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.965 |
+| Accusize set 0422-1003 #49 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.927 |
+| Accusize set 0422-1003 #50 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.889 |
+| Accusize set 0422-1003 #51 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.851 |
+| Accusize set 0422-1003 #52 drill 135deg HSS LOC 7/8" OAL 1-7/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.806 |
+| Accusize set 0422-1003 #53 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.756 |
+| Accusize set 0422-1003 #54 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.699 |
+| Accusize set 0422-1003 #55 drill 135deg HSS LOC 3/4" OAL 1-3/4" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.66 |
+| Accusize set 0422-1003 #56 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.591 |
+| Accusize set 0422-1003 #57 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.546 |
+| Accusize set 0422-1003 #58 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.533 |
+| Accusize set 0422-1003 #59 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.521 |
+| Accusize set 0422-1003 #60 drill 135deg HSS LOC 1/2" OAL 1-3/8" | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.508 |
+| Accusize set 0422-1003 A drill 135deg HSS LOC 2-1/2" OAL 3-3/4" | 5355 | 133.8 | 5.27 | 0.025 |  |  |  |  |  | 5.944 |
+| Accusize set 0422-1003 B drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5265 | 263.2 | 10.36 | 0.05 |  |  |  |  |  | 6.045 |
+| Accusize set 0422-1003 C drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5178 | 258.9 | 10.19 | 0.05 |  |  |  |  |  | 6.147 |
+| Accusize set 0422-1003 D drill 135deg HSS LOC 2-5/8" OAL 3-7/8" | 5094 | 254.7 | 10.03 | 0.05 |  |  |  |  |  | 6.248 |
+| Accusize set 0422-1003 F drill 135deg HSS LOC 2-3/4" OAL 4" | 4876 | 243.8 | 9.6 | 0.05 |  |  |  |  |  | 6.528 |
+| Accusize set 0422-1003 G drill 135deg HSS LOC 2-3/4" OAL 4" | 4801 | 240.0 | 9.45 | 0.05 |  |  |  |  |  | 6.629 |
+| Accusize set 0422-1003 H drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4711 | 235.5 | 9.27 | 0.05 |  |  |  |  |  | 6.756 |
+| Accusize set 0422-1003 I drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4607 | 230.3 | 9.07 | 0.05 |  |  |  |  |  | 6.909 |
+| Accusize set 0422-1003 J drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4524 | 226.2 | 8.91 | 0.05 |  |  |  |  |  | 7.036 |
+| Accusize set 0422-1003 K drill 135deg HSS LOC 2-7/8" OAL 4-1/8" | 4459 | 222.9 | 8.78 | 0.05 |  |  |  |  |  | 7.137 |
+| Accusize set 0422-1003 L drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 4321 | 216.0 | 8.5 | 0.05 |  |  |  |  |  | 7.366 |
+| Accusize set 0422-1003 M drill 135deg HSS LOC 2-15/16" OAL 4-1/4" | 4248 | 212.4 | 8.36 | 0.05 |  |  |  |  |  | 7.493 |
+| Accusize set 0422-1003 N drill 135deg HSS LOC 3-1/16" OAL 4-3/8" | 4149 | 207.4 | 8.17 | 0.05 |  |  |  |  |  | 7.671 |
+| Accusize set 0422-1003 O drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 3965 | 198.2 | 7.8 | 0.05 |  |  |  |  |  | 8.026 |
+| Accusize set 0422-1003 P drill 135deg HSS LOC 3-3/16" OAL 4-1/2" | 3879 | 193.9 | 7.63 | 0.05 |  |  |  |  |  | 8.204 |
+| Accusize set 0422-1003 Q drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 3774 | 188.7 | 7.43 | 0.05 |  |  |  |  |  | 8.433 |
+| Accusize set 0422-1003 R drill 135deg HSS LOC 3-5/16" OAL 4-5/8" | 3696 | 184.8 | 7.28 | 0.05 |  |  |  |  |  | 8.611 |
+| Accusize set 0422-1003 S drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 3601 | 180.0 | 7.09 | 0.05 |  |  |  |  |  | 8.839 |
+| Accusize set 0422-1003 T drill 135deg HSS LOC 3-7/16" OAL 4-3/4" | 3500 | 175.0 | 6.89 | 0.05 |  |  |  |  |  | 9.093 |
+| Accusize set 0422-1003 U drill 135deg HSS LOC 3-1/2" OAL 4-7/8" | 3405 | 170.2 | 6.7 | 0.05 |  |  |  |  |  | 9.347 |
+| Accusize set 0422-1003 V drill 135deg HSS LOC 3-5/8" OAL 5" | 3324 | 166.2 | 6.54 | 0.05 |  |  |  |  |  | 9.576 |
+| Accusize set 0422-1003 W drill 135deg HSS LOC 3-5/8" OAL 5" | 3246 | 162.3 | 6.39 | 0.05 |  |  |  |  |  | 9.804 |
+| Accusize set 0422-1003 X drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 3156 | 157.8 | 6.21 | 0.05 |  |  |  |  |  | 10.084 |
+| Accusize set 0422-1003 Y drill 135deg HSS LOC 3-3/4" OAL 5-1/8" | 3101 | 155.0 | 6.1 | 0.05 |  |  |  |  |  | 10.262 |
+| Accusize set 0422-1003 Z drill 135deg HSS LOC 3-7/8" OAL 5-1/4" | 3034 | 151.7 | 5.97 | 0.05 |  |  |  |  |  | 10.49 |
+
+### accusize-metric - aluminum
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 4040300250 60deg countersink 25mm HSS-XE DIN 334 OAL 71mm | 1273 | 274.9 | 10.82 | 0.072 |  |  |  |  |  |  |
+| Accusize 4040300200 60deg countersink 20mm HSS-XE DIN 334 OAL 67mm | 1591 | 267.2 | 10.52 | 0.056 |  |  |  |  |  |  |
+| Accusize 4040300160 60deg countersink 16mm HSS-XE DIN 334 OAL 63mm | 1989 | 334.1 | 13.15 | 0.056 |  |  |  |  |  |  |
+| Accusize 4040300080 60deg countersink 8mm HSS-XE DIN 334 OAL 50mm | 3978 | 477.3 | 18.79 | 0.04 |  |  |  |  |  |  |
+| Accusize 201780080 82deg countersink 25.4mm HSS-XE DIN 335 OAL 67mm | 1253 | 270.6 | 10.65 | 0.072 |  |  |  |  |  |  |
+| Accusize 201780060 82deg countersink 19mm HSS-XE DIN 335 OAL 63mm | 1675 | 281.4 | 11.08 | 0.056 |  |  |  |  |  |  |
+| Accusize 201780050 82deg countersink 16mm HSS-XE DIN 335 OAL 60mm | 1989 | 334.1 | 13.15 | 0.056 |  |  |  |  |  |  |
+| Accusize 201780040 82deg countersink 12.4mm HSS-XE DIN 335 OAL 56mm | 2567 | 431.2 | 16.98 | 0.056 |  |  |  |  |  |  |
+| Accusize 201780030 82deg countersink 9.4mm HSS-XE DIN 335 OAL 50mm | 3386 | 406.3 | 16.0 | 0.04 |  |  |  |  |  |  |
+| Accusize 201780020 82deg countersink 8mm HSS-XE DIN 335 OAL 50mm | 3978 | 477.3 | 18.79 | 0.04 |  |  |  |  |  |  |
+| Accusize 201780010 82deg countersink 6.3mm HSS-XE DIN 335 OAL 45mm | 5052 | 606.2 | 23.87 | 0.04 |  |  |  |  |  |  |
+| Accusize 0003-2354 6mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 10000 | 1500.0 | 59.06 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2355 6mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 10000 | 1500.0 | 59.06 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2352 6mm 6FL ball nose carbide GMS² LOC 19mm OAL 65mm | 10000 | 1500.0 | 59.06 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2353 6mm 6FL ball nose carbide WTF LOC 19mm OAL 65mm | 10000 | 1500.0 | 59.06 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2358 8mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 9947 | 2984.1 | 117.48 | 0.05 | 4.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize 0003-2359 8mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 9947 | 2984.1 | 117.48 | 0.05 | 4.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize SPT-3M-05 M3x0.5 spiral point tap HSS thread 15.875mm OAL 49.2125mm | 500 | 250.0 | 9.84 |  |  |  |  |  |  |  |
+| Accusize SPT-4M-07 M4x0.7 spiral point tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5M-08 M5x0.8 spiral point tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize SPT-6M-10 M6x1.0 spiral point tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-10 M8x1.0 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-125 M8x1.25 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-10 M10x1.0 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-125 M10x1.25 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-150 M10x1.5 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-125 M12x1.25 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-150 M12x1.5 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-175 M12x1.75 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 875.0 | 34.45 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-125 M14x1.25 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-150 M14x1.5 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-200 M14x2.0 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 1000.0 | 39.37 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-150 M16x1.5 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-200 M16x2.0 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 500 | 1000.0 | 39.37 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-150 M18x1.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-250 M18x2.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-150 M20x1.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-250 M20x2.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-150 M22x1.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-250 M22x2.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-150 M24x1.5 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-300 M24x3.0 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 500 | 1500.0 | 59.06 |  |  |  |  |  |  |  |
+| Accusize 2012-0006 M4x0.7 spiral flute tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize 2012-0010 M5x0.8 spiral flute tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize 2012-0014 M6x1.0 spiral flute tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize 2012-0022 M8x1.25 spiral flute tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize 2012-0031 M10x1.5 spiral flute tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize set 1810-0104 3mm 2FL end mill HSS TiN LOC 5mm OAL 49mm | 10000 | 200.0 | 7.87 | 0.01 | 1.5 | 0.3 | 4.5 | 0.24 | 5.0 |  |
+| Accusize set 1810-0104 4mm 2FL end mill HSS TiN LOC 7mm OAL 51mm | 7957 | 318.2 | 12.53 | 0.02 | 2.0 | 0.4 | 6.0 | 0.32 | 7.0 |  |
+| Accusize set 1810-0104 5mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 6366 | 254.6 | 10.02 | 0.02 | 2.5 | 0.5 | 7.5 | 0.4 | 8.0 |  |
+| Accusize set 1810-0104 6mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 5305 | 212.2 | 8.35 | 0.02 | 3.0 | 0.6 | 8.0 | 0.48 | 8.0 |  |
+| Accusize set 1810-0104 8mm 2FL end mill HSS TiN LOC 11mm OAL 61mm | 3978 | 318.2 | 12.53 | 0.04 | 4.0 | 0.8 | 11.0 | 0.64 | 11.0 |  |
+| Accusize set 1810-0104 10mm 2FL end mill HSS TiN LOC 13mm OAL 63mm | 3183 | 254.6 | 10.02 | 0.04 | 5.0 | 1.0 | 13.0 | 0.8 | 13.0 |  |
+| Accusize set 1810-0104 12mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 2652 | 212.1 | 8.35 | 0.04 | 6.0 | 1.2 | 16.0 | 0.96 | 16.0 |  |
+| Accusize set 1810-0104 14mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 2273 | 254.5 | 10.02 | 0.056 | 7.0 | 1.4 | 16.0 | 1.12 | 16.0 |  |
+| Accusize set 1810-0104 18mm 2FL end mill HSS TiN LOC 19mm OAL 79mm | 1768 | 198.0 | 7.8 | 0.056 | 9.0 | 1.8 | 19.0 | 1.44 | 19.0 |  |
+| Accusize set 1810-0104 20mm 2FL end mill HSS TiN LOC 22mm OAL 88mm | 1591 | 178.1 | 7.01 | 0.056 | 10.0 | 2.0 | 22.0 | 1.6 | 22.0 |  |
+| Accusize set 1810-0104 3mm 4FL end mill HSS TiN LOC 8mm OAL 52mm | 10000 | 400.0 | 15.75 | 0.01 | 1.5 | 0.3 | 4.5 | 0.24 | 8.0 |  |
+| Accusize set 1810-0104 4mm 4FL end mill HSS TiN LOC 11mm OAL 55mm | 7957 | 636.5 | 25.06 | 0.02 | 2.0 | 0.4 | 6.0 | 0.32 | 11.0 |  |
+| Accusize set 1810-0104 5mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 6366 | 509.2 | 20.05 | 0.02 | 2.5 | 0.5 | 7.5 | 0.4 | 13.0 |  |
+| Accusize set 1810-0104 6mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 5305 | 424.4 | 16.71 | 0.02 | 3.0 | 0.6 | 9.0 | 0.48 | 13.0 |  |
+| Accusize set 1810-0104 8mm 4FL end mill HSS TiN LOC 19mm OAL 69mm | 3978 | 636.4 | 25.06 | 0.04 | 4.0 | 0.8 | 12.0 | 0.64 | 19.0 |  |
+| Accusize set 1810-0104 10mm 4FL end mill HSS TiN LOC 22mm OAL 72mm | 3183 | 509.2 | 20.05 | 0.04 | 5.0 | 1.0 | 15.0 | 0.8 | 22.0 |  |
+| Accusize set 1810-0104 12mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 2652 | 424.3 | 16.7 | 0.04 | 6.0 | 1.2 | 18.0 | 0.96 | 26.0 |  |
+| Accusize set 1810-0104 14mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 2273 | 509.1 | 20.04 | 0.056 | 7.0 | 1.4 | 21.0 | 1.12 | 26.0 |  |
+| Accusize set 1810-0104 18mm 4FL end mill HSS TiN LOC 32mm OAL 92mm | 1768 | 396.0 | 15.59 | 0.056 | 9.0 | 1.8 | 27.0 | 1.44 | 32.0 |  |
+| Accusize set 1810-0104 20mm 4FL end mill HSS TiN LOC 38mm OAL 104mm | 1591 | 356.3 | 14.03 | 0.056 | 10.0 | 2.0 | 30.0 | 1.6 | 38.0 |  |
+| Accusize set 3110-1119 1mm drill 135deg HSS LOC 12mm OAL 34mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.5 |
+| Accusize set 3110-1119 1.5mm drill 135deg HSS LOC 18mm OAL 40mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.75 |
+| Accusize set 3110-1119 2mm drill 135deg HSS LOC 24mm OAL 49mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.0 |
+| Accusize set 3110-1119 2.5mm drill 135deg HSS LOC 30mm OAL 57mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 1.25 |
+| Accusize set 3110-1119 3mm drill 135deg HSS LOC 33mm OAL 61mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 3.0 |
+| Accusize set 3110-1119 3.5mm drill 135deg HSS LOC 39mm OAL 70mm | 9094 | 181.8 | 7.16 | 0.02 |  |  |  |  |  | 3.5 |
+| Accusize set 3110-1119 4mm drill 135deg HSS LOC 43mm OAL 75mm | 7957 | 159.1 | 6.26 | 0.02 |  |  |  |  |  | 4.0 |
+| Accusize set 3110-1119 4.5mm drill 135deg HSS LOC 47mm OAL 80mm | 7073 | 141.4 | 5.57 | 0.02 |  |  |  |  |  | 4.5 |
+| Accusize set 3110-1119 5mm drill 135deg HSS LOC 52mm OAL 86mm | 6366 | 127.3 | 5.01 | 0.02 |  |  |  |  |  | 5.0 |
+| Accusize set 3110-1119 5.5mm drill 135deg HSS LOC 57mm OAL 93mm | 5787 | 115.7 | 4.56 | 0.02 |  |  |  |  |  | 5.5 |
+| Accusize set 3110-1119 6mm drill 135deg HSS LOC 57mm OAL 93mm | 5305 | 106.1 | 4.18 | 0.02 |  |  |  |  |  | 6.0 |
+| Accusize set 3110-1119 6.5mm drill 135deg HSS LOC 63mm OAL 101mm | 4897 | 195.8 | 7.71 | 0.04 |  |  |  |  |  | 6.5 |
+| Accusize set 3110-1119 7mm drill 135deg HSS LOC 69mm OAL 109mm | 4547 | 181.8 | 7.16 | 0.04 |  |  |  |  |  | 7.0 |
+| Accusize set 3110-1119 7.5mm drill 135deg HSS LOC 69mm OAL 109mm | 4244 | 169.7 | 6.68 | 0.04 |  |  |  |  |  | 7.5 |
+| Accusize set 3110-1119 8mm drill 135deg HSS LOC 75mm OAL 117mm | 3978 | 159.1 | 6.26 | 0.04 |  |  |  |  |  | 8.0 |
+| Accusize set 3110-1119 8.5mm drill 135deg HSS LOC 75mm OAL 117mm | 3744 | 149.7 | 5.89 | 0.04 |  |  |  |  |  | 8.5 |
+| Accusize set 3110-1119 9mm drill 135deg HSS LOC 81mm OAL 125mm | 3536 | 141.4 | 5.57 | 0.04 |  |  |  |  |  | 9.0 |
+| Accusize set 3110-1119 9.5mm drill 135deg HSS LOC 81mm OAL 125mm | 3350 | 134.0 | 5.28 | 0.04 |  |  |  |  |  | 9.5 |
+| Accusize set 3110-1119 10mm drill 135deg HSS LOC 87mm OAL 133mm | 3183 | 127.3 | 5.01 | 0.04 |  |  |  |  |  | 10.0 |
+
+### accusize-metric - mild steel
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 4040300250 60deg countersink 25mm HSS-XE DIN 334 OAL 71mm | 254 | 41.1 | 1.62 | 0.054 |  |  |  |  |  |  |
+| Accusize 4040300200 60deg countersink 20mm HSS-XE DIN 334 OAL 67mm | 318 | 40.0 | 1.57 | 0.042 |  |  |  |  |  |  |
+| Accusize 4040300160 60deg countersink 16mm HSS-XE DIN 334 OAL 63mm | 397 | 50.0 | 1.97 | 0.042 |  |  |  |  |  |  |
+| Accusize 4040300080 60deg countersink 8mm HSS-XE DIN 334 OAL 50mm | 795 | 71.5 | 2.81 | 0.03 |  |  |  |  |  |  |
+| Accusize 201780080 82deg countersink 25.4mm HSS-XE DIN 335 OAL 67mm | 250 | 40.5 | 1.59 | 0.054 |  |  |  |  |  |  |
+| Accusize 201780060 82deg countersink 19mm HSS-XE DIN 335 OAL 63mm | 335 | 42.2 | 1.66 | 0.042 |  |  |  |  |  |  |
+| Accusize 201780050 82deg countersink 16mm HSS-XE DIN 335 OAL 60mm | 397 | 50.0 | 1.97 | 0.042 |  |  |  |  |  |  |
+| Accusize 201780040 82deg countersink 12.4mm HSS-XE DIN 335 OAL 56mm | 513 | 64.6 | 2.54 | 0.042 |  |  |  |  |  |  |
+| Accusize 201780030 82deg countersink 9.4mm HSS-XE DIN 335 OAL 50mm | 677 | 60.9 | 2.4 | 0.03 |  |  |  |  |  |  |
+| Accusize 201780020 82deg countersink 8mm HSS-XE DIN 335 OAL 50mm | 795 | 71.5 | 2.81 | 0.03 |  |  |  |  |  |  |
+| Accusize 201780010 82deg countersink 6.3mm HSS-XE DIN 335 OAL 45mm | 1010 | 90.8 | 3.57 | 0.03 |  |  |  |  |  |  |
+| Accusize 0003-2354 6mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 6366 | 763.9 | 30.07 | 0.02 | 1.5 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2355 6mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 6366 | 763.9 | 30.07 | 0.02 | 1.5 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2352 6mm 6FL ball nose carbide GMS² LOC 19mm OAL 65mm | 6366 | 763.9 | 30.07 | 0.02 | 1.5 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2353 6mm 6FL ball nose carbide WTF LOC 19mm OAL 65mm | 6366 | 763.9 | 30.07 | 0.02 | 1.5 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2358 8mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 4774 | 1145.7 | 45.11 | 0.04 | 2.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize 0003-2359 8mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 4774 | 1145.7 | 45.11 | 0.04 | 2.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize SPT-3M-05 M3x0.5 spiral point tap HSS thread 15.875mm OAL 49.2125mm | 500 | 250.0 | 9.84 |  |  |  |  |  |  |  |
+| Accusize SPT-4M-07 M4x0.7 spiral point tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5M-08 M5x0.8 spiral point tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize SPT-6M-10 M6x1.0 spiral point tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-10 M8x1.0 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-125 M8x1.25 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-10 M10x1.0 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-125 M10x1.25 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-150 M10x1.5 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-125 M12x1.25 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-150 M12x1.5 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-175 M12x1.75 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 875.0 | 34.45 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-125 M14x1.25 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 454 | 567.5 | 22.34 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-150 M14x1.5 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 454 | 681.0 | 26.81 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-200 M14x2.0 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 454 | 908.0 | 35.75 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-150 M16x1.5 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 397 | 595.5 | 23.44 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-200 M16x2.0 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 397 | 794.0 | 31.26 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-150 M18x1.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 353 | 529.5 | 20.85 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-250 M18x2.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 353 | 882.5 | 34.74 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-150 M20x1.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 318 | 477.0 | 18.78 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-250 M20x2.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 318 | 795.0 | 31.3 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-150 M22x1.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 289 | 433.5 | 17.07 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-250 M22x2.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 289 | 722.5 | 28.44 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-150 M24x1.5 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 265 | 397.5 | 15.65 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-300 M24x3.0 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 265 | 795.0 | 31.3 |  |  |  |  |  |  |  |
+| Accusize 2012-0006 M4x0.7 spiral flute tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize 2012-0010 M5x0.8 spiral flute tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize 2012-0014 M6x1.0 spiral flute tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize 2012-0022 M8x1.25 spiral flute tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize 2012-0031 M10x1.5 spiral flute tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize set 1810-0104 3mm 2FL end mill HSS TiN LOC 5mm OAL 49mm | 2122 | 31.8 | 1.25 | 0.0075 | 0.75 | 0.3 | 4.5 | 0.24 | 5.0 |  |
+| Accusize set 1810-0104 4mm 2FL end mill HSS TiN LOC 7mm OAL 51mm | 1591 | 47.7 | 1.88 | 0.015 | 1.0 | 0.4 | 6.0 | 0.32 | 7.0 |  |
+| Accusize set 1810-0104 5mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 1273 | 38.1 | 1.5 | 0.015 | 1.25 | 0.5 | 7.5 | 0.4 | 8.0 |  |
+| Accusize set 1810-0104 6mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 1061 | 31.8 | 1.25 | 0.015 | 1.5 | 0.6 | 8.0 | 0.48 | 8.0 |  |
+| Accusize set 1810-0104 8mm 2FL end mill HSS TiN LOC 11mm OAL 61mm | 795 | 47.6 | 1.87 | 0.03 | 2.0 | 0.8 | 11.0 | 0.64 | 11.0 |  |
+| Accusize set 1810-0104 10mm 2FL end mill HSS TiN LOC 13mm OAL 63mm | 636 | 38.1 | 1.5 | 0.03 | 2.5 | 1.0 | 13.0 | 0.8 | 13.0 |  |
+| Accusize set 1810-0104 12mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 530 | 31.8 | 1.25 | 0.03 | 3.0 | 1.2 | 16.0 | 0.96 | 16.0 |  |
+| Accusize set 1810-0104 14mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 454 | 38.1 | 1.5 | 0.042 | 3.5 | 1.4 | 16.0 | 1.12 | 16.0 |  |
+| Accusize set 1810-0104 18mm 2FL end mill HSS TiN LOC 19mm OAL 79mm | 353 | 29.6 | 1.17 | 0.042 | 4.5 | 1.8 | 19.0 | 1.44 | 19.0 |  |
+| Accusize set 1810-0104 20mm 2FL end mill HSS TiN LOC 22mm OAL 88mm | 318 | 26.7 | 1.05 | 0.042 | 5.0 | 2.0 | 22.0 | 1.6 | 22.0 |  |
+| Accusize set 1810-0104 3mm 4FL end mill HSS TiN LOC 8mm OAL 52mm | 2122 | 63.6 | 2.5 | 0.0075 | 0.75 | 0.3 | 4.5 | 0.24 | 8.0 |  |
+| Accusize set 1810-0104 4mm 4FL end mill HSS TiN LOC 11mm OAL 55mm | 1591 | 95.4 | 3.76 | 0.015 | 1.0 | 0.4 | 6.0 | 0.32 | 11.0 |  |
+| Accusize set 1810-0104 5mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 1273 | 76.3 | 3.0 | 0.015 | 1.25 | 0.5 | 7.5 | 0.4 | 13.0 |  |
+| Accusize set 1810-0104 6mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 1061 | 63.6 | 2.5 | 0.015 | 1.5 | 0.6 | 9.0 | 0.48 | 13.0 |  |
+| Accusize set 1810-0104 8mm 4FL end mill HSS TiN LOC 19mm OAL 69mm | 795 | 95.3 | 3.75 | 0.03 | 2.0 | 0.8 | 12.0 | 0.64 | 19.0 |  |
+| Accusize set 1810-0104 10mm 4FL end mill HSS TiN LOC 22mm OAL 72mm | 636 | 76.3 | 3.0 | 0.03 | 2.5 | 1.0 | 15.0 | 0.8 | 22.0 |  |
+| Accusize set 1810-0104 12mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 530 | 63.6 | 2.5 | 0.03 | 3.0 | 1.2 | 18.0 | 0.96 | 26.0 |  |
+| Accusize set 1810-0104 14mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 454 | 76.2 | 3.0 | 0.042 | 3.5 | 1.4 | 21.0 | 1.12 | 26.0 |  |
+| Accusize set 1810-0104 18mm 4FL end mill HSS TiN LOC 32mm OAL 92mm | 353 | 59.3 | 2.33 | 0.042 | 4.5 | 1.8 | 27.0 | 1.44 | 32.0 |  |
+| Accusize set 1810-0104 20mm 4FL end mill HSS TiN LOC 38mm OAL 104mm | 318 | 53.4 | 2.1 | 0.042 | 5.0 | 2.0 | 30.0 | 1.6 | 38.0 |  |
+| Accusize set 3110-1119 1mm drill 135deg HSS LOC 12mm OAL 34mm | 6366 | 47.7 | 1.88 | 0.0075 |  |  |  |  |  | 0.5 |
+| Accusize set 3110-1119 1.5mm drill 135deg HSS LOC 18mm OAL 40mm | 4244 | 31.8 | 1.25 | 0.0075 |  |  |  |  |  | 0.75 |
+| Accusize set 3110-1119 2mm drill 135deg HSS LOC 24mm OAL 49mm | 3183 | 23.8 | 0.94 | 0.0075 |  |  |  |  |  | 1.0 |
+| Accusize set 3110-1119 2.5mm drill 135deg HSS LOC 30mm OAL 57mm | 2546 | 19.0 | 0.75 | 0.0075 |  |  |  |  |  | 1.25 |
+| Accusize set 3110-1119 3mm drill 135deg HSS LOC 33mm OAL 61mm | 2122 | 15.9 | 0.63 | 0.0075 |  |  |  |  |  | 3.0 |
+| Accusize set 3110-1119 3.5mm drill 135deg HSS LOC 39mm OAL 70mm | 1818 | 27.2 | 1.07 | 0.015 |  |  |  |  |  | 3.5 |
+| Accusize set 3110-1119 4mm drill 135deg HSS LOC 43mm OAL 75mm | 1591 | 23.8 | 0.94 | 0.015 |  |  |  |  |  | 4.0 |
+| Accusize set 3110-1119 4.5mm drill 135deg HSS LOC 47mm OAL 80mm | 1414 | 21.2 | 0.83 | 0.015 |  |  |  |  |  | 4.5 |
+| Accusize set 3110-1119 5mm drill 135deg HSS LOC 52mm OAL 86mm | 1273 | 19.0 | 0.75 | 0.015 |  |  |  |  |  | 5.0 |
+| Accusize set 3110-1119 5.5mm drill 135deg HSS LOC 57mm OAL 93mm | 1157 | 17.3 | 0.68 | 0.015 |  |  |  |  |  | 5.5 |
+| Accusize set 3110-1119 6mm drill 135deg HSS LOC 57mm OAL 93mm | 1061 | 15.9 | 0.63 | 0.015 |  |  |  |  |  | 6.0 |
+| Accusize set 3110-1119 6.5mm drill 135deg HSS LOC 63mm OAL 101mm | 979 | 29.3 | 1.15 | 0.03 |  |  |  |  |  | 6.5 |
+| Accusize set 3110-1119 7mm drill 135deg HSS LOC 69mm OAL 109mm | 909 | 27.2 | 1.07 | 0.03 |  |  |  |  |  | 7.0 |
+| Accusize set 3110-1119 7.5mm drill 135deg HSS LOC 69mm OAL 109mm | 848 | 25.4 | 1.0 | 0.03 |  |  |  |  |  | 7.5 |
+| Accusize set 3110-1119 8mm drill 135deg HSS LOC 75mm OAL 117mm | 795 | 23.8 | 0.94 | 0.03 |  |  |  |  |  | 8.0 |
+| Accusize set 3110-1119 8.5mm drill 135deg HSS LOC 75mm OAL 117mm | 748 | 22.4 | 0.88 | 0.03 |  |  |  |  |  | 8.5 |
+| Accusize set 3110-1119 9mm drill 135deg HSS LOC 81mm OAL 125mm | 707 | 21.2 | 0.83 | 0.03 |  |  |  |  |  | 9.0 |
+| Accusize set 3110-1119 9.5mm drill 135deg HSS LOC 81mm OAL 125mm | 670 | 20.0 | 0.79 | 0.03 |  |  |  |  |  | 9.5 |
+| Accusize set 3110-1119 10mm drill 135deg HSS LOC 87mm OAL 133mm | 636 | 19.0 | 0.75 | 0.03 |  |  |  |  |  | 10.0 |
+
+### accusize-metric - stainless
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 4040300250 60deg countersink 25mm HSS-XE DIN 334 OAL 71mm | 127 | 13.7 | 0.54 | 0.036 |  |  |  |  |  |  |
+| Accusize 4040300200 60deg countersink 20mm HSS-XE DIN 334 OAL 67mm | 159 | 13.3 | 0.52 | 0.028 |  |  |  |  |  |  |
+| Accusize 4040300160 60deg countersink 16mm HSS-XE DIN 334 OAL 63mm | 198 | 16.6 | 0.65 | 0.028 |  |  |  |  |  |  |
+| Accusize 4040300080 60deg countersink 8mm HSS-XE DIN 334 OAL 50mm | 397 | 23.8 | 0.94 | 0.02 |  |  |  |  |  |  |
+| Accusize 201780080 82deg countersink 25.4mm HSS-XE DIN 335 OAL 67mm | 125 | 13.5 | 0.53 | 0.036 |  |  |  |  |  |  |
+| Accusize 201780060 82deg countersink 19mm HSS-XE DIN 335 OAL 63mm | 167 | 14.0 | 0.55 | 0.028 |  |  |  |  |  |  |
+| Accusize 201780050 82deg countersink 16mm HSS-XE DIN 335 OAL 60mm | 198 | 16.6 | 0.65 | 0.028 |  |  |  |  |  |  |
+| Accusize 201780040 82deg countersink 12.4mm HSS-XE DIN 335 OAL 56mm | 256 | 21.5 | 0.85 | 0.028 |  |  |  |  |  |  |
+| Accusize 201780030 82deg countersink 9.4mm HSS-XE DIN 335 OAL 50mm | 338 | 20.2 | 0.8 | 0.02 |  |  |  |  |  |  |
+| Accusize 201780020 82deg countersink 8mm HSS-XE DIN 335 OAL 50mm | 397 | 23.8 | 0.94 | 0.02 |  |  |  |  |  |  |
+| Accusize 201780010 82deg countersink 6.3mm HSS-XE DIN 335 OAL 45mm | 505 | 30.3 | 1.19 | 0.02 |  |  |  |  |  |  |
+| Accusize 0003-2354 6mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 3183 | 286.4 | 11.28 | 0.015 | 1.5 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2355 6mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 3183 | 286.4 | 11.28 | 0.015 | 1.5 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2352 6mm 6FL ball nose carbide GMS² LOC 19mm OAL 65mm | 3183 | 286.4 | 11.28 | 0.015 | 1.5 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2353 6mm 6FL ball nose carbide WTF LOC 19mm OAL 65mm | 3183 | 286.4 | 11.28 | 0.015 | 1.5 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2358 8mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 2387 | 429.6 | 16.91 | 0.03 | 2.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize 0003-2359 8mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 2387 | 429.6 | 16.91 | 0.03 | 2.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize SPT-3M-05 M3x0.5 spiral point tap HSS thread 15.875mm OAL 49.2125mm | 500 | 250.0 | 9.84 |  |  |  |  |  |  |  |
+| Accusize SPT-4M-07 M4x0.7 spiral point tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5M-08 M5x0.8 spiral point tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize SPT-6M-10 M6x1.0 spiral point tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-10 M8x1.0 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 397 | 397.0 | 15.63 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-125 M8x1.25 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 397 | 496.25 | 19.54 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-10 M10x1.0 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 318 | 318.0 | 12.52 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-125 M10x1.25 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 318 | 397.5 | 15.65 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-150 M10x1.5 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 318 | 477.0 | 18.78 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-125 M12x1.25 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 265 | 331.25 | 13.04 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-150 M12x1.5 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 265 | 397.5 | 15.65 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-175 M12x1.75 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 265 | 463.75 | 18.26 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-125 M14x1.25 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 227 | 283.75 | 11.17 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-150 M14x1.5 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 227 | 340.5 | 13.41 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-200 M14x2.0 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 227 | 454.0 | 17.87 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-150 M16x1.5 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 198 | 297.0 | 11.69 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-200 M16x2.0 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 198 | 396.0 | 15.59 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-150 M18x1.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 176 | 264.0 | 10.39 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-250 M18x2.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 176 | 440.0 | 17.32 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-150 M20x1.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 159 | 238.5 | 9.39 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-250 M20x2.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 159 | 397.5 | 15.65 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-150 M22x1.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 144 | 216.0 | 8.5 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-250 M22x2.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 144 | 360.0 | 14.17 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-150 M24x1.5 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 132 | 198.0 | 7.8 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-300 M24x3.0 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 132 | 396.0 | 15.59 |  |  |  |  |  |  |  |
+| Accusize 2012-0006 M4x0.7 spiral flute tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize 2012-0010 M5x0.8 spiral flute tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize 2012-0014 M6x1.0 spiral flute tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize 2012-0022 M8x1.25 spiral flute tap HSS thread 28.575mm OAL 69.0563mm | 397 | 496.25 | 19.54 |  |  |  |  |  |  |  |
+| Accusize 2012-0031 M10x1.5 spiral flute tap HSS thread 31.75mm OAL 74.6125mm | 318 | 477.0 | 18.78 |  |  |  |  |  |  |  |
+| Accusize set 1810-0104 3mm 2FL end mill HSS TiN LOC 5mm OAL 49mm | 1061 | 10.6 | 0.42 | 0.005 | 0.75 | 0.3 | 4.5 | 0.24 | 5.0 |  |
+| Accusize set 1810-0104 4mm 2FL end mill HSS TiN LOC 7mm OAL 51mm | 795 | 15.9 | 0.63 | 0.01 | 1.0 | 0.4 | 6.0 | 0.32 | 7.0 |  |
+| Accusize set 1810-0104 5mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 636 | 12.7 | 0.5 | 0.01 | 1.25 | 0.5 | 7.5 | 0.4 | 8.0 |  |
+| Accusize set 1810-0104 6mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 530 | 10.6 | 0.42 | 0.01 | 1.5 | 0.6 | 8.0 | 0.48 | 8.0 |  |
+| Accusize set 1810-0104 8mm 2FL end mill HSS TiN LOC 11mm OAL 61mm | 397 | 15.8 | 0.62 | 0.02 | 2.0 | 0.8 | 11.0 | 0.64 | 11.0 |  |
+| Accusize set 1810-0104 10mm 2FL end mill HSS TiN LOC 13mm OAL 63mm | 318 | 12.7 | 0.5 | 0.02 | 2.5 | 1.0 | 13.0 | 0.8 | 13.0 |  |
+| Accusize set 1810-0104 12mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 265 | 10.6 | 0.42 | 0.02 | 3.0 | 1.2 | 16.0 | 0.96 | 16.0 |  |
+| Accusize set 1810-0104 14mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 227 | 12.7 | 0.5 | 0.028 | 3.5 | 1.4 | 16.0 | 1.12 | 16.0 |  |
+| Accusize set 1810-0104 18mm 2FL end mill HSS TiN LOC 19mm OAL 79mm | 176 | 9.8 | 0.39 | 0.028 | 4.5 | 1.8 | 19.0 | 1.44 | 19.0 |  |
+| Accusize set 1810-0104 20mm 2FL end mill HSS TiN LOC 22mm OAL 88mm | 159 | 8.9 | 0.35 | 0.028 | 5.0 | 2.0 | 22.0 | 1.6 | 22.0 |  |
+| Accusize set 1810-0104 3mm 4FL end mill HSS TiN LOC 8mm OAL 52mm | 1061 | 21.2 | 0.83 | 0.005 | 0.75 | 0.3 | 4.5 | 0.24 | 8.0 |  |
+| Accusize set 1810-0104 4mm 4FL end mill HSS TiN LOC 11mm OAL 55mm | 795 | 31.8 | 1.25 | 0.01 | 1.0 | 0.4 | 6.0 | 0.32 | 11.0 |  |
+| Accusize set 1810-0104 5mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 636 | 25.4 | 1.0 | 0.01 | 1.25 | 0.5 | 7.5 | 0.4 | 13.0 |  |
+| Accusize set 1810-0104 6mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 530 | 21.2 | 0.83 | 0.01 | 1.5 | 0.6 | 9.0 | 0.48 | 13.0 |  |
+| Accusize set 1810-0104 8mm 4FL end mill HSS TiN LOC 19mm OAL 69mm | 397 | 31.7 | 1.25 | 0.02 | 2.0 | 0.8 | 12.0 | 0.64 | 19.0 |  |
+| Accusize set 1810-0104 10mm 4FL end mill HSS TiN LOC 22mm OAL 72mm | 318 | 25.4 | 1.0 | 0.02 | 2.5 | 1.0 | 15.0 | 0.8 | 22.0 |  |
+| Accusize set 1810-0104 12mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 265 | 21.2 | 0.83 | 0.02 | 3.0 | 1.2 | 18.0 | 0.96 | 26.0 |  |
+| Accusize set 1810-0104 14mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 227 | 25.4 | 1.0 | 0.028 | 3.5 | 1.4 | 21.0 | 1.12 | 26.0 |  |
+| Accusize set 1810-0104 18mm 4FL end mill HSS TiN LOC 32mm OAL 92mm | 176 | 19.7 | 0.78 | 0.028 | 4.5 | 1.8 | 27.0 | 1.44 | 32.0 |  |
+| Accusize set 1810-0104 20mm 4FL end mill HSS TiN LOC 38mm OAL 104mm | 159 | 17.8 | 0.7 | 0.028 | 5.0 | 2.0 | 30.0 | 1.6 | 38.0 |  |
+| Accusize set 3110-1119 1mm drill 135deg HSS LOC 12mm OAL 34mm | 3183 | 15.9 | 0.63 | 0.005 |  |  |  |  |  | 0.25 |
+| Accusize set 3110-1119 1.5mm drill 135deg HSS LOC 18mm OAL 40mm | 2122 | 10.6 | 0.42 | 0.005 |  |  |  |  |  | 0.375 |
+| Accusize set 3110-1119 2mm drill 135deg HSS LOC 24mm OAL 49mm | 1591 | 7.9 | 0.31 | 0.005 |  |  |  |  |  | 0.5 |
+| Accusize set 3110-1119 2.5mm drill 135deg HSS LOC 30mm OAL 57mm | 1273 | 6.3 | 0.25 | 0.005 |  |  |  |  |  | 0.625 |
+| Accusize set 3110-1119 3mm drill 135deg HSS LOC 33mm OAL 61mm | 1061 | 5.3 | 0.21 | 0.005 |  |  |  |  |  | 1.5 |
+| Accusize set 3110-1119 3.5mm drill 135deg HSS LOC 39mm OAL 70mm | 909 | 9.0 | 0.35 | 0.01 |  |  |  |  |  | 1.75 |
+| Accusize set 3110-1119 4mm drill 135deg HSS LOC 43mm OAL 75mm | 795 | 7.9 | 0.31 | 0.01 |  |  |  |  |  | 2.0 |
+| Accusize set 3110-1119 4.5mm drill 135deg HSS LOC 47mm OAL 80mm | 707 | 7.0 | 0.28 | 0.01 |  |  |  |  |  | 2.25 |
+| Accusize set 3110-1119 5mm drill 135deg HSS LOC 52mm OAL 86mm | 636 | 6.3 | 0.25 | 0.01 |  |  |  |  |  | 2.5 |
+| Accusize set 3110-1119 5.5mm drill 135deg HSS LOC 57mm OAL 93mm | 578 | 5.7 | 0.22 | 0.01 |  |  |  |  |  | 2.75 |
+| Accusize set 3110-1119 6mm drill 135deg HSS LOC 57mm OAL 93mm | 530 | 5.3 | 0.21 | 0.01 |  |  |  |  |  | 3.0 |
+| Accusize set 3110-1119 6.5mm drill 135deg HSS LOC 63mm OAL 101mm | 489 | 9.7 | 0.38 | 0.02 |  |  |  |  |  | 3.25 |
+| Accusize set 3110-1119 7mm drill 135deg HSS LOC 69mm OAL 109mm | 454 | 9.0 | 0.35 | 0.02 |  |  |  |  |  | 3.5 |
+| Accusize set 3110-1119 7.5mm drill 135deg HSS LOC 69mm OAL 109mm | 424 | 8.4 | 0.33 | 0.02 |  |  |  |  |  | 3.75 |
+| Accusize set 3110-1119 8mm drill 135deg HSS LOC 75mm OAL 117mm | 397 | 7.9 | 0.31 | 0.02 |  |  |  |  |  | 4.0 |
+| Accusize set 3110-1119 8.5mm drill 135deg HSS LOC 75mm OAL 117mm | 374 | 7.4 | 0.29 | 0.02 |  |  |  |  |  | 4.25 |
+| Accusize set 3110-1119 9mm drill 135deg HSS LOC 81mm OAL 125mm | 353 | 7.0 | 0.28 | 0.02 |  |  |  |  |  | 4.5 |
+| Accusize set 3110-1119 9.5mm drill 135deg HSS LOC 81mm OAL 125mm | 335 | 6.7 | 0.26 | 0.02 |  |  |  |  |  | 4.75 |
+| Accusize set 3110-1119 10mm drill 135deg HSS LOC 87mm OAL 133mm | 318 | 6.3 | 0.25 | 0.02 |  |  |  |  |  | 5.0 |
+
+### accusize-metric - brass
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 4040300250 60deg countersink 25mm HSS-XE DIN 334 OAL 71mm | 763 | 164.8 | 6.49 | 0.072 |  |  |  |  |  |  |
+| Accusize 4040300200 60deg countersink 20mm HSS-XE DIN 334 OAL 67mm | 954 | 160.2 | 6.31 | 0.056 |  |  |  |  |  |  |
+| Accusize 4040300160 60deg countersink 16mm HSS-XE DIN 334 OAL 63mm | 1193 | 200.4 | 7.89 | 0.056 |  |  |  |  |  |  |
+| Accusize 4040300080 60deg countersink 8mm HSS-XE DIN 334 OAL 50mm | 2387 | 286.4 | 11.28 | 0.04 |  |  |  |  |  |  |
+| Accusize 201780080 82deg countersink 25.4mm HSS-XE DIN 335 OAL 67mm | 751 | 162.2 | 6.39 | 0.072 |  |  |  |  |  |  |
+| Accusize 201780060 82deg countersink 19mm HSS-XE DIN 335 OAL 63mm | 1005 | 168.8 | 6.65 | 0.056 |  |  |  |  |  |  |
+| Accusize 201780050 82deg countersink 16mm HSS-XE DIN 335 OAL 60mm | 1193 | 200.4 | 7.89 | 0.056 |  |  |  |  |  |  |
+| Accusize 201780040 82deg countersink 12.4mm HSS-XE DIN 335 OAL 56mm | 1540 | 258.7 | 10.19 | 0.056 |  |  |  |  |  |  |
+| Accusize 201780030 82deg countersink 9.4mm HSS-XE DIN 335 OAL 50mm | 2031 | 243.7 | 9.59 | 0.04 |  |  |  |  |  |  |
+| Accusize 201780020 82deg countersink 8mm HSS-XE DIN 335 OAL 50mm | 2387 | 286.4 | 11.28 | 0.04 |  |  |  |  |  |  |
+| Accusize 201780010 82deg countersink 6.3mm HSS-XE DIN 335 OAL 45mm | 3031 | 363.7 | 14.32 | 0.04 |  |  |  |  |  |  |
+| Accusize 0003-2354 6mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 7957 | 1193.5 | 46.99 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2355 6mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 7957 | 1193.5 | 46.99 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2352 6mm 6FL ball nose carbide GMS² LOC 19mm OAL 65mm | 7957 | 1193.5 | 46.99 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2353 6mm 6FL ball nose carbide WTF LOC 19mm OAL 65mm | 7957 | 1193.5 | 46.99 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2358 8mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 5968 | 1790.4 | 70.49 | 0.05 | 4.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize 0003-2359 8mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 5968 | 1790.4 | 70.49 | 0.05 | 4.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize SPT-3M-05 M3x0.5 spiral point tap HSS thread 15.875mm OAL 49.2125mm | 500 | 250.0 | 9.84 |  |  |  |  |  |  |  |
+| Accusize SPT-4M-07 M4x0.7 spiral point tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5M-08 M5x0.8 spiral point tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize SPT-6M-10 M6x1.0 spiral point tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-10 M8x1.0 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-125 M8x1.25 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-10 M10x1.0 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-125 M10x1.25 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-150 M10x1.5 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-125 M12x1.25 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-150 M12x1.5 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-175 M12x1.75 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 875.0 | 34.45 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-125 M14x1.25 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-150 M14x1.5 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-200 M14x2.0 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 1000.0 | 39.37 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-150 M16x1.5 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-200 M16x2.0 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 500 | 1000.0 | 39.37 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-150 M18x1.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-250 M18x2.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-150 M20x1.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-250 M20x2.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-150 M22x1.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-250 M22x2.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-150 M24x1.5 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-300 M24x3.0 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 500 | 1500.0 | 59.06 |  |  |  |  |  |  |  |
+| Accusize 2012-0006 M4x0.7 spiral flute tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize 2012-0010 M5x0.8 spiral flute tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize 2012-0014 M6x1.0 spiral flute tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize 2012-0022 M8x1.25 spiral flute tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize 2012-0031 M10x1.5 spiral flute tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize set 1810-0104 3mm 2FL end mill HSS TiN LOC 5mm OAL 49mm | 6366 | 127.3 | 5.01 | 0.01 | 1.5 | 0.3 | 4.5 | 0.24 | 5.0 |  |
+| Accusize set 1810-0104 4mm 2FL end mill HSS TiN LOC 7mm OAL 51mm | 4774 | 190.9 | 7.52 | 0.02 | 2.0 | 0.4 | 6.0 | 0.32 | 7.0 |  |
+| Accusize set 1810-0104 5mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 3819 | 152.7 | 6.01 | 0.02 | 2.5 | 0.5 | 7.5 | 0.4 | 8.0 |  |
+| Accusize set 1810-0104 6mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 3183 | 127.3 | 5.01 | 0.02 | 3.0 | 0.6 | 8.0 | 0.48 | 8.0 |  |
+| Accusize set 1810-0104 8mm 2FL end mill HSS TiN LOC 11mm OAL 61mm | 2387 | 190.9 | 7.52 | 0.04 | 4.0 | 0.8 | 11.0 | 0.64 | 11.0 |  |
+| Accusize set 1810-0104 10mm 2FL end mill HSS TiN LOC 13mm OAL 63mm | 1909 | 152.7 | 6.01 | 0.04 | 5.0 | 1.0 | 13.0 | 0.8 | 13.0 |  |
+| Accusize set 1810-0104 12mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 1591 | 127.2 | 5.01 | 0.04 | 6.0 | 1.2 | 16.0 | 0.96 | 16.0 |  |
+| Accusize set 1810-0104 14mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 1364 | 152.7 | 6.01 | 0.056 | 7.0 | 1.4 | 16.0 | 1.12 | 16.0 |  |
+| Accusize set 1810-0104 18mm 2FL end mill HSS TiN LOC 19mm OAL 79mm | 1061 | 118.8 | 4.68 | 0.056 | 9.0 | 1.8 | 19.0 | 1.44 | 19.0 |  |
+| Accusize set 1810-0104 20mm 2FL end mill HSS TiN LOC 22mm OAL 88mm | 954 | 106.8 | 4.2 | 0.056 | 10.0 | 2.0 | 22.0 | 1.6 | 22.0 |  |
+| Accusize set 1810-0104 3mm 4FL end mill HSS TiN LOC 8mm OAL 52mm | 6366 | 254.6 | 10.02 | 0.01 | 1.5 | 0.3 | 4.5 | 0.24 | 8.0 |  |
+| Accusize set 1810-0104 4mm 4FL end mill HSS TiN LOC 11mm OAL 55mm | 4774 | 381.9 | 15.04 | 0.02 | 2.0 | 0.4 | 6.0 | 0.32 | 11.0 |  |
+| Accusize set 1810-0104 5mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 3819 | 305.5 | 12.03 | 0.02 | 2.5 | 0.5 | 7.5 | 0.4 | 13.0 |  |
+| Accusize set 1810-0104 6mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 3183 | 254.6 | 10.02 | 0.02 | 3.0 | 0.6 | 9.0 | 0.48 | 13.0 |  |
+| Accusize set 1810-0104 8mm 4FL end mill HSS TiN LOC 19mm OAL 69mm | 2387 | 381.9 | 15.04 | 0.04 | 4.0 | 0.8 | 12.0 | 0.64 | 19.0 |  |
+| Accusize set 1810-0104 10mm 4FL end mill HSS TiN LOC 22mm OAL 72mm | 1909 | 305.4 | 12.02 | 0.04 | 5.0 | 1.0 | 15.0 | 0.8 | 22.0 |  |
+| Accusize set 1810-0104 12mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 1591 | 254.5 | 10.02 | 0.04 | 6.0 | 1.2 | 18.0 | 0.96 | 26.0 |  |
+| Accusize set 1810-0104 14mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 1364 | 305.5 | 12.03 | 0.056 | 7.0 | 1.4 | 21.0 | 1.12 | 26.0 |  |
+| Accusize set 1810-0104 18mm 4FL end mill HSS TiN LOC 32mm OAL 92mm | 1061 | 237.6 | 9.35 | 0.056 | 9.0 | 1.8 | 27.0 | 1.44 | 32.0 |  |
+| Accusize set 1810-0104 20mm 4FL end mill HSS TiN LOC 38mm OAL 104mm | 954 | 213.6 | 8.41 | 0.056 | 10.0 | 2.0 | 30.0 | 1.6 | 38.0 |  |
+| Accusize set 3110-1119 1mm drill 135deg HSS LOC 12mm OAL 34mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.5 |
+| Accusize set 3110-1119 1.5mm drill 135deg HSS LOC 18mm OAL 40mm | 10000 | 100.0 | 3.94 | 0.01 |  |  |  |  |  | 0.75 |
+| Accusize set 3110-1119 2mm drill 135deg HSS LOC 24mm OAL 49mm | 9549 | 95.4 | 3.76 | 0.01 |  |  |  |  |  | 1.0 |
+| Accusize set 3110-1119 2.5mm drill 135deg HSS LOC 30mm OAL 57mm | 7639 | 76.3 | 3.0 | 0.01 |  |  |  |  |  | 1.25 |
+| Accusize set 3110-1119 3mm drill 135deg HSS LOC 33mm OAL 61mm | 6366 | 63.6 | 2.5 | 0.01 |  |  |  |  |  | 3.0 |
+| Accusize set 3110-1119 3.5mm drill 135deg HSS LOC 39mm OAL 70mm | 5456 | 109.1 | 4.3 | 0.02 |  |  |  |  |  | 3.5 |
+| Accusize set 3110-1119 4mm drill 135deg HSS LOC 43mm OAL 75mm | 4774 | 95.4 | 3.76 | 0.02 |  |  |  |  |  | 4.0 |
+| Accusize set 3110-1119 4.5mm drill 135deg HSS LOC 47mm OAL 80mm | 4244 | 84.8 | 3.34 | 0.02 |  |  |  |  |  | 4.5 |
+| Accusize set 3110-1119 5mm drill 135deg HSS LOC 52mm OAL 86mm | 3819 | 76.3 | 3.0 | 0.02 |  |  |  |  |  | 5.0 |
+| Accusize set 3110-1119 5.5mm drill 135deg HSS LOC 57mm OAL 93mm | 3472 | 69.4 | 2.73 | 0.02 |  |  |  |  |  | 5.5 |
+| Accusize set 3110-1119 6mm drill 135deg HSS LOC 57mm OAL 93mm | 3183 | 63.6 | 2.5 | 0.02 |  |  |  |  |  | 6.0 |
+| Accusize set 3110-1119 6.5mm drill 135deg HSS LOC 63mm OAL 101mm | 2938 | 117.5 | 4.63 | 0.04 |  |  |  |  |  | 6.5 |
+| Accusize set 3110-1119 7mm drill 135deg HSS LOC 69mm OAL 109mm | 2728 | 109.1 | 4.3 | 0.04 |  |  |  |  |  | 7.0 |
+| Accusize set 3110-1119 7.5mm drill 135deg HSS LOC 69mm OAL 109mm | 2546 | 101.8 | 4.01 | 0.04 |  |  |  |  |  | 7.5 |
+| Accusize set 3110-1119 8mm drill 135deg HSS LOC 75mm OAL 117mm | 2387 | 95.4 | 3.76 | 0.04 |  |  |  |  |  | 8.0 |
+| Accusize set 3110-1119 8.5mm drill 135deg HSS LOC 75mm OAL 117mm | 2246 | 89.8 | 3.54 | 0.04 |  |  |  |  |  | 8.5 |
+| Accusize set 3110-1119 9mm drill 135deg HSS LOC 81mm OAL 125mm | 2122 | 84.8 | 3.34 | 0.04 |  |  |  |  |  | 9.0 |
+| Accusize set 3110-1119 9.5mm drill 135deg HSS LOC 81mm OAL 125mm | 2010 | 80.4 | 3.17 | 0.04 |  |  |  |  |  | 9.5 |
+| Accusize set 3110-1119 10mm drill 135deg HSS LOC 87mm OAL 133mm | 1909 | 76.3 | 3.0 | 0.04 |  |  |  |  |  | 10.0 |
+
+### accusize-metric - acetal (Delrin/POM)
+
+| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accusize 4040300250 60deg countersink 25mm HSS-XE DIN 334 OAL 71mm | 1273 | 343.7 | 13.53 | 0.09 |  |  |  |  |  |  |
+| Accusize 4040300200 60deg countersink 20mm HSS-XE DIN 334 OAL 67mm | 1591 | 334.1 | 13.15 | 0.07 |  |  |  |  |  |  |
+| Accusize 4040300160 60deg countersink 16mm HSS-XE DIN 334 OAL 63mm | 1989 | 417.6 | 16.44 | 0.07 |  |  |  |  |  |  |
+| Accusize 4040300080 60deg countersink 8mm HSS-XE DIN 334 OAL 50mm | 3978 | 596.7 | 23.49 | 0.05 |  |  |  |  |  |  |
+| Accusize 201780080 82deg countersink 25.4mm HSS-XE DIN 335 OAL 67mm | 1253 | 338.3 | 13.32 | 0.09 |  |  |  |  |  |  |
+| Accusize 201780060 82deg countersink 19mm HSS-XE DIN 335 OAL 63mm | 1675 | 351.7 | 13.85 | 0.07 |  |  |  |  |  |  |
+| Accusize 201780050 82deg countersink 16mm HSS-XE DIN 335 OAL 60mm | 1989 | 417.6 | 16.44 | 0.07 |  |  |  |  |  |  |
+| Accusize 201780040 82deg countersink 12.4mm HSS-XE DIN 335 OAL 56mm | 2567 | 539.0 | 21.22 | 0.07 |  |  |  |  |  |  |
+| Accusize 201780030 82deg countersink 9.4mm HSS-XE DIN 335 OAL 50mm | 3386 | 507.9 | 20.0 | 0.05 |  |  |  |  |  |  |
+| Accusize 201780020 82deg countersink 8mm HSS-XE DIN 335 OAL 50mm | 3978 | 596.7 | 23.49 | 0.05 |  |  |  |  |  |  |
+| Accusize 201780010 82deg countersink 6.3mm HSS-XE DIN 335 OAL 45mm | 5052 | 757.8 | 29.83 | 0.05 |  |  |  |  |  |  |
+| Accusize 0003-2354 6mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 10000 | 1800.0 | 70.87 | 0.03 | 3.0 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2355 6mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 10000 | 1800.0 | 70.87 | 0.03 | 3.0 | 0.6 | 9.0 | 0.48 | 12.0 |  |
+| Accusize 0003-2352 6mm 6FL ball nose carbide GMS² LOC 19mm OAL 65mm | 10000 | 1800.0 | 70.87 | 0.03 | 3.0 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2353 6mm 6FL ball nose carbide WTF LOC 19mm OAL 65mm | 10000 | 1800.0 | 70.87 | 0.03 | 3.0 | 0.6 | 9.0 | 0.48 | 19.0 |  |
+| Accusize 0003-2358 8mm 6FL ball nose carbide GMS² LOC 12mm OAL 50mm | 7957 | 2864.5 | 112.78 | 0.06 | 4.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize 0003-2359 8mm 6FL ball nose carbide WTF LOC 12mm OAL 50mm | 7957 | 2864.5 | 112.78 | 0.06 | 4.0 | 0.8 | 12.0 | 0.64 | 12.0 |  |
+| Accusize SPT-3M-05 M3x0.5 spiral point tap HSS thread 15.875mm OAL 49.2125mm | 500 | 250.0 | 9.84 |  |  |  |  |  |  |  |
+| Accusize SPT-4M-07 M4x0.7 spiral point tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize SPT-5M-08 M5x0.8 spiral point tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize SPT-6M-10 M6x1.0 spiral point tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-10 M8x1.0 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-8M-125 M8x1.25 spiral point tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-10 M10x1.0 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-125 M10x1.25 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-10M-150 M10x1.5 spiral point tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-125 M12x1.25 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-150 M12x1.5 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-12M-175 M12x1.75 spiral point tap HSS thread 42.0688mm OAL 85.725mm | 500 | 875.0 | 34.45 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-125 M14x1.25 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-150 M14x1.5 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-14M-200 M14x2.0 spiral point tap HSS thread 42.0688mm OAL 91.2812mm | 500 | 1000.0 | 39.37 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-150 M16x1.5 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-16M-200 M16x2.0 spiral point tap HSS thread 46.0375mm OAL 96.8375mm | 500 | 1000.0 | 39.37 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-150 M18x1.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-18M-250 M18x2.5 spiral point tap HSS thread 46.0375mm OAL 102.394mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-150 M20x1.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-20M-250 M20x2.5 spiral point tap HSS thread 50.8mm OAL 113.506mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-150 M22x1.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-22M-250 M22x2.5 spiral point tap HSS thread 56.3563mm OAL 119.062mm | 500 | 1250.0 | 49.21 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-150 M24x1.5 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize SPT-24M-300 M24x3.0 spiral point tap HSS thread 56.3563mm OAL 124.619mm | 500 | 1500.0 | 59.06 |  |  |  |  |  |  |  |
+| Accusize 2012-0006 M4x0.7 spiral flute tap HSS thread 19.05mm OAL 53.975mm | 500 | 350.0 | 13.78 |  |  |  |  |  |  |  |
+| Accusize 2012-0010 M5x0.8 spiral flute tap HSS thread 22.225mm OAL 60.325mm | 500 | 400.0 | 15.75 |  |  |  |  |  |  |  |
+| Accusize 2012-0014 M6x1.0 spiral flute tap HSS thread 25.4mm OAL 63.5mm | 500 | 500.0 | 19.69 |  |  |  |  |  |  |  |
+| Accusize 2012-0022 M8x1.25 spiral flute tap HSS thread 28.575mm OAL 69.0563mm | 500 | 625.0 | 24.61 |  |  |  |  |  |  |  |
+| Accusize 2012-0031 M10x1.5 spiral flute tap HSS thread 31.75mm OAL 74.6125mm | 500 | 750.0 | 29.53 |  |  |  |  |  |  |  |
+| Accusize set 1810-0104 3mm 2FL end mill HSS TiN LOC 5mm OAL 49mm | 10000 | 250.0 | 9.84 | 0.0125 | 1.5 | 0.3 | 4.5 | 0.24 | 5.0 |  |
+| Accusize set 1810-0104 4mm 2FL end mill HSS TiN LOC 7mm OAL 51mm | 7957 | 397.8 | 15.66 | 0.025 | 2.0 | 0.4 | 6.0 | 0.32 | 7.0 |  |
+| Accusize set 1810-0104 5mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 6366 | 318.3 | 12.53 | 0.025 | 2.5 | 0.5 | 7.5 | 0.4 | 8.0 |  |
+| Accusize set 1810-0104 6mm 2FL end mill HSS TiN LOC 8mm OAL 52mm | 5305 | 265.2 | 10.44 | 0.025 | 3.0 | 0.6 | 8.0 | 0.48 | 8.0 |  |
+| Accusize set 1810-0104 8mm 2FL end mill HSS TiN LOC 11mm OAL 61mm | 3978 | 397.8 | 15.66 | 0.05 | 4.0 | 0.8 | 11.0 | 0.64 | 11.0 |  |
+| Accusize set 1810-0104 10mm 2FL end mill HSS TiN LOC 13mm OAL 63mm | 3183 | 318.3 | 12.53 | 0.05 | 5.0 | 1.0 | 13.0 | 0.8 | 13.0 |  |
+| Accusize set 1810-0104 12mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 2652 | 265.2 | 10.44 | 0.05 | 6.0 | 1.2 | 16.0 | 0.96 | 16.0 |  |
+| Accusize set 1810-0104 14mm 2FL end mill HSS TiN LOC 16mm OAL 73mm | 2273 | 318.2 | 12.53 | 0.07 | 7.0 | 1.4 | 16.0 | 1.12 | 16.0 |  |
+| Accusize set 1810-0104 18mm 2FL end mill HSS TiN LOC 19mm OAL 79mm | 1768 | 247.5 | 9.74 | 0.07 | 9.0 | 1.8 | 19.0 | 1.44 | 19.0 |  |
+| Accusize set 1810-0104 20mm 2FL end mill HSS TiN LOC 22mm OAL 88mm | 1591 | 222.7 | 8.77 | 0.07 | 10.0 | 2.0 | 22.0 | 1.6 | 22.0 |  |
+| Accusize set 1810-0104 3mm 4FL end mill HSS TiN LOC 8mm OAL 52mm | 10000 | 500.0 | 19.69 | 0.0125 | 1.5 | 0.3 | 4.5 | 0.24 | 8.0 |  |
+| Accusize set 1810-0104 4mm 4FL end mill HSS TiN LOC 11mm OAL 55mm | 7957 | 795.7 | 31.33 | 0.025 | 2.0 | 0.4 | 6.0 | 0.32 | 11.0 |  |
+| Accusize set 1810-0104 5mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 6366 | 636.6 | 25.06 | 0.025 | 2.5 | 0.5 | 7.5 | 0.4 | 13.0 |  |
+| Accusize set 1810-0104 6mm 4FL end mill HSS TiN LOC 13mm OAL 57mm | 5305 | 530.5 | 20.89 | 0.025 | 3.0 | 0.6 | 9.0 | 0.48 | 13.0 |  |
+| Accusize set 1810-0104 8mm 4FL end mill HSS TiN LOC 19mm OAL 69mm | 3978 | 795.6 | 31.32 | 0.05 | 4.0 | 0.8 | 12.0 | 0.64 | 19.0 |  |
+| Accusize set 1810-0104 10mm 4FL end mill HSS TiN LOC 22mm OAL 72mm | 3183 | 636.6 | 25.06 | 0.05 | 5.0 | 1.0 | 15.0 | 0.8 | 22.0 |  |
+| Accusize set 1810-0104 12mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 2652 | 530.4 | 20.88 | 0.05 | 6.0 | 1.2 | 18.0 | 0.96 | 26.0 |  |
+| Accusize set 1810-0104 14mm 4FL end mill HSS TiN LOC 26mm OAL 83mm | 2273 | 636.4 | 25.06 | 0.07 | 7.0 | 1.4 | 21.0 | 1.12 | 26.0 |  |
+| Accusize set 1810-0104 18mm 4FL end mill HSS TiN LOC 32mm OAL 92mm | 1768 | 495.0 | 19.49 | 0.07 | 9.0 | 1.8 | 27.0 | 1.44 | 32.0 |  |
+| Accusize set 1810-0104 20mm 4FL end mill HSS TiN LOC 38mm OAL 104mm | 1591 | 445.4 | 17.54 | 0.07 | 10.0 | 2.0 | 30.0 | 1.6 | 38.0 |  |
+| Accusize set 3110-1119 1mm drill 135deg HSS LOC 12mm OAL 34mm | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.5 |
+| Accusize set 3110-1119 1.5mm drill 135deg HSS LOC 18mm OAL 40mm | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 0.75 |
+| Accusize set 3110-1119 2mm drill 135deg HSS LOC 24mm OAL 49mm | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.0 |
+| Accusize set 3110-1119 2.5mm drill 135deg HSS LOC 30mm OAL 57mm | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 1.25 |
+| Accusize set 3110-1119 3mm drill 135deg HSS LOC 33mm OAL 61mm | 10000 | 125.0 | 4.92 | 0.0125 |  |  |  |  |  | 3.0 |
+| Accusize set 3110-1119 3.5mm drill 135deg HSS LOC 39mm OAL 70mm | 9094 | 227.3 | 8.95 | 0.025 |  |  |  |  |  | 3.5 |
+| Accusize set 3110-1119 4mm drill 135deg HSS LOC 43mm OAL 75mm | 7957 | 198.9 | 7.83 | 0.025 |  |  |  |  |  | 4.0 |
+| Accusize set 3110-1119 4.5mm drill 135deg HSS LOC 47mm OAL 80mm | 7073 | 176.8 | 6.96 | 0.025 |  |  |  |  |  | 4.5 |
+| Accusize set 3110-1119 5mm drill 135deg HSS LOC 52mm OAL 86mm | 6366 | 159.1 | 6.26 | 0.025 |  |  |  |  |  | 5.0 |
+| Accusize set 3110-1119 5.5mm drill 135deg HSS LOC 57mm OAL 93mm | 5787 | 144.6 | 5.69 | 0.025 |  |  |  |  |  | 5.5 |
+| Accusize set 3110-1119 6mm drill 135deg HSS LOC 57mm OAL 93mm | 5305 | 132.6 | 5.22 | 0.025 |  |  |  |  |  | 6.0 |
+| Accusize set 3110-1119 6.5mm drill 135deg HSS LOC 63mm OAL 101mm | 4897 | 244.8 | 9.64 | 0.05 |  |  |  |  |  | 6.5 |
+| Accusize set 3110-1119 7mm drill 135deg HSS LOC 69mm OAL 109mm | 4547 | 227.3 | 8.95 | 0.05 |  |  |  |  |  | 7.0 |
+| Accusize set 3110-1119 7.5mm drill 135deg HSS LOC 69mm OAL 109mm | 4244 | 212.2 | 8.35 | 0.05 |  |  |  |  |  | 7.5 |
+| Accusize set 3110-1119 8mm drill 135deg HSS LOC 75mm OAL 117mm | 3978 | 198.9 | 7.83 | 0.05 |  |  |  |  |  | 8.0 |
+| Accusize set 3110-1119 8.5mm drill 135deg HSS LOC 75mm OAL 117mm | 3744 | 187.2 | 7.37 | 0.05 |  |  |  |  |  | 8.5 |
+| Accusize set 3110-1119 9mm drill 135deg HSS LOC 81mm OAL 125mm | 3536 | 176.8 | 6.96 | 0.05 |  |  |  |  |  | 9.0 |
+| Accusize set 3110-1119 9.5mm drill 135deg HSS LOC 81mm OAL 125mm | 3350 | 167.5 | 6.59 | 0.05 |  |  |  |  |  | 9.5 |
+| Accusize set 3110-1119 10mm drill 135deg HSS LOC 87mm OAL 133mm | 3183 | 159.1 | 6.26 | 0.05 |  |  |  |  |  | 10.0 |
+
 ### tormach - aluminum
 
 | tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
@@ -10133,138 +13669,3 @@ Starting points to adjust by ear and chip, not limits.
 | 12mm jobber drill 135° carbide LOC 101 OAL 151 | 5305 | 318.3 | 12.53 | 0.06 |  |  |  |  |  | 12.0 |
 | 12.5mm jobber drill 135° carbide LOC 101 OAL 151 | 5092 | 427.7 | 16.84 | 0.084 |  |  |  |  |  | 12.5 |
 | 13mm jobber drill 135° carbide LOC 101 OAL 151 | 4897 | 411.3 | 16.19 | 0.084 |  |  |  |  |  | 13.0 |
-
-### accusize-inch - aluminum
-
-| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
-| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
-| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 1432 | 103.1 | 4.06 | 0.072 |  |  |  |  |  |  |
-| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
-| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 2005 | 112.2 | 4.42 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
-| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 1253 | 90.2 | 3.55 | 0.072 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 133.6 | 5.26 | 0.04 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 140.3 | 5.52 | 0.056 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 93.5 | 3.68 | 0.056 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 65.5 | 2.58 | 0.072 |  |  |  |  |  |  |
-
-### accusize-inch - mild steel
-
-| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
-| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
-| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
-| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
-| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
-| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
-| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
-| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 286 | 15.4 | 0.61 | 0.054 |  |  |  |  |  |  |
-| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
-| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 401 | 16.8 | 0.66 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
-| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
-| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 250 | 13.5 | 0.53 | 0.054 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 668 | 20.0 | 0.79 | 0.03 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 501 | 21.0 | 0.83 | 0.042 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 14.0 | 0.55 | 0.042 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 182 | 9.8 | 0.39 | 0.054 |  |  |  |  |  |  |
-
-### accusize-inch - stainless
-
-| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
-| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
-| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
-| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
-| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
-| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
-| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
-| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 143 | 5.1 | 0.2 | 0.036 |  |  |  |  |  |  |
-| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
-| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 200 | 5.6 | 0.22 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
-| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
-| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 125 | 4.5 | 0.18 | 0.036 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 334 | 6.6 | 0.26 | 0.02 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 250 | 6.9 | 0.27 | 0.028 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 167 | 4.6 | 0.18 | 0.028 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 91 | 3.2 | 0.13 | 0.036 |  |  |  |  |  |  |
-
-### accusize-inch - brass
-
-| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
-| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
-| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
-| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 859 | 61.8 | 2.43 | 0.072 |  |  |  |  |  |  |
-| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
-| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 1203 | 67.3 | 2.65 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
-| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
-| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 751 | 54.0 | 2.13 | 0.072 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2005 | 80.2 | 3.16 | 0.04 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1503 | 84.1 | 3.31 | 0.056 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1002 | 56.1 | 2.21 | 0.056 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 546 | 39.3 | 1.55 | 0.072 |  |  |  |  |  |  |
-
-### accusize-inch - acetal (Delrin/POM)
-
-| tool | rpm | feed_mm_min | feed_in_min | fz_mm | slot_doc | side_woc | side_doc | adapt_woc | adapt_doc | peck |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Accusize 1011-0116 R1/16" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
-| Accusize 1011-0332 R3/32" corner rounding HSS shank 3/8" OAL 2-1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
-| Accusize 1011-0018 R1/8" corner rounding HSS shank 1/2" OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
-| Accusize 1011-0532 R5/32" corner rounding HSS shank 1/2" OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
-| Accusize 1011-0312 R3/16" corner rounding HSS shank 1/2" OAL 3" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
-| Accusize 1011-1412 R1/4" corner rounding HSS shank 1/2" OAL 3-1/8" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
-| Accusize 1011-0512 R5/16" corner rounding HSS shank 1/2" OAL 3-1/4" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
-| Accusize 1011-3878 R3/8" corner rounding HSS shank 1/2" OAL 3-1/2" | 1432 | 128.8 | 5.07 | 0.09 |  |  |  |  |  |  |
-| Accusize 3800-1101 #403 Woodruff 3/8" x 1/8" HSS shank 1/2" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
-| Accusize 3800-1101 #204 Woodruff 1/2" x 1/16" HSS shank 1/2" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #404 Woodruff 1/2" x 1/8" HSS shank 1/2" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #305 Woodruff 5/8" x 3/32" HSS shank 1/2" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #505 Woodruff 5/8" x 5/32" HSS shank 1/2" | 2005 | 140.3 | 5.52 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #406 Woodruff 3/4" x 1/8" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #606 Woodruff 3/4" x 3/16" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #806 Woodruff 3/4" x 1/4" HSS shank 1/2" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
-| Accusize 3800-1101 #608 Woodruff 1" x 3/16" HSS shank 1/2" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
-| Accusize 3800-1101 #808 Woodruff 1" x 1/4" HSS shank 1/2" | 1253 | 112.7 | 4.44 | 0.09 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/8" x 1/8" HSS RH Weldon shank 3/8" OAL 2-1/8" | 3341 | 167.0 | 6.57 | 0.05 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1/2" x 5/32" HSS RH Weldon shank 3/8" OAL 2-1/8" | 2506 | 175.4 | 6.91 | 0.07 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 3/4" x 1/4" HSS RH Weldon shank 3/8" OAL 2-1/8" | 1670 | 116.9 | 4.6 | 0.07 |  |  |  |  |  |  |
-| Accusize 4400-6245 45deg dovetail 1-3/8" x 7/16" HSS RH Weldon shank 5/8" OAL 2-7/8" | 911 | 81.9 | 3.22 | 0.09 |  |  |  |  |  |  |
