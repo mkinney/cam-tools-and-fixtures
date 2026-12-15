@@ -31,9 +31,10 @@ def engagement(t, mat):
     small = 0.5 if d < 3.0 else 1.0
     if kind == "drill":
         return {"peck": round((0.5 if mat == "stainless" else 1.0) * d * small, 3)}
-    if kind == "taper":
-        # A chamfer cone cuts on its flank: one pass, no stated
-        # slot/side/adaptive engagement beyond the chamfer width.
+    if kind in ("taper", "form_mill", "keyseat", "dovetail"):
+        # A chamfer cone, a corner-rounding form, a Woodruff disc and a
+        # dovetail cut on their flank or rim: no stated slot/side/adaptive
+        # engagement (a Woodruff or dovetail is not slotted full width).
         return {}
     slot = (0.25 if hard else 0.5) * d * small
     side_ap = min(loc, 1.5 * d) * small
@@ -89,6 +90,10 @@ def write_md(rows, keys):
          "- **Ball/bull noses:** rpm and feed at the nominal diameter (no effective-diameter rpm boost);",
          "  engagement factors applied at the nominal diameter.",
          "- **Chamfer mills (taper):** one pass along the chamfer; no slot/side/adaptive engagement given.",
+         "- **Corner-rounding form mills, Woodruff (keyseat) and dovetail cutters:** rpm and feed at the",
+         "  head's widest diameter; no slot/side/adaptive engagement given. Flute counts are not published,",
+         "  so z = 1 in the feed. Accusize's own pages state Woodruff cutting parameters (a vendor chart, not",
+         "  used here); they are lower than the steel rows below, so check them before cutting steel.",
          "", "## Material table used (CamCraft cutting.rs, low end taken)", "",
          "| Material | CamCraft group | Carbide Vc m/min | Carbide fz@10mm | HSS Vc | HSS fz@10mm |",
          "|---|---|---|---|---|---|"]
