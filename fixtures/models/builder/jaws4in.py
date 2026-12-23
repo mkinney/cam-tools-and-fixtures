@@ -1,10 +1,13 @@
 # Builds the SolidCraft command scripts for two parametric soft-jaw pairs for a 4 in milling vise:
 #   soft-jaws-step-4in.json  and  v-jaws-4in.json   (run: python3 -I jaws4in.py OUTDIR)
 # Then: solidcraft-cli run OUTDIR/<name>.json --save <name>.sc --out <name>.step
-# Final frame, as CamCraft's built-in vise: origin on the fixed jaw's clamping face, centred along the jaws,
-# X along the jaws, the fixed jaw on the +Y side, the movable jaw opening toward -Y, Z up, Z = 0 at the bottom of the jaws.
-# `opening` is the gap between the two clamping faces. The pair is built with the fixed jaw on -Y and turned
-# 180 deg about Z as the last step (so the vertical V is built at -vv_x and lands at +vv_x).
+# Final frame, as CamCraft's built-in vise: origin on the fixed jaw's clamping face (the face that touches the part;
+# on the step jaws the upper face above the seat), centred along the jaws, X along the jaws, the fixed jaw on the +Y
+# side, the movable jaw opening toward -Y, Z up. Z = 0 where the part sits: the seat on the step jaws (as CamCraft's
+# vise floor, or its ledge with a grip step), the bottom of the jaws on the V jaws.
+# `opening` is the gap between the lower faces (step jaws) or between the clamping faces (V jaws).
+# The pair is built with the fixed jaw on -Y, Z = 0 at the jaw bottom, and turned 180 deg about Z as the last step
+# (so the vertical V is built at -vv_x and lands at +vv_x); the step jaws are moved down by jaw_h - step_h there.
 # Sizes: see fixtures/models/README.md (where each default comes from).
 import json, os, sys
 
@@ -40,25 +43,29 @@ def holes(S, body, face_y, back_y, into):
 
 
 def step_jaws():
+    """Step at the TOP of each jaw. The lower face (full thickness) carries the counterbores. Over the top step_h the
+    face is cut back by step_d: the part sits on the seat, step_h below the jaw top, and the upper faces clamp it.
+    Built frame (before the turn): the fixed jaw's upper face at Y = 0, its lower face at Y = step_d."""
     S = []
     P = common(S)
-    P("step_h", "0.25 in", "step: height of the seat above the jaw bottom")
-    P("step_d", "0.25 in", "step: depth of the ledge (how far it stands out of the clamping face); the seat left is step_d - relief_r")
+    P("step_h", "0.25 in", "step: height of the upper (clamping) face = how far the seat sits below the jaw top")
+    P("step_d", "0.25 in", "step: how far the upper face is cut back from the lower face; the seat left is step_d - relief_r")
     P("relief_r", "1/16 in", "radius of the relief groove in the inside corner of the step")
-    P("opening", "2 * step_d", "gap between the two clamping faces; 2 * step_d = closed (the ledges touch)")
-    for body, into, face in (("Fixed jaw", -1, "0 in"), ("Movable jaw", 1, "opening")):
-        # blank: back face at jaw_t - step_d behind the clamping face, ledge front at step_d in front of it
-        y0 = f"{face} - (jaw_t - step_d)" if into < 0 else f"{face} - step_d"
+    P("opening", "0 in", "gap between the two lower faces; 0 = closed (they touch). Gap at the step = 2 * step_d + opening")
+    for body, into, low, up in (("Fixed jaw", -1, "step_d", "0 in"),
+                                ("Movable jaw", 1, "step_d + opening", "2 * step_d + opening")):
+        # blank: full thickness behind the lower face
+        y0 = f"{low} - jaw_t" if into < 0 else low
         S.append(C("solid.box", length="jaw_w", width="jaw_t", height="jaw_h", corner=["-jaw_w / 2", y0, "0 in"],
                    body_name=body, name=f"{body} blank"))
-        # cut the face back above the step, leaving the ledge
-        cy = f"{face}" if into < 0 else f"{face} - step_d - 1 mm"
-        S.append(C("solid.box", length="jaw_w + 2 mm", width="step_d + 1 mm", height="jaw_h - step_h + 1 mm",
-                   corner=["-jaw_w / 2 - 1 mm", cy, "step_h"], operation="cut", targets=[body], name=f"{body} step"))
-        # relief groove along the inside corner of the step
-        S.append(C("solid.cylinder", radius="relief_r", height="jaw_w + 2 mm", base=["-jaw_w / 2 - 1 mm", face, "step_h"],
+        # cut the face back by step_d over the top step_h, leaving the seat
+        cy = up if into < 0 else f"{low} - 1 mm"
+        S.append(C("solid.box", length="jaw_w + 2 mm", width="step_d + 1 mm", height="step_h + 1 mm",
+                   corner=["-jaw_w / 2 - 1 mm", cy, "jaw_h - step_h"], operation="cut", targets=[body], name=f"{body} step"))
+        # relief groove along the inside corner of the step (where the upper face meets the seat)
+        S.append(C("solid.cylinder", radius="relief_r", height="jaw_w + 2 mm", base=["-jaw_w / 2 - 1 mm", up, "jaw_h - step_h"],
                    axis="X", operation="cut", targets=[body], name=f"{body} corner relief"))
-        holes(S, body, face, None, into)
+        holes(S, body, low, None, into)
     return S
 
 
@@ -108,8 +115,9 @@ def v_jaws():
     return S
 
 
-def finish(S, bodies):
-    S.append(C("solid.move", bodies=bodies, axis=[0, 0, 1], angle="180 deg", origin=[0, 0, 0],
+def finish(S, bodies, lift="0 in"):
+    """Turn the pair to the CamCraft vise frame and move it by `lift` in Z (the step jaws: seat to Z = 0)."""
+    S.append(C("solid.move", bodies=bodies, axis=[0, 0, 1], angle="180 deg", origin=[0, 0, 0], translate=[0, 0, lift],
                name="Turn to the CamCraft vise frame (fixed jaw on +Y)"))
     for b, c in zip(bodies, ("#9aa4ae", "#c9a86a")):
         S.append(C("appearance.assign", bodies=[b], color=c))
@@ -118,5 +126,5 @@ def finish(S, bodies):
 
 if __name__ == "__main__":
     out = sys.argv[1]
-    json.dump(finish(step_jaws(), ["Fixed jaw", "Movable jaw"]), open(os.path.join(out, "soft-jaws-step-4in.json"), "w"), indent=0)
+    json.dump(finish(step_jaws(), ["Fixed jaw", "Movable jaw"], "-(jaw_h - step_h)"), open(os.path.join(out, "soft-jaws-step-4in.json"), "w"), indent=0)
     json.dump(finish(v_jaws(), ["Fixed jaw", "V jaw"]), open(os.path.join(out, "v-jaws-4in.json"), "w"), indent=0)
