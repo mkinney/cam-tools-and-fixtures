@@ -1,4 +1,4 @@
-# Notes on the 4 in soft jaws
+# Notes on the 4 in jaws
 
 How the models in this folder were checked, where their sizes come from, and the design rules used. For what they are and how to use them, see [README.md](README.md).
 
@@ -31,13 +31,33 @@ How the models in this folder were checked, where their sizes come from, and the
   - V jaws: `jaw_h` 1.5 in with `vh_d` 0.2 in; `opening` 1 in
 - The step limit `step_h + relief_r <= jaw_h - hole_z - cb_d/2`: 0.7475 in at the defaults, so `step_h` up to 0.685 in. With a 1.5 in jaw, up to 0.435 in.
 
+## Plastic-face jaws: checks done (solidcraft-cli 0.68.0)
+
+- Four bodies, each one valid closed solid (1 shell): `Fixed jaw`, `Movable jaw`, `Fixed jaw face`, `Movable jaw face`. The STEP file reads back with the same names and volumes.
+- No two bodies overlap: `inspect.interference` on the STEP found nothing (exact check of all candidate pairs, nothing left unchecked). Each face touches its pocket floor and its bottom ledge; the two faces touch each other when closed.
+- Volumes, model vs. hand calculation: metal jaw 152777.79 vs 152777.79 mm³ each, plastic face 15752.04 vs 15752.04 mm³ each.
+- Measured back from the STEP (`inspect.holes`; frame as in the README):
+  - mounting holes: 13/32 in through, counterbore 5/8 x 7/16 in deep from the pocket floor (Y ±4.76 mm), at X ±1.25 in, Z 0.69 in
+  - face screw tap holes: 0.113 in (#33) x 1/2 in deep from the pocket floor, at X ±0.625 in, Z 1.0 in
+  - face holes: 0.170 in through the 3/16 in plastic, countersink 82°, 0.361 in (9.18 mm) across at the face, on the same axes
+  - plastic face: 3.48 x 1.5 x 3/16 in, from Z 1/4 in to the jaw top; its front at Y = 0, the metal face at Y 1/16 in behind it
+- The screw head sits 1/32 in below the plastic face: the countersink is 0.361 in across at the face, and a head of 0.307 in (max) at 41° per side sits (0.361 - 0.307) / 2 / tan 41° = 0.0313 in down. The head is below the face whatever its angle within 80° ± 2°, since the countersink (82°) is no narrower.
+- Plastic left under the countersink: 0.077 in (1.97 mm).
+- Wall left behind: the pocket floor 1.375 in (34.9 mm), each counterbore 0.9375 in (23.8 mm), each tap hole 0.875 in (22.2 mm). Metal between a face screw's tap hole and a mounting counterbore: 0.256 in (6.5 mm), in X.
+- 21 probe points (`inspect.classify_points`) against each of the four bodies, on the STEP: in the plastic, in each countersink above the head, in the holes, the bottom and end ledges, the end gap, the pocket corner, the tap holes and past them, the counterbores and the walls beside them. All inside or outside the right body.
+- The two faces are the same part: laid flat and turned to match, their overlap is the whole face volume (15752.04 mm³). `plastic-face-jaws-4in-face.step` is the fixed jaw's face laid flat; it measures back the same (volume, holes, 3.48 x 1.5 x 3/16 in).
+- Bounds, closed: X ±50.8, Y ±39.69, Z 0 to 44.45 mm. Face alone: X ±44.196, Y ±19.05, Z 0 to 4.7625 mm.
+- Other sizes, rebuilt from the `.sc` file, four solids each and the volumes as calculated: `opening` 1 in; `face_t` 1/4 in; `face_t` 1/4 in with `proud` 0.1 in; `jaw_h` 1.5 in; `fit_gap` 0.02 in; `ledge_h` and `ledge_w` 3/16 in; `pocket_r` 1/16 in.
+
 ## Import into CamCraft
 
 Tested headless with `camcraft-cli mcp` (CamCraft 0.33.0, no window), `import_model` then `add_fixture`:
 
-- Both STEP files import with one note only, "length unit: mm (stated by the file)", and become fixtures. Their bounds in CamCraft match the models:
+- All the STEP files import with one note only, "length unit: mm (stated by the file)", and become fixtures. Their bounds in CamCraft match the models:
   - step jaws: X -50.8 to 50.8, Y -44.45 to 31.75, Z -38.1 to 6.35 mm
   - V jaws: X -50.8 to 50.8, Y -38.1 to 38.1, Z 0 to 44.45 mm
+  - plastic-face jaws: X -50.8 to 50.8, Y -39.6875 to 39.6875, Z 0 to 44.45 mm (tested 2026-12-23)
+  - the plastic face alone: X -44.196 to 44.196, Y -19.05 to 19.05, Z 0 to 4.7625 mm
 - The `.sc` files are refused: "multi-body designs are not imported yet".
 - CamCraft's built-in standard vise puts its origin on the fixed jaw's clamping face, at the floor the stock sits on. A grip step is offered only on its self-centering vises, and there the origin is on the ledge. So the step jaws have Z = 0 on their seat.
 - Not tested: the import in the app window, and a toolpath checked against these fixtures.
@@ -79,6 +99,34 @@ Screw and counterbore: Machinery's Handbook, 31st ed.:
 
 Haas lists a larger counterbore (0.71 in). Set `cb_d` to match your jaws.
 
+Face screws on the plastic-face jaws, from the same book:
+
+- Table 6, p. 1816 (ANSI/ASME B18.3-2012), hexagon socket flat countersunk head cap screws, #6: body 0.1380 in max, head 0.307 in max (theoretical sharp), head height 0.097 in (reference), head angle 80° ± 2°, hex key 5/64 in.
+- Table 5, p. 1815: for a #6 screw the normal-fit drill is #18 (0.170 in).
+- Table 4, p. 1814: a #6 socket head cap screw head is 0.138 in high (max). This is why counterbored screws were dropped for a 3/16 in face.
+- Tap drill, Table 2, p. 2155: for 6-32, a #33 drill (0.1130 in) gives 62% of full thread. P. 2153: thread over 60% does not add much strength, and when the engagement is over 1.5 times the diameter, a 50 to 55% thread is satisfactory. Here the screw goes about 2.5 diameters into the metal.
+- The countersink angle (82°) is our choice: the head angle given is 80° ± 2°, so an 82° countersink is never narrower than the head.
+
+## Plastics for the faces
+
+Typical values, as printed. Tensile and flexural modulus: Machinery's Handbook, 31st ed., "Typical Properties of Plastics Materials", p. 387. Creep: the same book, Fig. 10, p. 571, "1000-Hour Creep Moduli of Several Plastics at Room Temperature and Higher", bars read by eye at 23 °C (73 °F), so to about ±20 ksi. Expansion: Ticona, *Designing with Plastic: The Fundamentals* (TDM-1), Table 4.01, p. 32, and MH p. 387.
+
+| Plastic | Tensile modulus, ksi (MH) | Flexural modulus, ksi (MH) | 1000 h creep modulus at 23 °C, ksi (MH Fig. 10) | Expansion, 10⁻⁶ in/in/°F (TDM-1) | Expansion, 10⁻⁶ in/in/°F (MH) |
+|---|---|---|---|---|---|
+| Acetal | 437 (copolymer), 310 (homopolymer) | 400, 320 | about 230 | 48 | 47, 58 |
+| Nylon | 390 (6/6, extruded), 380 (6, cast) | 450 (6, cast) | about 225 (nylon 6) | 45 | 45 |
+| HDPE | 156 | 160 | about 30 | 72 | 20 |
+| Polypropylene | 155 | 200 | about 60 | 48 | 96 |
+| Aluminium (for the jaw) | | | | 12 | |
+
+- The two sources disagree on the expansion of polyethylene and polypropylene. The fit gap uses the larger value of each.
+- Heat growth: the face grows (plastic - aluminium) x 3.48 in per °F more than its pocket. With the larger values, that is 0.00029 in/°F for polypropylene, 0.00021 for HDPE, 0.00016 for acetal and 0.00011 for nylon. The two gaps of 0.010 in take 0.020 in, so the face may warm 68 °F (polypropylene), 96 °F (HDPE), 125 °F (acetal) or 174 °F (nylon) more than the jaw before its ends touch the ledges. Between its two screws (1.25 in), the face cannot grow freely; for a 30 °F difference that is 0.001 to 0.003 in, taken up by the plastic itself.
+- TDM-1, p. 15: water absorption changes a plastic's properties and its dimensions. This table gives no figures for it; check the maker's sheet for the plastic you buy.
+- MH p. 570: crystalline plastics creep less than amorphous ones. All four here are crystalline (TDM-1, Table 1.01, p. 13), and the creep moduli still differ by a factor of about 8.
+- No clamping force is given here: we found no source for one on plastic faces.
+
+The README's one-sentence choice (acetal first, nylon close, HDPE and polypropylene only for very light clamping) comes from the creep column: under a long load, HDPE and polypropylene are a quarter as stiff as acetal or less.
+
 ## Design rules used
 
 In our own words:
@@ -89,4 +137,4 @@ In our own words:
 
 ## How the files were made
 
-`builder/jaws4in.py` writes the two SolidCraft command scripts. `solidcraft-cli run <script> --save <name>.sc --out <name>.step` builds each one. `builder/pictures.sh` renders the pictures, run from the repo root.
+`builder/jaws4in.py` writes the three SolidCraft command scripts. `solidcraft-cli run <script> --save <name>.sc --out <name>.step` builds each one. In `plastic-face-jaws-4in/`, `solidcraft-cli run <dir>/plastic-face-jaws-4in-face.json --in plastic-face-jaws-4in.sc` writes the flat face. `builder/pictures.sh` renders the pictures, run from the repo root (`pictures.sh face` for this one alone); for the plastic-face jaws it draws the screws, which are not in the model.

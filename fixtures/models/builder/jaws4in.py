@@ -1,6 +1,8 @@
-# Builds the SolidCraft command scripts for two parametric soft-jaw pairs for a 4 in milling vise:
-#   soft-jaws-step-4in.json  and  v-jaws-4in.json   (run: python3 -I jaws4in.py OUTDIR)
+# Builds the SolidCraft command scripts for three parametric jaw pairs for a 4 in milling vise:
+#   soft-jaws-step-4in.json, v-jaws-4in.json and plastic-face-jaws-4in.json   (run: python3 -I jaws4in.py OUTDIR)
 # Then: solidcraft-cli run OUTDIR/<name>.json --save <name>.sc --out <name>.step
+# The plastic face alone, laid flat, from the model's folder (writes plastic-face-jaws-4in-face.step there):
+#   solidcraft-cli run OUTDIR/plastic-face-jaws-4in-face.json --in plastic-face-jaws-4in.sc
 # Final frame, as CamCraft's built-in vise: origin on the fixed jaw's clamping face (the face that touches the part;
 # on the step jaws the upper face above the seat), centred along the jaws, X along the jaws, the fixed jaw on the +Y
 # side, the movable jaw opening toward -Y, Z up. Z = 0 where the part sits: the seat on the step jaws (as CamCraft's
@@ -115,11 +117,125 @@ def v_jaws():
     return S
 
 
-def finish(S, bodies, lift="0 in"):
+def plastic_face_jaws():
+    """Two metal jaws, each with a thin plastic face in a shallow pocket. The pocket is open at the top and has a ledge
+    at the bottom and at each end, so a push down or sideways goes into metal edges, not into the face screws. The
+    plastic stands proud of the metal by `proud`, so the metal never touches the part. Two #6 socket flat head cap
+    screws from the front hold each face; it comes off with the jaw still on the vise. The face covers the jaw's own
+    mounting counterbores on purpose. Both faces are the same flat part.
+    Built frame (before the turn): the fixed face's front at Y = 0, Z = 0 at the jaw bottom."""
+    S = []
+    P = common(S)
+    P("face_t", "3/16 in", "plastic face thickness")
+    P("proud", "1/16 in", "how far the plastic stands proud of the metal jaw face")
+    P("pocket_d", "face_t - proud", "pocket depth in the metal jaw face")
+    P("ledge_h", "1/4 in", "height of the metal ledge under the face (the face sits on it)")
+    P("ledge_w", "1/4 in", "width of the metal ledge at each end of the face")
+    P("pocket_r", "1/8 in", "radius of the pocket's two lower inside corners (the end mill's radius, or more)")
+    P("fit_gap", "0.010 in", "gap between the face and the pocket at each end: fit and the plastic's heat growth")
+    P("face_w", "jaw_w - 2 * ledge_w - 2 * fit_gap", "plastic face width (X)")
+    P("face_h", "jaw_h - ledge_h", "plastic face height (Z): from the ledge to the jaw top")
+    P("fs_s", "1.25 in", "face screw spacing, centre to centre")
+    P("fs_z", "ledge_h + face_h / 2", "face screw height above the jaw bottom")
+    P("fs_d", "0.138 in", "face screw: #6 socket flat head cap screw, body diameter")
+    P("fs_head_d", "0.307 in", "face screw head diameter, theoretical sharp, max")
+    P("fs_angle", "82 deg", "countersink included angle (the head is 80 +- 2 deg)")
+    P("fs_below", "1/32 in", "how far the face screw head sits below the plastic face")
+    P("cs_d", "fs_head_d + 2 * fs_below * tan(fs_angle / 2)", "countersink diameter at the plastic face")
+    P("fs_clear", "0.170 in", "clearance hole in the plastic (#18 drill, normal fit for #6)")
+    P("fs_tap", "0.113 in", "tap drill for 6-32 in the metal (#33)")
+    P("tap_depth", "1/2 in", "tap drill depth in the metal, from the pocket floor")
+    P("opening", "0 in", "gap between the two plastic faces; 0 = closed (they touch)")
+    a = "(jaw_w / 2 - ledge_w)"  # X of the pocket's end walls
+    for metal, face, into, front in (("Fixed jaw", "Fixed jaw face", -1, "0 in"),
+                                     ("Movable jaw", "Movable jaw face", 1, "opening")):
+        out = "+" if into < 0 else "-"     # toward the air in front of a face
+        inn = "-" if into < 0 else "+"     # into the jaw
+        mfront = f"{front} {inn} proud"    # the metal jaw face
+        floor = f"{front} {inn} face_t"    # the pocket floor = the back of the plastic
+        y_metal = f"{mfront} - jaw_t" if into < 0 else mfront
+        S.append(C("solid.box", length="jaw_w", width="jaw_t", height="jaw_h", corner=["-jaw_w / 2", y_metal, "0 in"],
+                   body_name=metal, name=f"{metal} blank"))
+        # pocket, open at the top, with the two lower inside corners rounded to pocket_r
+        py = floor if into < 0 else f"{mfront} - 1 mm"
+        S.append(C("solid.box", length=f"2 * {a}", width="pocket_d + 1 mm", height="face_h - pocket_r + 1 mm",
+                   corner=[f"-{a}", py, "ledge_h + pocket_r"], operation="cut", targets=[metal], name=f"{metal} pocket"))
+        S.append(C("solid.box", length=f"2 * {a} - 2 * pocket_r", width="pocket_d + 1 mm", height="face_h + 1 mm",
+                   corner=[f"-{a} + pocket_r", py, "ledge_h"], operation="cut", targets=[metal], name=f"{metal} pocket bottom"))
+        for i, sx in enumerate((f"-{a} + pocket_r", f"{a} - pocket_r")):
+            S.append(C("solid.cylinder", radius="pocket_r", height="pocket_d + 1 mm", base=[sx, py, "ledge_h + pocket_r"],
+                       axis=[0, 1, 0], operation="cut", targets=[metal], name=f"{metal} pocket corner {i+1}"))
+        # the jaw's own mounting screws: counterbored from the pocket floor (the plastic covers them)
+        holes(S, metal, floor, None, into)
+        # tapped holes (tap drill) for the face screws
+        for i, sx in enumerate(("-fs_s / 2", "fs_s / 2")):
+            S.append(C("solid.cylinder", diameter="fs_tap", height="tap_depth + 1 mm", base=[sx, f"{floor} {out} 1 mm", "fs_z"],
+                       axis=[0, into, 0], operation="cut", targets=[metal], name=f"{metal} face screw tap hole {i+1}"))
+        # the plastic face: a flat plate, its two lower corners rounded to clear the pocket corners
+        fy = floor if into < 0 else front
+        S.append(C("solid.box", length="face_w", width="face_t", height="face_h", corner=["-face_w / 2", fy, "ledge_h"],
+                   body_name=face, name=f"{face} plate"))
+        for i, (cx, bx) in enumerate((("-(face_w / 2 - pocket_r)", "-face_w / 2 - 1 mm"), ("face_w / 2 - pocket_r", "face_w / 2 - pocket_r"))):
+            S.append(C("solid.box", length="pocket_r + 1 mm", width="face_t + 2 mm", height="pocket_r + 1 mm",
+                       corner=[bx, f"{fy} - 1 mm", "ledge_h - 1 mm"], operation="cut", targets=[face], name=f"{face} corner {i+1} cut"))
+            S.append(C("solid.cylinder", radius="pocket_r", height="face_t", base=[cx, fy, "ledge_h + pocket_r"],
+                       axis=[0, 1, 0], operation="join", targets=[face], name=f"{face} corner {i+1} round"))
+        for i, sx in enumerate(("-fs_s / 2", "fs_s / 2")):
+            S.append(C("solid.cylinder", diameter="fs_clear", height="face_t + 2 mm", base=[sx, f"{front} {out} 1 mm", "fs_z"],
+                       axis=[0, into, 0], operation="cut", targets=[face], name=f"{face} screw hole {i+1}"))
+            # countersink: a cone from 0.5 mm in front of the face, so that it is cs_d wide at the face
+            S.append(C("solid.cone", diameter="cs_d + 2 * 0.5 mm * tan(fs_angle / 2)",
+                       height="(cs_d / 2) / tan(fs_angle / 2) + 0.5 mm", top_radius="0 mm",
+                       base=[sx, f"{front} {out} 0.5 mm", "fs_z"], axis=[0, into, 0],
+                       operation="cut", targets=[face], name=f"{face} countersink {i+1}"))
+    return S
+
+
+def face_flat(path):
+    """Run on the saved plastic-face design: lays the fixed jaw's face flat (back on Z = 0, countersinks up, centred on
+    X and Y, rounded corners toward -Y) and writes it alone to `path`. Both faces are this same part."""
+    return {"commands": [
+        C("solid.move", bodies=["Fixed jaw face"], axis=[1, 0, 0], angle="-90 deg", origin=[0, 0, 0], name="Lay the face flat"),
+        C("solid.move", bodies=["Fixed jaw face"], translate=[0, "-(ledge_h + face_h / 2)", "face_t"], name="Centre it, back on Z = 0"),
+        C("file.export", bodies=["Fixed jaw face"], path=path)]}
+
+
+def face_exploded(pull="1.25 in", screw_l="1/2 in"):
+    """For the picture only, run on the saved plastic-face design: leaves the fixed jaw alone, pulls its face off by
+    `pull` (toward -Y) and draws its two face screws (#6 flat head, `screw_l` long overall, 80 deg head) in front of it,
+    on their axes."""
+    S = [C("solid.remove", bodies=["Movable jaw", "Movable jaw face"]),
+         C("solid.move", bodies=["Fixed jaw face"], translate=[0, f"-({pull})", 0], name="Pull the face off")]
+    draw_screws(S, f"-({pull}) - {screw_l} - 0.1 in", 1, screw_l, "Face screw")
+    return {"commands": S}
+
+
+def face_screws_in(screw_l="1/2 in"):
+    """For the picture only: draws the four face screws in place, each head fs_below under its plastic face."""
+    S = []
+    draw_screws(S, "fs_below", 1, screw_l, "Fixed face screw")
+    draw_screws(S, "-opening - fs_below", -1, screw_l, "Movable face screw")
+    return {"commands": S}
+
+
+def draw_screws(S, yh, into, screw_l, name):
+    """Two #6 flat head screws (80 deg head, screw_l overall) on the face screw axes; head top at Y = yh, pointing along
+    into * Y."""
+    hh = "(fs_head_d - fs_d) / 2 / tan(40 deg)"
+    s = "+" if into > 0 else "-"
+    for i, sx in enumerate(("-fs_s / 2", "fs_s / 2")):
+        S.append(C("solid.cone", diameter="fs_head_d", top_diameter="fs_d", height=hh, base=[sx, yh, "fs_z"], axis=[0, into, 0],
+                   operation="new", body_name=f"{name} {i+1}", name=f"{name} {i+1} head"))
+        S.append(C("solid.cylinder", diameter="fs_d", height=f"{screw_l} - {hh}", base=[sx, f"{yh} {s} {hh}", "fs_z"],
+                   axis=[0, into, 0], operation="join", targets=[f"{name} {i+1}"], name=f"{name} {i+1} body"))
+        S.append(C("appearance.assign", bodies=[f"{name} {i+1}"], color="#3a3f47"))
+
+
+def finish(S, bodies, lift="0 in", colors=("#9aa4ae", "#c9a86a")):
     """Turn the pair to the CamCraft vise frame and move it by `lift` in Z (the step jaws: seat to Z = 0)."""
     S.append(C("solid.move", bodies=bodies, axis=[0, 0, 1], angle="180 deg", origin=[0, 0, 0], translate=[0, 0, lift],
                name="Turn to the CamCraft vise frame (fixed jaw on +Y)"))
-    for b, c in zip(bodies, ("#9aa4ae", "#c9a86a")):
+    for b, c in zip(bodies, colors):
         S.append(C("appearance.assign", bodies=[b], color=c))
     return {"commands": S}
 
@@ -128,3 +244,9 @@ if __name__ == "__main__":
     out = sys.argv[1]
     json.dump(finish(step_jaws(), ["Fixed jaw", "Movable jaw"], "-(jaw_h - step_h)"), open(os.path.join(out, "soft-jaws-step-4in.json"), "w"), indent=0)
     json.dump(finish(v_jaws(), ["Fixed jaw", "V jaw"]), open(os.path.join(out, "v-jaws-4in.json"), "w"), indent=0)
+    json.dump(finish(plastic_face_jaws(), ["Fixed jaw", "Movable jaw", "Fixed jaw face", "Movable jaw face"],
+                     colors=("#9aa4ae", "#c9a86a", "#f3efe2", "#f3efe2")),
+              open(os.path.join(out, "plastic-face-jaws-4in.json"), "w"), indent=0)
+    json.dump(face_flat("plastic-face-jaws-4in-face.step"), open(os.path.join(out, "plastic-face-jaws-4in-face.json"), "w"), indent=0)
+    json.dump(face_exploded(), open(os.path.join(out, "plastic-face-jaws-4in-exploded.json"), "w"), indent=0)
+    json.dump(face_screws_in(), open(os.path.join(out, "plastic-face-jaws-4in-screws.json"), "w"), indent=0)
