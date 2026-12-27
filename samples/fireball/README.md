@@ -2,7 +2,7 @@
 
 ![Overview of the whole design](overview.png)
 
-Every model on Fireball Tool's public CAD page (https://www.fireballtool.com/apps/cad/models), 25 STEP files, placed in one SolidCraft 0.45 design (`Fireball Tool tables and fixtures.sc`, 17 MB). Opens in the free, open-source SolidCraft (https://solidcraft.io/).
+Every model on Fireball Tool's public CAD page (https://www.fireballtool.com/apps/cad/models), 25 STEP files, placed in one SolidCraft design. The design is not stored here, because the models are Fireball Tool's: the two steps under "Rebuild it yourself" download them from the maker and build it for the free, open-source SolidCraft (https://solidcraft.io/).
 
 - **Layout:** the 8 tables stand in two rows, smallest first. The 17 fixture blocks sit on top of the 78 x 78 table, as they would on a real table.
 - **Placement:** each model is its own component, named by part number, standing on z = 0 with Y-up turned to Z-up. The STEP files are unchanged, and each sits at the size Fireball states.

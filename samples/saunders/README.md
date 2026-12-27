@@ -4,7 +4,7 @@
 
 > An independent sample, not made or endorsed by Saunders Machine Works. The models are Saunders Machine Works' own CAD, shown as a sample for Saunders, which owns all rights to them.
 
-All 122 STEP solid models linked from the product pages at https://saundersmachineworks.com, placed in one SolidCraft 0.45 design: `Saunders Machine Works fixture plates and workholding.sc`, 55 MB. It opens in the free, open-source SolidCraft (https://solidcraft.io/).
+All 122 STEP solid models linked from the product pages at https://saundersmachineworks.com, placed in one SolidCraft design. The design is not stored here, because the models are Saunders Machine Works': the two steps under "Rebuild it" download them from the maker and build it for the free, open-source SolidCraft (https://solidcraft.io/). Read the maker's terms first.
 
 - **Layout:** the parts sit in rows on z = 0, largest first. Each model is its own component, named after its file.
 - **Orientation:** plates and pallets are turned to lie flat. Vises, pucks, pins and jaws keep their file's orientation.
