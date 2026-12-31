@@ -89,14 +89,14 @@ def speeds(d_mm, flutes, tool_mat, kind, material="aluminium_6061"):
     (vc, _), (fz10, _) = TABLE[material][col]
     fz = fz10 * fz_scale(d_mm)
     rpm = min(vc * 1000.0 / (math.pi * max(d_mm, 0.1)), RPM_CAP)
-    z = 1 if kind == "drill" else (flutes or 1)
+    z = 1 if kind in ("drill", "reamer") else (flutes or 1)
     rpm = math.floor(rpm)
     feed = math.floor(fz * z * rpm * 10) / 10
     return rpm, max(feed, 1.0), round(fz, 5)
 
 
 def tool(kind, d, flute_len, shank_d, oal, flutes=None, corner_r=0.0, tip_angle=0.0,
-         pitch=0.0, tool_mat="carbide", center_cutting=True):
+         pitch=0.0, tool_mat="carbide", center_cutting=True, **extra):
     """A CamCraft ToolDto (mm). shank_len = OAL - flute length (the plain
     shank stack above the flutes); holder left 0 (the setup's holder)."""
     shank_len = max(oal - flute_len, 0.0) if oal else 0.0
@@ -119,6 +119,11 @@ def tool(kind, d, flute_len, shank_d, oal, flutes=None, corner_r=0.0, tip_angle=
         t["flutes"] = int(flutes)
     if not center_cutting:
         t["center_cutting"] = False
+    # Optional catalog / form keys of the ToolDto (tip_form, tip_diameter,
+    # part_number, vendor, coating, notes ...): written only when stated.
+    for k, v in extra.items():
+        if v not in (None, "", 0, 0.0):
+            t[k] = v
     return t
 
 
@@ -134,6 +139,14 @@ def sane(t):
         ok = ok and t["tip_angle"] > 60
     if k == "taper":
         ok = ok and t["tip_angle"] > 0
+        if t.get("tip_form") == "flat":
+            ok = ok and 0 < t.get("tip_diameter", 0) < d
+        else:
+            ok = ok and t.get("tip_diameter", 0) == 0
+    if k == "reamer":
+        td, a = t.get("tip_diameter", 0), t["tip_angle"]
+        ok = ok and ((td == 0 and a == 0) or (a > 0 and 0 < td < d and
+                     (d - td) / 2 / math.tan(math.radians(a) / 2) < t["flute_len"]))
     if k == "tap":
         ok = ok and t["pitch"] > 0
     if k in ("keyseat", "dovetail"):

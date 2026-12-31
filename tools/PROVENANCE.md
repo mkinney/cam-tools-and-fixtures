@@ -12,12 +12,11 @@ All 47 original library files were import-checked through CamCraft's own MCP
 private worktree with a private `CARGO_TARGET_DIR`; the worktree has since been
 removed. **Import refusals:** None: every file and every tool imported cleanly.
 
-Added 2026-12-15: the 6 Accusize files (`accusize-inch*.camtools`, 22 tools each) were
-import-checked the same way, through the `import_tool_library` MCP tool into a scratch
-(empty, unsaved) document: all 6 imported, 22 tools each, 0 refusals. That check was made
-through the CamCraft MCP server of the owner's machine; its build was not identified. The
-earlier 47 files were not re-checked. The table below is the original 47; the Accusize rows
-follow it.
+Added 2026-12-15: the 12 Accusize files (`accusize-{inch,metric}{,-aluminum,-mild-steel,-stainless,-brass,-acetal}.camtools`)
+were import-checked the same way, through the `import_tool_library` MCP tool into a scratch (unsaved) document:
+all 12 imported, 0 refusals (inch 610 tools per file, metric 86). That check was made through the CamCraft MCP
+server of the owner's machine; its build was not identified. The earlier 47 files were not re-checked. The table
+below is the original 47; the Accusize rows follow it.
 
 | File | Imported | Tools in document | Refused tools |
 |---|---|---|---|
@@ -71,14 +70,20 @@ follow it.
 
 Accusize (added 2026-12-15):
 
-| File | Imported | Tools in document | Refused tools |
+| File | Imported | Tools in file | Refused tools |
 |---|---|---|---|
-| `accusize-inch-acetal.camtools` | yes | 22 | 0 |
-| `accusize-inch-aluminum.camtools` | yes | 22 | 0 |
-| `accusize-inch-brass.camtools` | yes | 22 | 0 |
-| `accusize-inch-mild-steel.camtools` | yes | 22 | 0 |
-| `accusize-inch-stainless.camtools` | yes | 22 | 0 |
-| `accusize-inch.camtools` | yes | 22 | 0 |
+| `accusize-inch.camtools` | yes | 610 | 0 |
+| `accusize-inch-acetal.camtools` | yes | 610 | 0 |
+| `accusize-inch-aluminum.camtools` | yes | 610 | 0 |
+| `accusize-inch-brass.camtools` | yes | 610 | 0 |
+| `accusize-inch-mild-steel.camtools` | yes | 610 | 0 |
+| `accusize-inch-stainless.camtools` | yes | 610 | 0 |
+| `accusize-metric.camtools` | yes | 86 | 0 |
+| `accusize-metric-acetal.camtools` | yes | 86 | 0 |
+| `accusize-metric-aluminum.camtools` | yes | 86 | 0 |
+| `accusize-metric-brass.camtools` | yes | 86 | 0 |
+| `accusize-metric-mild-steel.camtools` | yes | 86 | 0 |
+| `accusize-metric-stainless.camtools` | yes | 86 | 0 |
 
 ## Files
 
@@ -86,13 +91,13 @@ Accusize (added 2026-12-15):
 |---|---|
 | `lakeshore-carbide.camtools` | Lake Shore Carbide, base (aluminium-row feeds) |
 | `almar-inch.camtools` | Almar Tools inch line, base |
-| `accusize-inch.camtools` | Accusize: corner rounding (1011-0008), Woodruff (3800-1101) and 45° dovetail (4400-6245) sets, 22 tools, base |
+| `accusize-inch.camtools`, `accusize-metric.camtools` | Accusize cutting tools (610 inch, 86 metric), base; every tool carries `part_number`, `vendor` and `notes` (its "assumed:" lines) |
 | `almar-metric.camtools` | **not written**: Almar publishes no metric product pages (see Almar) |
 | `tormach.camtools` | Tormach mill cutting tools, base |
 | `tormach-bt30.camtools`, `tormach-tts.camtools` | the same Tormach tools with a BT30 or TTS holder envelope |
 | `tormach-lathe.camtools` | Tormach lathe tools (holder + insert pairs) |
 | `drills-inch*.camtools`, `drills-metric*.camtools` | vendor-neutral jobber drills; HSS and carbide variants, and both together |
-| `<base>-{aluminum,mild-steel,stainless,brass,acetal}.camtools` | per-material variants of every mill/drill base file (`lakeshore-carbide`, `almar-inch`, `accusize-inch`, `tormach`, `drills-{inch,metric}-{hss,carbide}`) |
+| `<base>-{aluminum,mild-steel,stainless,brass,acetal}.camtools` | per-material variants of every mill/drill base file (`lakeshore-carbide`, `almar-inch`, `accusize-{inch,metric}`, `tormach`, `drills-{inch,metric}-{hss,carbide}`) |
 | `FEEDS-AND-SPEEDS.md` / `.csv` | rpm, feed (mm/min and in/min), fz and conservative engagement per tool × material, plus the turning section |
 | `src/` | scrapers, mappers, builders, README (how to re-run) |
 | `cache/` | the fetched HTML and the crawl JSON |
